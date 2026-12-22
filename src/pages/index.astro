@@ -1,0 +1,43 @@
+---
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import Platforms from '../components/Platforms.astro'
+import Services from '../components/Services.astro'
+import HowWeWork from '../components/HowWeWork.astro'
+import ServicePanel from '../components/ServicePanel.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+import Dialog from '../components/Dialog.astro'
+import "../styles/site.css"
+import sectionsCss from "../styles/sections.css?raw"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ICP Solutions | Ecommerce services</title>
+<meta name="description" content="Explore ecommerce development, marketing, catalog management and customer support with ICP Solutions."/>
+<link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+<Header/>
+<main id="pageStart">
+<Hero/><Platforms/>
+<div id="business">
+<div id="originalSections">
+<template>
+<style is:inline set:html={sectionsCss}></style>
+<div class="bg-white font-sans text-slate-900 antialiased">
+<Services/><HowWeWork/><ServicePanel/>
+</div>
+</template>
+</div>
+<Testimonials/><Contact/><Footer/>
+</div>
+</main>
+<Dialog/>
+<script>import "../scripts/site.js"</script>
+</body>
+</html>

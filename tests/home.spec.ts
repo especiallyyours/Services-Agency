@@ -1,0 +1,35 @@
+import { test, expect } from "@playwright/test";
+test("responsive hero, services, work options and stories", async ({
+  page,
+}, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  const mobile = info.project.name === "phone";
+  await expect(page.locator(".tile")).toHaveCount(12);
+  await expect(
+    page.locator(mobile ? "#phoneGrid button" : "#flow .service"),
+  ).toHaveCount(6);
+  await expect(page.locator(mobile ? "#phoneHero" : "#eco")).toBeVisible();
+  expect(
+    await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+  ).toBeTruthy();
+  await page.getByRole("button", { name: "Explore services" }).click();
+  await expect(page.locator("#services h2")).toBeInViewport();
+  await expect(page.locator(".stack-card")).toHaveCount(4);
+  await expect(page.locator("#stories>div")).toHaveCount(5);
+  for (const button of await page.locator(".t-btn").all()) {
+    await button.evaluate((e: HTMLElement) => e.click());
+    await expect(page.locator("#sheet")).toHaveClass(/open/);
+    expect(await page.locator("#shScope li").count()).toBeGreaterThan(0);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#sheet")).not.toHaveClass(/open/);
+  }
+  if (mobile) await page.locator("header .menu").click();
+  await page
+    .locator(mobile ? "dialog" : "nav")
+    .getByText("How we work", { exact: true })
+    .click();
+  await expect(page.locator("#projects h2")).toBeInViewport();
+  expect(errors).toEqual([]);
+});
