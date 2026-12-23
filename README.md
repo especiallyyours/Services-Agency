@@ -36,3 +36,7 @@ The build checks Astro and TypeScript, then generates dist. Playwright runs Chro
 Push this folder as the repository root. In Vercel import the repository with the Astro preset and Node 24. vercel.json selects npm ci, npm run build and dist. No server adapter or secrets are required. Use a non-production branch for previews and check visibility settings before sharing. Use a commercial plan for ICP Solutions. Review the first deployment on the assigned domain before connecting a production domain.
 
 Before launch confirm image usage rights, service claims and testimonial approvals, company links, phone and email. Contact buttons use mailto and tel. No lead database or CMS is connected.
+
+## Git workflow
+
+Follow [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) for branches, pull requests and merging.
