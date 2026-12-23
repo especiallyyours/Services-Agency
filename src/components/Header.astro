@@ -15,8 +15,8 @@
     +91 40 2932 9474
   </a>
   <button class="gold" onclick="quote()" aria-haspopup="dialog">
-    Contact Us
-    <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+    <span class="restLabel">Contact Us</span>
+    <span class="hoverLabel" aria-hidden="true">Contact Us →</span>
   </button>
   <button class="menu" aria-label="Open menu" aria-haspopup="dialog" onclick="menu()">
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg>
@@ -75,4 +75,124 @@
     #siteHeader .gold {padding:0 9px; font-size:13px; gap:4px}
   }
   @media(prefers-reduced-motion:reduce){#siteHeader *{transition:none!important}}
+#siteHeader .gold {
+  position: relative;
+  overflow: hidden;
+  border-radius: 40px;
+  border-color: #c7d4e7;
+  padding: 0 30px;
+}
+#siteHeader .restLabel,
+#siteHeader .hoverLabel {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+#siteHeader .hoverLabel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(32px);
+}
+#siteHeader .gold:is(:hover, :focus-visible) .restLabel {
+  transform: translateX(38px);
+  color: transparent;
+}
+#siteHeader .gold:is(:hover, :focus-visible) .hoverLabel {
+  opacity: 1;
+  transform: none;
+}
+#siteHeader #mega {
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 25px 36px #132f5518;
+}
+#siteHeader .tiles {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+#siteHeader .cluster h3,
+dialog.navSheet .cluster h3 {
+  font: 750 12px Urbanist;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #536984;
+  margin: 6px 0 10px;
+  padding: 0 10px;
+}
+#siteHeader .cluster button,
+dialog.navSheet .cluster button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 10px;
+  font-size: 15px;
+  border: 0;
+  background: white;
+  width: 100%;
+  border-radius: 10px;
+  text-align: left;
+  color: #132f55;
+}
+#siteHeader .cluster button:is(:hover, :focus-visible),
+dialog.navSheet .cluster button:hover {
+  background: #eff5fd;
+}
+.cluster svg {
+  flex-shrink: 0;
+  color: #2c5782;
+}
+#siteHeader .row {
+  border-bottom: 1px solid #e7eef5;
+  padding: 0 8px 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #siteHeader,
+  #siteHeader *,
+  #headerLab * {
+    transition: none !important;
+  }
+}
+/* Make the menu focusable during the first frame of its entrance. */
+#siteHeader #mega.open {
+  transition-property: opacity, transform;
+}
+#siteHeader #mega button {
+  transition-property: background-color, border-color, color;
+}
+
+#siteHeader .gold::before {
+ content:"";position:absolute;inset:0;background:#efb526;
+ clip-path:circle(0 at 20% 50%);transition:clip-path .38s;
+}
+#siteHeader .restLabel {position:relative}
+#siteHeader .gold:is(:hover,:focus-visible)::before {clip-path:circle(110% at 20% 50%)}
+@media(max-width:1000px){
+ #siteHeader .gold{padding:0 14px;font-size:13px;min-height:38px}
+ dialog.navSheet {
+  position:fixed;inset:0 0 0 auto;margin:0;width:min(88vw,380px);
+  max-width:none;height:100dvh;max-height:none;border:none;border-radius:0;
+  padding:0 22px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
+  box-shadow:-16px 0 60px #102e5226;background:white;animation:none;
+ }
+ dialog.navSheet::backdrop {background:#102e5266;backdrop-filter:blur(3px)}
+ dialog.navSheet .close{position:sticky;top:16px;z-index:2;width:44px;height:44px;border-radius:50%;background:#eff5fd}
+ dialog.navSheet h2{position:sticky;top:0;background:white;margin:0 0 12px;padding:23px 0;font-size:26px;border-bottom:1px solid #dbe5f1}
+ dialog.navSheet #content>:is(button,a),dialog.navSheet summary {
+  display:block;padding:16px 2px;margin:0;font:650 17px Urbanist;border:none;border-bottom:1px solid #e8ecf0;border-radius:0;cursor:pointer
+ }
+ dialog.navSheet summary::after{content:"+";float:right}
+ dialog.navSheet details[open] summary::after{content:"−"}
+ dialog.navSheet details{padding:0;border:none}
+ dialog.navSheet .cluster h3{margin-top:18px}
+ dialog.navSheet .cluster button{margin:0}
+ dialog.navSheet[open] #content{animation:none}
+}
+@media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ dialog.navSheet[open]{animation:slideMenu .3s cubic-bezier(.22,.8,.24,1)}
+ @keyframes slideMenu{from{transform:translateX(100%)}to{transform:none}}
+}
 </style>

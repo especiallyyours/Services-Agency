@@ -1,3 +1,4 @@
+import { serviceLinks } from "./header";
 import { cards } from "./hero";
 import { gsap } from "gsap";
 import Lenis from "lenis";
@@ -5,6 +6,8 @@ import { services } from "../data/catalog";
 import iconMap from "../data/icons.json";
 const $ = (s) => document.querySelector(s);
 function show(t, b) {
+  $("dialog").classList.toggle("navSheet", t === "Menu");
+  $("dialog").setAttribute("aria-label", t);
   toggle(false);
   $("dialog").classList.toggle("wide", t === "All services");
   $("#content")
@@ -53,7 +56,9 @@ function ways() {
 function menu() {
   show(
     "Menu",
-    '<button onclick="jumpTo(&quot;services&quot;)">Services</button><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
+    '<button onclick="jumpTo(&quot;services&quot;)">Services</button><details><summary>Browse all 12 services</summary>' +
+      serviceLinks() +
+      '</details><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
   );
 }
 
@@ -64,18 +69,6 @@ const mega = $("#mega"),
   svc = $("#svc"),
   bar = $("#bar"),
   nav = $("nav");
-$(".tiles").innerHTML = services
-  .map(
-    (s, i) =>
-      '<button onclick="detail(' +
-      i +
-      ')">' +
-      s.title +
-      "<small>" +
-      s.summary +
-      "</small></button>",
-  )
-  .join("");
 function line(el) {
   bar.style.width = el.offsetWidth + "px";
   bar.style.transform = "translateX(" + el.offsetLeft + "px)";
@@ -447,5 +440,3 @@ Object.assign(window, {
   quote,
   jumpTo,
 });
-
-if (import.meta.env.DEV || import.meta.env.HEADER_PREVIEW) import("../experiments/header");
