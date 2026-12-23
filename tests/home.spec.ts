@@ -85,13 +85,42 @@ test("platform cards pause and respect reduced motion", async ({ page }) => {
   await expect(section.locator("li:visible")).toHaveCount(28);
 });
 
-test("first paint stays within the viewport before scripts load", async ({ page }) => {
-  await page.route("**/*.js", route => route.abort());
+test("keyboard users can navigate each platform row", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator("#services h2")).toBeVisible();
-  await expect(page.locator(".stack-card")).toHaveCount(4);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    await page.evaluate(() => document.documentElement.clientWidth),
-  );
+  const lanes = page.locator("#platform .lane");
+  for (const lane of await lanes.all()) {
+    await lane.focus();
+    const position = () => lane.evaluate((el) => el.style.transform);
+    await expect.poll(position).toContain("translateX");
+    const before = await position();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(position).not.toBe(before);
+    await page.keyboard.press("ArrowLeft");
+    await expect.poll(position).toBe(before);
+  }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("first paint fits and all platforms remain reachable", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("#services h2")).toBeVisible();
+    await expect(page.locator(".stack-card")).toHaveCount(4);
+    await expect(page.locator("#platform button")).toBeHidden();
+    await expect(page.locator("#platform li:visible")).toHaveCount(28);
+    for (const lane of await page.locator("#platform .lane").all()) {
+      await expect(lane).toHaveCSS("overflow-x", "auto");
+      await lane.locator("li:visible").last().scrollIntoViewIfNeeded();
+      await expect(lane.locator("li:visible").last()).toBeInViewport();
+    }
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    ).toBeTruthy();
+  });
 });
