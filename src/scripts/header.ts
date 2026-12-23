@@ -36,7 +36,8 @@ parents.forEach((button,index) => {
 });
 new MutationObserver(() => {
   if(panel.inert) return;
-  panel.style.setProperty("--menu-x", trigger.getBoundingClientRect().left - 12 + "px");
+  const rect = trigger.getBoundingClientRect();
+  panel.style.setProperty("--menu-x", rect.left + (rect.width - panel.offsetWidth) / 2 + "px");
   panel.scrollTop = 0;
   select(0);
 }).observe(trigger,{attributes:true,attributeFilter:["aria-expanded"]});
@@ -72,39 +73,38 @@ trigger.addEventListener("keydown", (e) => {
 });
 
 export function bindBrowse() {
-  const content = el("#content");
-  const root = Array.from(content.childNodes);
   const browse = el("#content .browse");
+  const tree = document.createElement("div");
+  tree.id = "mobileServices";
+  tree.className = "tree";
+  tree.hidden = true;
+  browse.after(tree);
+  browse.setAttribute("aria-controls",tree.id);
+  browse.setAttribute("aria-expanded","false");
   browse.onclick = () => {
-    const back = document.createElement("button");
-    back.className = "backTree";
-    const tree = document.createElement("div");
-    tree.className = "tree";
-    const categories = el("#mega .parents").cloneNode(true) as HTMLElement;
-    const buttons = categories.querySelectorAll("button");
-    function showCategories(index: number) {
-      tree.replaceChildren(categories);
-      back.textContent = "← Menu";
-      back.onclick = () => {
-        content.replaceChildren(...root);
-        browse.focus();
-      };
-      dialog.scrollTop = 0;
-      buttons[index].focus();
-    }
-    buttons.forEach((button,i) => {
-      button.removeAttribute("aria-pressed");
-      button.onclick = () => {
-        const group = children[i].cloneNode(true) as HTMLElement;
-        group.hidden = false;
-        tree.replaceChildren(group);
-        back.textContent = "← Categories";
-        back.onclick = () => showCategories(i);
-        dialog.scrollTop = 0;
-        group.querySelector("button")?.focus({preventScroll:true});
-      };
-    });
-    content.replaceChildren(back,tree,el("#mega .seeServices").cloneNode(true));
-    showCategories(0);
+    tree.hidden = !tree.hidden;
+    browse.setAttribute("aria-expanded", String(!tree.hidden));
   };
+  el("#content h2").textContent = "ICP Solutions";
+  const categories = el("#mega .parents").cloneNode(true) as HTMLElement;
+  const buttons = categories.querySelectorAll("button");
+  tree.append(categories,el("#mega .seeServices").cloneNode(true));
+  buttons.forEach((button,i) => {
+    const group = children[i].cloneNode(true) as HTMLElement;
+    group.hidden = true;
+    group.id = "mobileGroup" + i;
+    button.after(group);
+    button.removeAttribute("aria-pressed");
+    button.setAttribute("aria-controls",group.id);
+    button.setAttribute("aria-expanded","false");
+    button.onclick = () => {
+      const expand = group.hidden;
+      buttons.forEach(other => {
+        const open = other === button && expand;
+        other.setAttribute("aria-expanded",String(open));
+        (other.nextElementSibling as HTMLElement).hidden = !open;
+      });
+      button.scrollIntoView({block:"nearest"});
+    };
+  });
 }

@@ -112,34 +112,33 @@ const categories = data as [string, [string,string,number][]][];
   transform: none;
 }
 #siteHeader #mega {
-  width:666px;left:clamp(16px,var(--menu-x,25%),100% - 682px);
+  width:594px;left:clamp(16px,var(--menu-x,25%),100% - 610px);
   border:1px solid #dce5ef;border-radius:20px;padding:0;
   box-shadow:0 12px 36px #132f5517;overscroll-behavior:contain;
   max-height:calc(100dvh - 100px);
 }
-#mega .tree {display:grid;grid-template-columns:270px 1fr;min-height:min(503px,100dvh - 166px)}
-.tree .caption {padding:36px 30px 32px;font:700 15px/20px Urbanist;text-transform:uppercase;color:#576981}
+#mega .tree {display:grid;grid-template-columns:232px 1fr;min-height:min(420px,100dvh - 166px)}
+.tree .caption {padding:25px 24px 22px;font:700 13px/18px Urbanist;text-transform:uppercase;color:#576981}
 .tree .children {padding-bottom:13px}
 .tree .children[hidden]{display:none}
 #mega button,dialog.navSheet .tree button {
   display:block;width:100%;margin:0;border:none;border-radius:0;background:white;
-  text-align:left;color:#132f55;font:680 18px/22px Urbanist;
+  text-align:left;color:#132f55;font:680 16px/20px Urbanist;
 }
-#mega .parents button,dialog.navSheet .parents button {
+#mega .parents button,dialog.navSheet .parents > button {
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px 0 30px;min-height:47.5px;color:#56677c;
+  padding:0 20px 0 24px;min-height:44px;color:#56677c;
 }
 .parents button span,.seeServices span,#content .browse span{
   display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg)
 }
 #mega .parents button[aria-pressed=true],dialog.navSheet .parents button:active{background:#e2eaf2;color:#132f55}
-#mega .children button {padding:18px 24px 18px 30px;min-height:85px}
-#mega .children .caption{padding-bottom:12px}
-.tree small{display:block;color:#586a80;font:500 15.5px/21px Urbanist;margin-top:3px}
+#mega .children button {padding:12px 20px 12px 24px;min-height:70px}
+#mega .children .caption{padding-bottom:10px}
+.tree small{display:block;color:#586a80;font:500 14px/19px Urbanist;margin-top:3px}
 #mega .children button:hover,#mega .seeServices:hover,dialog.navSheet .tree button:hover{background:#eff5fd}
-#mega .seeServices,dialog.navSheet #content .seeServices{border-top:1px solid #dce5ef;padding:0 30px;min-height:63px;font-size:16px;color:#174977}
+#mega .seeServices,dialog.navSheet #content .seeServices{border-top:1px solid #dce5ef;padding:0 24px;min-height:54px;font-size:14px;color:#174977}
 .seeServices span{margin-left:8px}
-#content .browse span{float:right;margin:6px}
 @media(prefers-reduced-motion:no-preference){
  .tree .children:not([hidden]),.navSheet .tree .parents{animation:enterGroup .18s ease-out}
 }
@@ -168,22 +167,28 @@ const categories = data as [string, [string,string,number][]][];
 @media(max-width:1000px){
  #siteHeader .gold{padding:0 14px;font-size:13px;min-height:38px}
  dialog.navSheet {
-  position:fixed;inset:0 0 0 auto;margin:0;width:min(88vw,380px);
+  position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,470px);
   max-width:none;height:100dvh;max-height:none;border:none;border-radius:0;
-  padding:0 22px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
+  padding:0 0 max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
   box-shadow:-16px 0 60px #102e5226;background:white;animation:none;
  }
  dialog.navSheet::backdrop {background:#102e5266;backdrop-filter:blur(3px)}
- dialog.navSheet .close{position:sticky;top:16px;z-index:2;width:44px;height:44px;border-radius:50%;background:#eff5fd}
- dialog.navSheet h2{position:sticky;top:0;background:white;margin:0 0 12px;padding:23px 0;font-size:26px;border-bottom:1px solid #dbe5f1}
- dialog.navSheet #content>:is(button,a),dialog.navSheet summary {
-  display:block;padding:16px 2px;margin:0;font:650 17px Urbanist;border:none;border-bottom:1px solid #e8ecf0;border-radius:0;cursor:pointer
+ dialog.navSheet .close{float:left;position:sticky;top:10px;margin:10px 0 0 7px;z-index:2;width:44px;height:44px;font:400 32px/44px Arial;background:white}
+ dialog.navSheet h2{position:sticky;top:0;z-index:1;background:white;margin:0 0 14px;padding:0 0 0 56px;font:750 21px/64px Urbanist;letter-spacing:-.04em;border-bottom:1px solid #dbe5f1}
+ dialog.navSheet #content>:is(button,a){
+  display:flex;align-items:center;gap:10px;padding:0 20px;min-height:52px;margin:0;font:670 16px Urbanist;border:none;border-radius:0;cursor:pointer
  }
- dialog.navSheet #content .tree button{padding:15px 2px;min-height:54px;border-bottom:1px solid #e9eff6;color:#132f55;font-size:17px}
- dialog.navSheet #content .seeServices{padding:0 2px;border:none}
- dialog.navSheet .tree .caption{padding:14px 0 12px;font-size:14px}
- dialog.navSheet #content .backTree{color:#426286;font-size:15px;border:none;padding:10px 0;min-height:44px}
- dialog.navSheet .tree small{font-size:14px}
+ #content .browse span{transform:rotate(45deg);margin-top:-4px}
+ #content .browse[aria-expanded=true] span{transform:rotate(225deg);margin-top:4px}
+ dialog.navSheet .tree .caption{display:none}
+ dialog.navSheet .parents > button{padding:0 20px 0 28px;min-height:45px;font-size:15px;scroll-margin-top:66px}
+ dialog.navSheet .parents > button[aria-expanded=true]{background:#e2eaf2;color:#132f55}
+ dialog.navSheet .parents > button[aria-expanded=true] span{transform:rotate(45deg)}
+ dialog.navSheet .tree .children{padding:3px 0}
+ dialog.navSheet .children button{padding:10px 18px 10px 28px;font-size:15px;scroll-margin-top:66px}
+ dialog.navSheet .tree small{font:500 13px/18px Urbanist}
+ dialog.navSheet #content .seeServices{padding:0 28px;min-height:46px;border:none}
+ dialog.navSheet #content button:active{background:#eff5fd}
  dialog.navSheet #content :focus-visible{outline:2px solid #b98205;outline-offset:-2px}
  dialog.navSheet[open] #content{animation:none}
 }
