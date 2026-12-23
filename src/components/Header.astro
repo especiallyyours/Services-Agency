@@ -1,2 +1,78 @@
-<header class="wrap"><a class="logo" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#1A365D"/><g transform="translate(6.5 8) scale(1.0)"><path d="M4 6L16 26L11 26L0 8L4 6Z" fill="white"/><path d="M12 4L24 26L18 26L7 6L12 4Z" fill="white"/><path d="M21 4L33 16L21 28L17 24L25 16L17 8L21 4Z" fill="#D4A012"/></g></svg>
-<span>ICP Solutions<small>Agency services</small></span></a><nav><a href="#">Home</a><button id="svc" aria-controls="mega" aria-expanded="false">Services <span>⌄</span></button><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="https://icpsolutions.in/about-us/">About Us</a><i id="bar"></i></nav><a class="phone" href="tel:+914029329474">+91 40 2932 9474</a><button class="gold" onclick="quote()">Contact Us →</button><button class="menu" aria-label="Open menu" onclick="menu()">☰</button><div id="mega" data-lenis-prevent inert><div class="row"><h2>Services</h2><button onclick="directory()">All services →</button></div><div class="tiles"></div></div></header>
+<header class="wrap" id="siteHeader"><a class="logo" href="#" aria-label="ICP Solutions home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#1A365D"/><g transform="translate(6.5 8) scale(1.0)"><path d="M4 6L16 26L11 26L0 8L4 6Z" fill="white"/><path d="M12 4L24 26L18 26L7 6L12 4Z" fill="white"/><path d="M21 4L33 16L21 28L17 24L25 16L17 8L21 4Z" fill="#D4A012"/></g></svg>
+<span>ICP Solutions<small>Agency services</small></span></a>  <nav aria-label="Main navigation">
+    <a href="#">Home</a>
+    <button id="svc" aria-controls="mega" aria-expanded="false">
+      Services
+      <span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span>
+    </button>
+    <button onclick="ways()">How we work</button>
+    <button onclick="reviews()">Testimonials</button>
+    <a href="https://icpsolutions.in/about-us/">About Us</a>
+    <i id="bar" aria-hidden="true"></i>
+  </nav>
+  <a class="phone" href="tel:+914029329474">
+    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.2 2.1a15 15 0 0 0 6.1 6.1L16 14l5 2v3q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>
+    +91 40 2932 9474
+  </a>
+  <button class="gold" onclick="quote()" aria-haspopup="dialog">
+    Contact Us
+    <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+  </button>
+  <button class="menu" aria-label="Open menu" aria-haspopup="dialog" onclick="menu()">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg>
+  </button>
+  <div id="mega" data-lenis-prevent inert role="region" aria-label="Services">
+    <div class="row"><h2>Services</h2><button onclick="directory()">All services →</button></div>
+    <div class="tiles"></div>
+  </div>
+</header>
+<style is:global>
+  #siteHeader {
+    padding-inline: max(4%, (100% - 1390px) / 2);
+    gap: clamp(12px, 1.5vw, 24px);
+    border-bottom: 1px solid #e3ebf5;
+    box-shadow: 0 3px 15px #132f5505;
+  }
+  #siteHeader .logo { line-height: 1.08; text-decoration: none; white-space: nowrap }
+  #siteHeader .logo small { margin-top: 4px }
+  #siteHeader svg[aria-hidden] {
+    fill: none; stroke: currentColor; stroke-width: 1.85;
+    stroke-linecap: round; stroke-linejoin: round; display: block;
+  }
+  #siteHeader nav { gap: clamp(20px, 2.1vw, 34px) }
+  #siteHeader nav > :is(a,button) { font-weight: 650; letter-spacing: -.015em }
+  #siteHeader #bar { left: 0; pointer-events: none }
+  #siteHeader :focus-visible { outline: 3px solid #b98205; outline-offset: -3px; border-radius: 8px }
+  #siteHeader .gold, #siteHeader .phone {
+    align-items: center; justify-content: center; gap: 8px; white-space: nowrap; min-height: 46px;
+  }
+  #siteHeader .gold {
+    display: inline-flex; padding: 0 19px; border-radius: 12px; font-size: 15px;
+    background: #fff; transition: background .22s, box-shadow .22s;
+  }
+  #siteHeader .gold:hover { background: #f3f7fd; box-shadow: 0 4px 12px #132f5515 }
+  #siteHeader .gold svg { transition: transform .22s }
+  #siteHeader .gold:hover svg { transform: translateX(3px) }
+  #siteHeader #mega { padding: 20px max(4%, (100% - 1390px) / 2) 28px; overscroll-behavior: contain }
+  #siteHeader .row { margin-bottom: 12px }
+  #siteHeader .row h2 { font-size: 24px }
+  #siteHeader .row button { min-height: 44px; font-size: 15px }
+  #siteHeader .tiles button { padding: 16px 18px; border-radius: 14px; line-height: 1.25 }
+  #siteHeader .tiles button:hover { background: #f4f8fd; border-color: #a7bcd6 }
+  @media(min-width:1231px){ #siteHeader .phone { display: inline-flex } }
+  @media(max-width:1000px){
+    #siteHeader {gap: 8px}
+    #siteHeader .gold { margin-left:auto; min-height:44px; font-size:14px; padding:0 14px; gap:6px }
+    #siteHeader .menu { display:grid; place-items:center; margin-right:-6px; border-radius:10px }
+    #siteHeader .menu:hover {background:#f0f5fc}
+    #siteHeader .logo {font-size:clamp(18px,4.8vw,21px); gap:7px}
+    #siteHeader .logo svg {width:clamp(32px,8.5vw,38px)}
+    #siteHeader .logo small {font-size:11px}
+  }
+  @media(max-width:360px){
+    #siteHeader {gap:4px; padding-inline: 10px}
+    #siteHeader .logo {font-size:16px;gap:5px}
+    #siteHeader .gold {padding:0 9px; font-size:13px; gap:4px}
+  }
+  @media(prefers-reduced-motion:reduce){#siteHeader *{transition:none!important}}
+</style>
