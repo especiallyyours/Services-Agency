@@ -1,1 +1,316 @@
-<div id="platform"><small>Platforms we work with</small><b><i>shopify</i></b><b>WooCommerce</b><b>BigCommerce</b><b>amazon</b><b>Meta Ads</b><b>Google Ads</b><b>klaviyo</b></div>
+---
+import rows from "../data/platforms.json";
+const labels = [
+  "Marketplaces and storefronts",
+  "Advertising, email and analytics tools",
+];
+---
+
+<section id="platform" aria-labelledby="platform-title">
+  <div class="inner">
+    <h2 id="platform-title">Platforms we work with</h2>
+    <div class="marquee">
+      {rows.map((items, index) => (
+        <div class="lane">
+          {[false, true].map((copy) => (
+            <ul
+              aria-label={copy ? undefined : labels[index]}
+              aria-hidden={copy ? "true" : undefined}
+            >
+              {items.map(({ name, path, color }) => (
+                <li>
+                  {path ? (
+                    <>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={path} fill={color} />
+                      </svg>
+                      {name}
+                    </>
+                  ) : (
+                    <strong style={{ color }}>
+                      {name.split(" ")[0]}
+                      {name.includes(" ") && (
+                        <span class="sr">{name.slice(name.indexOf(" "))}</span>
+                      )}
+                    </strong>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
+    </div>
+    <button type="button" aria-label="Pause platform animation">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path class="pause" d="M4 2h3v12H4zm5 0h3v12H9z" />
+        <path class="play" d="M4 2l10 6-10 6z" />
+      </svg>
+    </button>
+  </div>
+</section>
+<style>
+  #platform {
+    display: block;
+    scroll-margin-top: 86px;
+    background: linear-gradient(115deg, #ecf4ff, white 48%, #eff5fd);
+    padding: 34px 0 22px;
+    border-block: 1px solid #dae4f0;
+    color: #132f55;
+  }
+  .inner {
+    max-width: 1232px;
+    margin: auto;
+    padding: 0 24px;
+    position: relative;
+  }
+  h2 {
+    margin: 0 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 4vw, 18px);
+    font:
+      750 clamp(11px, 3.44vw, 15px)/20px Urbanist,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #132f55;
+  }
+  h2:before,
+  h2:after {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: #d4a012;
+  }
+  .marquee {
+    --space: 14px;
+    display: grid;
+    gap: 16px;
+    overflow: hidden;
+    padding: 8px 0 15px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+    mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  }
+  .marquee:active {
+    cursor: grabbing;
+  }
+  .lane {
+    display: flex;
+    width: max-content;
+  }
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    gap: var(--space);
+    padding: 0 var(--space) 0 0;
+  }
+  li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 62px;
+    padding: 0 22px 0 14px;
+    border: 1px solid #dae4f0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px #132f5508;
+    font: 600 15px Urbanist;
+    white-space: nowrap;
+    transition:
+      transform 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  li:hover {
+    transform: translateY(-3px);
+    border-color: #e7b330;
+    box-shadow: 0 6px 12px #132f5515;
+  }
+  li svg {
+    width: 32px;
+    height: 32px;
+  }
+  strong {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.04em;
+    padding-left: 8px;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  button {
+    position: absolute;
+    right: 18px;
+    top: -12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    fill: #1a365d;
+    border-radius: 50%;
+  }
+  button:hover {
+    background: #fff;
+  }
+  .play,
+  button.paused .pause {
+    display: none;
+  }
+  button.paused .play {
+    display: block;
+  }
+  @media (max-width: 650px) {
+    #platform {
+      padding: 26px 0 13px;
+    }
+    .inner {
+      padding: 0 12px;
+    }
+    li {
+      height: 54px;
+      gap: 9px;
+      font-size: 14px;
+      padding: 0 15px 0 11px;
+    }
+    li svg {
+      width: 26px;
+      height: 26px;
+    }
+    strong {
+      font-size: 17px;
+      padding: 0;
+    }
+    .marquee {
+      --space: 10px;
+      gap: 10px;
+    }
+  }
+  @media (max-width: 460px) {
+    button {
+      position: static;
+      margin: -8px auto -6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    ul[aria-hidden] {
+      display: none;
+    }
+    .marquee {
+      mask-image: none;
+      cursor: auto;
+      touch-action: auto;
+    }
+    .lane {
+      width: auto;
+      min-width: 0;
+    }
+    ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0;
+    }
+    li:hover {
+      transform: none;
+    }
+  }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>("#platform .marquee")!;
+  const toggle = document.querySelector<HTMLButtonElement>("#platform button")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = false,
+    hover = false,
+    visible = false;
+  let drag: { id: number; x: number; lane: HTMLElement } | null = null;
+  const rows = Array.from(
+    box.querySelectorAll<HTMLElement>(".lane"),
+    (lane, i) => ({ lane, x: i ? 185 : 0, speed: i ? -37.41 : 43, width: 0 }),
+  );
+  let frame = 0,
+    last = 0;
+  function paint() {
+    for (const row of rows) {
+      if (!row.width) continue;
+      row.x = ((row.x % row.width) + row.width) % row.width;
+      row.lane.style.transform = reduced.matches
+        ? "none"
+        : "translateX(" + -row.x + "px)";
+    }
+  }
+  function tick(time: number) {
+    const dt = Math.min(time - last, 50) / 1000;
+    last = time;
+    for (const row of rows) row.x += row.speed * dt;
+    paint();
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    paint();
+    if (visible && !paused && !hover && !drag && !reduced.matches) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  const resize = new ResizeObserver(() => {
+    for (const row of rows)
+      row.width = row.lane.firstElementChild!.getBoundingClientRect().width;
+    paint();
+  });
+  rows.forEach((row) => resize.observe(row.lane));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(box);
+  reduced.onchange = sync;
+  toggle.onclick = () => {
+    paused = !paused;
+    toggle.classList.toggle("paused", paused);
+    toggle.setAttribute(
+      "aria-label",
+      paused ? "Play platform animation" : "Pause platform animation",
+    );
+    sync();
+  };
+  box.onpointerenter = (e) => {
+    hover = e.pointerType === "mouse";
+    sync();
+  };
+  box.onpointerleave = () => {
+    hover = false;
+    sync();
+  };
+  box.onpointerdown = (e) => {
+    const lane = (e.target as Element).closest<HTMLElement>(".lane");
+    if (!lane || reduced.matches || !e.isPrimary || e.button !== 0) return;
+    drag = { lane, x: e.clientX, id: e.pointerId };
+    box.setPointerCapture(e.pointerId);
+    sync();
+  };
+  box.onpointermove = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const row = rows.find((r) => r.lane === drag?.lane)!;
+    row.x += drag.x - e.clientX;
+    drag.x = e.clientX;
+    paint();
+  };
+  box.onlostpointercapture = () => {
+    drag = null;
+    sync();
+  };
+</script>

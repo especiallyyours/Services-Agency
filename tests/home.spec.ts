@@ -57,3 +57,30 @@ test("browse service categories", async ({page}, info) => {
     await expect(page.locator("#svc")).toBeFocused();
   }
 });
+
+test("platform cards pause and respect reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#platform");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByRole("listitem")).toHaveCount(28);
+  await section
+    .getByRole("button", { name: "Pause platform animation" })
+    .click();
+  const lane = section.locator(".lane").first();
+  const position = () => lane.evaluate((el) => el.style.transform);
+  const stopped = await position();
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  expect(await position()).toEqual(stopped);
+  await section
+    .getByRole("button", { name: "Play platform animation" })
+    .click();
+  await expect.poll(position).not.toBe(stopped);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(lane).toHaveCSS("transform", "none");
+  await expect(section.locator("li:visible")).toHaveCount(28);
+});
