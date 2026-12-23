@@ -447,3 +447,5 @@ Object.assign(window, {
   quote,
   jumpTo,
 });
+
+if (import.meta.env.DEV || import.meta.env.HEADER_PREVIEW) import("../experiments/header");
