@@ -34,12 +34,6 @@ const labels = [
         </div>
       ))}
     </div>
-    <button type="button" aria-label="Pause platform animation">
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <path class="pause" d="M4 2h3v12H4zm5 0h3v12H9z" />
-        <path class="play" d="M4 2l10 6-10 6z" />
-      </svg>
-    </button>
   </div>
 </section>
 <style>
@@ -131,30 +125,6 @@ const labels = [
     width: 32px;
     height: 32px;
   }
-  button {
-    position: absolute;
-    right: 18px;
-    top: -12px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    fill: #1a365d;
-    border-radius: 50%;
-  }
-  button:hover {
-    background: #fff;
-  }
-  .play,
-  button.paused .pause {
-    display: none;
-  }
-  button.paused .play {
-    display: block;
-  }
   @media (max-width: 650px) {
     #platform {
       padding: 26px 0 13px;
@@ -179,12 +149,6 @@ const labels = [
       gap: 10px;
     }
   }
-  @media (max-width: 460px) {
-    button {
-      position: static;
-      margin: -8px auto -6px;
-    }
-  }
   .lane:focus-visible {
     outline: 2px solid #b98205;
     outline-offset: -2px;
@@ -204,14 +168,10 @@ const labels = [
     transform: none;
     overflow-x: auto;
   }
-  .marquee:not(.ready) + button {
-    visibility: hidden;
-  }
   .marquee:not(.ready) ul[aria-hidden] {
     display: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    button,
     ul[aria-hidden] {
       display: none;
     }

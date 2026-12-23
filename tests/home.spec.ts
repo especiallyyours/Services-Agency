@@ -58,30 +58,18 @@ test("browse service categories", async ({page}, info) => {
   }
 });
 
-test("platform cards pause and respect reduced motion", async ({ page }) => {
+test("platform cards scroll and respect reduced motion", async ({ page }) => {
   await page.goto("/");
   const section = page.locator("#platform");
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByRole("listitem")).toHaveCount(28);
   // Native image dragging would interrupt dragging the row.
   await expect(section.locator('img:not([draggable="false"])')).toHaveCount(0);
-  await section
-    .getByRole("button", { name: "Pause platform animation" })
-    .click();
+  await expect(section.getByRole("button")).toHaveCount(0);
   const lane = section.locator(".lane").first();
   const position = () => lane.evaluate((el) => el.style.transform);
-  const stopped = await position();
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
-  );
-  expect(await position()).toEqual(stopped);
-  await section
-    .getByRole("button", { name: "Play platform animation" })
-    .click();
-  await expect.poll(position).not.toBe(stopped);
+  const start = await position();
+  await expect.poll(position).not.toBe(start);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(lane).toHaveCSS("transform", "none");
   await expect(section.locator("li:visible")).toHaveCount(28);
@@ -110,7 +98,6 @@ test.describe("without JavaScript", () => {
     await page.goto("/");
     await expect(page.locator("#services h2")).toBeVisible();
     await expect(page.locator(".stack-card")).toHaveCount(4);
-    await expect(page.locator("#platform button")).toBeHidden();
     await expect(page.locator("#platform li:visible")).toHaveCount(28);
     for (const lane of await page.locator("#platform .lane").all()) {
       await expect(lane).toHaveCSS("overflow-x", "auto");

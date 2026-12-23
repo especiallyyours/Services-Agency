@@ -1,9 +1,7 @@
 export {};
 const box = document.querySelector<HTMLElement>("#platform .marquee")!;
-const toggle = document.querySelector<HTMLButtonElement>("#platform button")!;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-let paused = false,
-  hover = false,
+let hover = false,
   visible = false;
 let drag: { id: number; x: number; lane: HTMLElement } | null = null;
 const rows = Array.from(
@@ -33,7 +31,6 @@ function sync() {
   paint();
   if (
     visible &&
-    !paused &&
     !hover &&
     !box.querySelector(".lane:focus-visible") &&
     !drag &&
@@ -75,15 +72,6 @@ for (const row of rows) {
     sync();
   };
 }
-toggle.onclick = () => {
-  paused = !paused;
-  toggle.classList.toggle("paused", paused);
-  toggle.setAttribute(
-    "aria-label",
-    paused ? "Play platform animation" : "Pause platform animation",
-  );
-  sync();
-};
 box.onpointerenter = (e) => {
   hover = e.pointerType === "mouse";
   sync();
