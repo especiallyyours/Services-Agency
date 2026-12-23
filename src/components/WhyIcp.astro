@@ -1,0 +1,55 @@
+---
+// Sample content: replace the figures and wording with approved facts before launch.
+const figures = [
+  ["00+", "Years in ecommerce"],
+  ["00+", "Stores supported"],
+  ["00", "Specialists on the team"],
+];
+const reasons = [
+  ["One team", "Store, marketing and support work handled together."],
+  ["Clear scope", "You see what is included before work starts."],
+  ["Flexible terms", "Start with one task and grow when it suits you."],
+];
+---
+<section id="why" aria-labelledby="why-title">
+  <div class="why-inner">
+    <div class="why-intro">
+      <p class="why-eyebrow">Why ICP Solutions <span>Sample content</span></p>
+      <h2 id="why-title">One partner for the work behind your store.</h2>
+      <dl class="why-figures">
+        {figures.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+    <ul class="why-reasons">
+      {reasons.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+    </ul>
+  </div>
+</section>
+<style is:inline>
+  #why { padding: 72px 16px; background: #132f55; color: #fff; font-family: Urbanist, sans-serif; }
+  #why .why-inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: center; max-width: 1520px; margin: auto; }
+  #why .why-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 12px; font-weight: 780; letter-spacing: .17em; text-transform: uppercase; }
+  #why .why-eyebrow::before { content: ""; width: 32px; height: 2px; background: #d4a012; }
+  #why .why-eyebrow span { padding: 2px 10px; border: 1px dashed #f8c74c; border-radius: 99px; color: #f8c74c; letter-spacing: 0; text-transform: none; font-weight: 600; }
+  #why h2 { max-width: 560px; margin: 0; font-size: clamp(30px, 3.6vw, 48px); font-weight: 750; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+  #why .why-figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 40px 0 0; border-top: 1px solid #ffffff26; }
+  #why .why-figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 24px 16px 0; border-left: 1px solid #ffffff26; }
+  #why .why-figures div:first-child { padding-left: 0; border-left: 0; }
+  #why dd { margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 750; line-height: 1; color: #f8c74c; }
+  #why dt { font-size: 14px; line-height: 1.4; color: #d5dee8; }
+  #why .why-reasons { margin: 0; padding: 0; list-style: none; }
+  #why li { padding: 24px 0; border-top: 1px solid #ffffff26; }
+  #why li:last-child { border-bottom: 1px solid #ffffff26; }
+  #why h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+  #why li p { margin: 0; font-size: 16px; line-height: 1.6; color: #d5dee8; }
+  @media (max-width: 840px) {
+    #why { padding: 48px 20px; }
+    #why .why-inner { grid-template-columns: 1fr; gap: 32px; }
+    #why .why-figures { margin-top: 28px; }
+    #why .why-figures div { padding: 20px 10px 0; }
+    #why dt { font-size: 13px; }
+    #why li { padding: 18px 0; }
+    #why h3 { font-size: 18px; }
+    #why li p { font-size: 15px; }
+  }
+</style>

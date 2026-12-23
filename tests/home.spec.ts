@@ -28,7 +28,7 @@ test("responsive hero, services, work options and stories", async ({
   if (mobile) await page.locator("header .menu").click();
   await page
     .locator(mobile ? "dialog" : "nav")
-    .getByText("How we work", { exact: true })
+    .getByText("Ways to work", { exact: true })
     .click();
   await expect(page.locator("#projects h2")).toBeInViewport();
   expect(errors).toEqual([]);
@@ -112,4 +112,19 @@ test.describe("without JavaScript", () => {
       ),
     ).toBeTruthy();
   });
+});
+
+test("sample sections and footer link", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#why h2")).toBeVisible();
+  await page.locator('footer a[href="#faq"]').click();
+  await expect(page.locator("#faq h2")).toBeInViewport();
+  const items = page.locator("#faq details");
+  await expect(items.first().locator("p")).toBeVisible();
+  await items.nth(1).locator("summary").click();
+  await expect(items.nth(1).locator("p")).toBeVisible();
+  await expect(items.first().locator("p")).toBeHidden();
+  expect(
+    await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+  ).toBeTruthy();
 });

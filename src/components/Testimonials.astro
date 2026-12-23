@@ -1,7 +1,7 @@
 ---
 import testimonials from '../data/testimonials.json'
 ---
-<div id="testimonials"><div class="inside"><div class="eyebrow">Testimonials</div><div class="headrow"><h2>What our global clients say<em>.</em></h2><div class="arrows"><span class="rating"><i>★</i> 4.9 client rating</span><button aria-label="Previous testimonial" id="prev">←</button><button aria-label="Next testimonial" id="next">→</button></div></div><div id="stories" tabindex="0" aria-label="Client testimonials" data-lenis-prevent-horizontal>
+<div id="testimonials"><div class="inside"><div class="eyebrow">Testimonials</div><div class="headrow"><h2>What our global clients say<em>.</em></h2><div class="arrows"><button aria-label="Previous testimonial" id="prev">←</button><button aria-label="Next testimonial" id="next">→</button></div></div><div id="stories" tabindex="0" aria-label="Client testimonials" data-lenis-prevent-horizontal>
 {testimonials.map(([type,words,initials,person,role])=>
 <div><strong>{type}</strong><blockquote>{words}</blockquote><div class="by"><i>{initials}</i><span><strong>{person}</strong>{role}</span></div></div>)}
 </div></div></div>

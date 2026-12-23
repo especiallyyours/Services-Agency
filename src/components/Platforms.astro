@@ -17,10 +17,10 @@ const labels = [
               aria-label={copy ? undefined : labels[index]}
               aria-hidden={copy ? "true" : undefined}
             >
-              {items.map(({ name, path, color, image }) => (
+              {items.map(({ name, path, color, image, viewBox }) => (
                 <li>
                   {path ? (
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <svg viewBox={viewBox ?? "0 0 24 24"} class:list={{ wide: viewBox }} aria-hidden="true">
                       <path d={path} fill={color} />
                     </svg>
                   ) : (
@@ -125,6 +125,10 @@ const labels = [
     width: 32px;
     height: 32px;
   }
+  li svg.wide {
+    width: 64px;
+    height: auto;
+  }
   @media (max-width: 650px) {
     #platform {
       padding: 26px 0 13px;
@@ -142,6 +146,10 @@ const labels = [
     li img {
       width: 26px;
       height: 26px;
+    }
+    li svg.wide {
+      width: 52px;
+      height: auto;
     }
 
     .marquee {

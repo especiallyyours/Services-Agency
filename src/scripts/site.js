@@ -56,7 +56,7 @@ function ways() {
 function menu() {
   show(
     "Menu",
-    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
+    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">Ways to work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
   );
   bindBrowse();
 }
