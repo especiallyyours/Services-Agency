@@ -33,3 +33,27 @@ test("responsive hero, services, work options and stories", async ({
   await expect(page.locator("#projects h2")).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+test("browse service categories", async ({page}, info) => {
+  await page.goto("/");
+  if (info.project.name === "phone") {
+    await page.locator(".menu").click();
+    await page.locator(".browse").click();
+    await page.locator("dialog .parents > button").nth(1).click();
+    await expect(page.locator("dialog .children:visible")).toContainText("Shopify stores");
+    await page.locator("dialog .parents > button").first().click();
+    await expect(page.locator("dialog .children:visible")).toHaveCount(1);
+    await page.locator("dialog .parents > button").first().click();
+    await expect(page.locator("dialog .children:visible")).toHaveCount(0);
+    await expect(page.locator("dialog .parents")).toBeVisible();
+  } else {
+    await page.locator("#svc").click();
+    const trigger = await page.locator("#svc").boundingBox();
+    const panel = await page.locator("#mega").boundingBox();
+    expect(panel!.x + panel!.width / 2).toBeCloseTo(trigger!.x + trigger!.width / 2, 0);
+    await page.locator(".parents button").nth(1).hover();
+    await expect(page.locator(".children:visible")).toContainText("Shopify stores");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#svc")).toBeFocused();
+  }
+});
