@@ -117,7 +117,7 @@ const categories = data as [string, [string,string,number][]][];
   box-shadow:0 12px 36px #132f5517;overscroll-behavior:contain;
   max-height:calc(100dvh - 100px);
 }
-#mega .tree {display:grid;grid-template-columns:232px 1fr;min-height:min(420px,100dvh - 166px)}
+#mega .tree {overflow-x:clip;display:grid;grid-template-columns:232px 1fr;min-height:min(420px,100dvh - 166px)}
 .tree .caption {padding:25px 24px 22px;font:700 13px/18px Urbanist;text-transform:uppercase;color:#576981}
 .tree .children {padding-bottom:13px}
 .tree .children[hidden]{display:none}
