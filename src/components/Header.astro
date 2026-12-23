@@ -1,3 +1,7 @@
+---
+import data from "../data/navigation.json";
+const categories = data as [string, [string,string,number][]][];
+---
 <header class="wrap" id="siteHeader"><a class="logo" href="#" aria-label="ICP Solutions home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#1A365D"/><g transform="translate(6.5 8) scale(1.0)"><path d="M4 6L16 26L11 26L0 8L4 6Z" fill="white"/><path d="M12 4L24 26L18 26L7 6L12 4Z" fill="white"/><path d="M21 4L33 16L21 28L17 24L25 16L17 8L21 4Z" fill="#D4A012"/></g></svg>
 <span>ICP Solutions<small>Agency services</small></span></a>  <nav aria-label="Main navigation">
     <a href="#">Home</a>
@@ -22,8 +26,17 @@
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg>
   </button>
   <div id="mega" data-lenis-prevent inert role="region" aria-label="Services">
-    <div class="row"><h2>Services</h2><button onclick="directory()">All services →</button></div>
-    <div class="tiles"></div>
+    <div class="tree">
+      <div class="parents">
+        <div class="caption">Categories</div>
+        {categories.map(([name],i)=><button aria-pressed={i===0}>{name}<span aria-hidden="true"></span></button>)}
+      </div>
+      {categories.map(([name,items],i)=><div class="children" hidden={i!==0}>
+        <div class="caption">{name}</div>
+        {items.map(([label,description,id])=><button onclick={`detail(${id})`}>{label}<small>{description}</small></button>)}
+      </div>)}
+    </div>
+    <button class="seeServices" onclick="jumpTo('services')">See all services <span aria-hidden="true"></span></button>
   </div>
 </header>
 <style is:global>
@@ -53,12 +66,6 @@
   #siteHeader .gold:hover { background: #f3f7fd; box-shadow: 0 4px 12px #132f5515 }
   #siteHeader .gold svg { transition: transform .22s }
   #siteHeader .gold:hover svg { transform: translateX(3px) }
-  #siteHeader #mega { padding: 20px max(4%, (100% - 1390px) / 2) 28px; overscroll-behavior: contain }
-  #siteHeader .row { margin-bottom: 12px }
-  #siteHeader .row h2 { font-size: 24px }
-  #siteHeader .row button { min-height: 44px; font-size: 15px }
-  #siteHeader .tiles button { padding: 16px 18px; border-radius: 14px; line-height: 1.25 }
-  #siteHeader .tiles button:hover { background: #f4f8fd; border-color: #a7bcd6 }
   @media(min-width:1231px){ #siteHeader .phone { display: inline-flex } }
   @media(max-width:1000px){
     #siteHeader {gap: 8px}
@@ -105,49 +112,38 @@
   transform: none;
 }
 #siteHeader #mega {
-  border-radius: 0 0 24px 24px;
-  box-shadow: 0 25px 36px #132f5518;
+  width:666px;left:clamp(16px,var(--menu-x,25%),100% - 682px);
+  border:1px solid #dce5ef;border-radius:20px;padding:0;
+  box-shadow:0 12px 36px #132f5517;overscroll-behavior:contain;
+  max-height:calc(100dvh - 100px);
 }
-#siteHeader .tiles {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+#mega .tree {display:grid;grid-template-columns:270px 1fr;min-height:min(503px,100dvh - 166px)}
+.tree .caption {padding:36px 30px 32px;font:700 15px/20px Urbanist;text-transform:uppercase;color:#576981}
+.tree .children {padding-bottom:13px}
+.tree .children[hidden]{display:none}
+#mega button,dialog.navSheet .tree button {
+  display:block;width:100%;margin:0;border:none;border-radius:0;background:white;
+  text-align:left;color:#132f55;font:680 18px/22px Urbanist;
 }
-#siteHeader .cluster h3,
-dialog.navSheet .cluster h3 {
-  font: 750 12px Urbanist;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #536984;
-  margin: 6px 0 10px;
-  padding: 0 10px;
+#mega .parents button,dialog.navSheet .parents button {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px 0 30px;min-height:47.5px;color:#56677c;
 }
-#siteHeader .cluster button,
-dialog.navSheet .cluster button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 9px 10px;
-  font-size: 15px;
-  border: 0;
-  background: white;
-  width: 100%;
-  border-radius: 10px;
-  text-align: left;
-  color: #132f55;
+.parents button span,.seeServices span,#content .browse span{
+  display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg)
 }
-#siteHeader .cluster button:is(:hover, :focus-visible),
-dialog.navSheet .cluster button:hover {
-  background: #eff5fd;
+#mega .parents button[aria-pressed=true],dialog.navSheet .parents button:active{background:#e2eaf2;color:#132f55}
+#mega .children button {padding:18px 24px 18px 30px;min-height:85px}
+#mega .children .caption{padding-bottom:12px}
+.tree small{display:block;color:#586a80;font:500 15.5px/21px Urbanist;margin-top:3px}
+#mega .children button:hover,#mega .seeServices:hover,dialog.navSheet .tree button:hover{background:#eff5fd}
+#mega .seeServices,dialog.navSheet #content .seeServices{border-top:1px solid #dce5ef;padding:0 30px;min-height:63px;font-size:16px;color:#174977}
+.seeServices span{margin-left:8px}
+#content .browse span{float:right;margin:6px}
+@media(prefers-reduced-motion:no-preference){
+ .tree .children:not([hidden]),.navSheet .tree .parents{animation:enterGroup .18s ease-out}
 }
-.cluster svg {
-  flex-shrink: 0;
-  color: #2c5782;
-}
-#siteHeader .row {
-  border-bottom: 1px solid #e7eef5;
-  padding: 0 8px 10px;
-}
+@keyframes enterGroup{from{opacity:.4;transform:translateX(6px)}}
 @media (prefers-reduced-motion: reduce) {
   #siteHeader,
   #siteHeader *,
@@ -183,11 +179,12 @@ dialog.navSheet .cluster button:hover {
  dialog.navSheet #content>:is(button,a),dialog.navSheet summary {
   display:block;padding:16px 2px;margin:0;font:650 17px Urbanist;border:none;border-bottom:1px solid #e8ecf0;border-radius:0;cursor:pointer
  }
- dialog.navSheet summary::after{content:"+";float:right}
- dialog.navSheet details[open] summary::after{content:"−"}
- dialog.navSheet details{padding:0;border:none}
- dialog.navSheet .cluster h3{margin-top:18px}
- dialog.navSheet .cluster button{margin:0}
+ dialog.navSheet #content .tree button{padding:15px 2px;min-height:54px;border-bottom:1px solid #e9eff6;color:#132f55;font-size:17px}
+ dialog.navSheet #content .seeServices{padding:0 2px;border:none}
+ dialog.navSheet .tree .caption{padding:14px 0 12px;font-size:14px}
+ dialog.navSheet #content .backTree{color:#426286;font-size:15px;border:none;padding:10px 0;min-height:44px}
+ dialog.navSheet .tree small{font-size:14px}
+ dialog.navSheet #content :focus-visible{outline:2px solid #b98205;outline-offset:-2px}
  dialog.navSheet[open] #content{animation:none}
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}

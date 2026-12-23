@@ -1,4 +1,4 @@
-import { serviceLinks } from "./header";
+import { bindBrowse } from "./header";
 import { cards } from "./hero";
 import { gsap } from "gsap";
 import Lenis from "lenis";
@@ -56,10 +56,9 @@ function ways() {
 function menu() {
   show(
     "Menu",
-    '<button onclick="jumpTo(&quot;services&quot;)">Services</button><details><summary>Browse all 12 services</summary>' +
-      serviceLinks() +
-      '</details><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
+    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
   );
+  bindBrowse();
 }
 
 function reviews() {

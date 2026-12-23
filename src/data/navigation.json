@@ -1,0 +1,39 @@
+[
+ ["Catalog & products", [
+  ["Product listings","Add titles, descriptions and variants",0],
+  ["Catalog cleanup","Fix duplicates and missing product data",0],
+  ["Product sourcing","Find suppliers and compare products",9],
+  ["Marketplace listings","Prepare listings for Amazon and more",8],
+  ["Dropshipping","Connect suppliers and sync inventory",10]
+ ]],
+ ["Web development", [
+  ["Shopify stores","Build and launch your storefront",1],
+  ["Store migration","Move products, pages and collections",1],
+  ["Checkout optimization","Simplify the path to purchase",1]
+ ]],
+ ["Design & creative", [
+  ["Product imagery","Prepare images for every channel",2],
+  ["Brand design","Create a consistent visual identity",2],
+  ["Video production","Show products in action",3]
+ ]],
+ ["Digital marketing", [
+  ["Paid campaigns","Reach shoppers across ad platforms",4],
+  ["Search optimization","Improve product visibility in search",5],
+  ["Email & SMS","Build automated customer journeys",6]
+ ]],
+ ["Marketplaces", [
+  ["Marketplace setup","Launch a new seller account",8],
+  ["Listing optimization","Improve titles, images and keywords",8],
+  ["Order fulfillment","Coordinate orders with suppliers",10]
+ ]],
+ ["Customer support", [
+  ["Live chat","Answer questions as customers shop",11],
+  ["Order support","Help shoppers track deliveries",11],
+  ["Returns & exchanges","Guide customers through returns",11]
+ ]],
+ ["Data & analytics", [
+  ["Sales dashboards","Track performance in one place",7],
+  ["Conversion tracking","Measure each step to checkout",7],
+  ["Campaign reporting","Compare results across channels",7]
+ ]]
+]

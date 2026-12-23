@@ -1,55 +1,10 @@
 import { gsap } from "gsap";
-import { services } from "../data/catalog";
-import icons from "../data/icons.json";
 const el = (selector: string) => document.querySelector<HTMLElement>(selector)!;
 const header = el("#siteHeader"),
   trigger = el("#svc"),
-  panel = el("#mega"),
-  grid = el("#mega .tiles");
+  panel = el("#mega");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const mobile = matchMedia("(max-width:1000px)");
-const titles = [
-  "Catalog management",
-  "Website development",
-  "Graphic design",
-  "Video & AI production",
-  "Digital marketing",
-  "SEO & local SEO",
-  "Email & SMS",
-  "Data analytics",
-  "Marketplaces",
-  "Product sourcing",
-  "Dropshipping",
-  "Customer support",
-];
-const groups = Array.from(new Set(services.map((s) => s.cat)));
-export function serviceLinks() {
-  return groups
-    .map(
-      (cat) =>
-        '<div class="cluster"><h3>' +
-        cat +
-        "</h3>" +
-        services
-          .map((s, i) =>
-            s.cat === cat
-              ? '<button onclick="detail(' +
-                i +
-                ')" aria-label="' +
-                s.title +
-                '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-                icons[s.icon as keyof typeof icons] +
-                "</svg>" +
-                titles[i] +
-                "</button>"
-              : "",
-          )
-          .join("") +
-        "</div>",
-    )
-    .join("");
-}
-grid.innerHTML = serviceLinks();
 if (!reduced.matches)
   gsap.fromTo(
     header.querySelectorAll(
@@ -64,30 +19,38 @@ if (!reduced.matches)
       clearProps: "opacity,transform",
     },
   );
+
+const parents = Array.from(panel.querySelectorAll<HTMLButtonElement>(".parents button"));
+const children = Array.from(panel.querySelectorAll<HTMLElement>(".children"));
+function select(index: number) {
+  parents.forEach((button,i) => {
+    button.setAttribute("aria-pressed",String(index === i));
+    children[i].hidden = index !== i;
+  });
+}
+parents.forEach((button,index) => {
+  button.onfocus = button.onclick = () => select(index);
+  button.onpointerenter = event => {
+    if(event.pointerType === "mouse" && !panel.querySelector(".children :focus")) select(index);
+  };
+});
 new MutationObserver(() => {
-  if (panel.inert || reduced.matches) return;
-  gsap.fromTo(
-    grid.querySelectorAll(".cluster"),
-    { opacity: 0, y: 9 },
-    {
-      y: 0,
-      opacity: 1,
-      duration: 0.24,
-      stagger: 0.045,
-      clearProps: "opacity,transform",
-    },
-  );
-}).observe(trigger, { attributes: true, attributeFilter: ["aria-expanded"] });
-// Arrow navigation complements the site's existing Tab and Escape handling.
-panel.addEventListener("keydown", (e) => {
-  if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+  if(panel.inert) return;
+  panel.style.setProperty("--menu-x", trigger.getBoundingClientRect().left - 12 + "px");
+  panel.scrollTop = 0;
+  select(0);
+}).observe(trigger,{attributes:true,attributeFilter:["aria-expanded"]});
+panel.addEventListener("keydown", e => {
+  const active = document.activeElement as HTMLButtonElement;
+  const index = parents.indexOf(active);
+  const current = children.findIndex(group => !group.hidden);
+  const list = index >= 0 ? parents : Array.from(children[current].querySelectorAll("button"));
+  if(index >= 0 && e.key === "ArrowRight") children[index].querySelector("button")?.focus();
+  else if(e.key === "ArrowLeft") parents[current].focus();
+  else if(["ArrowDown","ArrowUp"].includes(e.key))
+    list[(list.indexOf(active) + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length].focus();
+  else return;
   e.preventDefault();
-  const list = Array.from(panel.querySelectorAll("button"));
-  list[
-    (list.indexOf(document.activeElement as HTMLButtonElement) +
-      (e.key === "ArrowDown" ? 1 : list.length - 1)) %
-      list.length
-  ].focus();
 });
 const dialog = document.querySelector("dialog")!;
 
@@ -107,3 +70,41 @@ trigger.addEventListener("keydown", (e) => {
       panel.querySelector("button")?.focus({ preventScroll: true });
   });
 });
+
+export function bindBrowse() {
+  const content = el("#content");
+  const root = Array.from(content.childNodes);
+  const browse = el("#content .browse");
+  browse.onclick = () => {
+    const back = document.createElement("button");
+    back.className = "backTree";
+    const tree = document.createElement("div");
+    tree.className = "tree";
+    const categories = el("#mega .parents").cloneNode(true) as HTMLElement;
+    const buttons = categories.querySelectorAll("button");
+    function showCategories(index: number) {
+      tree.replaceChildren(categories);
+      back.textContent = "← Menu";
+      back.onclick = () => {
+        content.replaceChildren(...root);
+        browse.focus();
+      };
+      dialog.scrollTop = 0;
+      buttons[index].focus();
+    }
+    buttons.forEach((button,i) => {
+      button.removeAttribute("aria-pressed");
+      button.onclick = () => {
+        const group = children[i].cloneNode(true) as HTMLElement;
+        group.hidden = false;
+        tree.replaceChildren(group);
+        back.textContent = "← Categories";
+        back.onclick = () => showCategories(i);
+        dialog.scrollTop = 0;
+        group.querySelector("button")?.focus({preventScroll:true});
+      };
+    });
+    content.replaceChildren(back,tree,el("#mega .seeServices").cloneNode(true));
+    showCategories(0);
+  };
+}
