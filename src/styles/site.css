@@ -2051,3 +2051,41 @@ html:has(dialog[open]) {
   font-display: swap;
   src: url(/assets/inter.woff2) format("woff2");
 }
+
+/* Start entrances on first paint so late JavaScript never hides visible content. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes headerIn {
+    from { opacity: .4; translate: 0 -5px }
+  }
+  #siteHeader :is(.logo, nav > button, nav > a, .phone, .gold, .menu) {
+    animation: headerIn .29s ease-out backwards;
+  }
+  #siteHeader nav > :nth-child(1) { animation-delay: 35ms }
+  #siteHeader nav > :nth-child(2) { animation-delay: 70ms }
+  #siteHeader nav > :nth-child(3) { animation-delay: 105ms }
+  #siteHeader nav > :nth-child(4) { animation-delay: 140ms }
+  #siteHeader nav > :nth-child(5) { animation-delay: 175ms }
+  #siteHeader .phone { animation-delay: 210ms }
+  #siteHeader .gold { animation-delay: 245ms }
+  #siteHeader .menu { animation-delay: 280ms }
+  @keyframes heroIn {
+    from { opacity: 0; translate: 0 18px }
+  }
+  #message, #message small, #phoneHero > :is(small,h1,.action) {
+    animation: heroIn .54s ease-out backwards;
+  }
+  #message small { animation-delay: 60ms }
+  #phoneHero h1 { animation-delay: 120ms }
+  #phoneHero .action { animation-delay: 240ms }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(.92) }
+  }
+  #phoneGrid button {
+    animation: cardIn .58s cubic-bezier(.22,1,.36,1) .36s backwards;
+  }
+  #phoneGrid button:nth-child(2) { animation-delay: 455ms }
+  #phoneGrid button:nth-child(3) { animation-delay: 550ms }
+  #phoneGrid button:nth-child(4) { animation-delay: 645ms }
+  #phoneGrid button:nth-child(5) { animation-delay: 740ms }
+  #phoneGrid button:nth-child(6) { animation-delay: 835ms }
+}

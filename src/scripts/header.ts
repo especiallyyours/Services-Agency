@@ -1,25 +1,7 @@
-import { gsap } from "gsap";
 const el = (selector: string) => document.querySelector<HTMLElement>(selector)!;
-const header = el("#siteHeader"),
-  trigger = el("#svc"),
+const trigger = el("#svc"),
   panel = el("#mega");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const mobile = matchMedia("(max-width:1000px)");
-if (!reduced.matches)
-  gsap.fromTo(
-    header.querySelectorAll(
-      ".logo, nav > button, nav > a, .phone, .gold, .menu",
-    ),
-    { opacity: 0.4, y: -5 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.29,
-      stagger: 0.035,
-      clearProps: "opacity,transform",
-    },
-  );
-
 const parents = Array.from(panel.querySelectorAll<HTMLButtonElement>(".parents button"));
 const children = Array.from(panel.querySelectorAll<HTMLElement>(".children"));
 function select(index: number) {

@@ -172,12 +172,11 @@ gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
     };
   }
 });
-const sectionRoot = document
-  .getElementById("originalSections")
-  .attachShadow({ mode: "open" });
-sectionRoot.append(
-  document.querySelector("#originalSections template").content.cloneNode(true),
-);
+// Use the pre-rendered sections, with a fallback for older browsers.
+const host = document.getElementById("originalSections");
+const sectionRoot = host.shadowRoot || host.attachShadow({ mode: "open" });
+const template = host.querySelector("template");
+if (template) sectionRoot.append(template.content);
 ((root) => {
   {
     const DATA = Object.fromEntries(

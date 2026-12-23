@@ -84,3 +84,14 @@ test("platform cards pause and respect reduced motion", async ({ page }) => {
   await expect(lane).toHaveCSS("transform", "none");
   await expect(section.locator("li:visible")).toHaveCount(28);
 });
+
+test("first paint stays within the viewport before scripts load", async ({ page }) => {
+  await page.route("**/*.js", route => route.abort());
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator("#services h2")).toBeVisible();
+  await expect(page.locator(".stack-card")).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  );
+});

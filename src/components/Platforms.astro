@@ -85,6 +85,8 @@ const labels = [
     background: #d4a012;
   }
   .marquee {
+    /* Keep absolute accessible labels inside the clipped track before JS starts. */
+    position: relative;
     --space: 14px;
     display: grid;
     gap: 16px;
@@ -94,6 +96,9 @@ const labels = [
     user-select: none;
     cursor: grab;
     mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lane:nth-child(2) { transform: translateX(-185px); }
   }
   .marquee:active {
     cursor: grabbing;
