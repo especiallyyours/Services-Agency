@@ -63,6 +63,8 @@ test("platform cards pause and respect reduced motion", async ({ page }) => {
   const section = page.locator("#platform");
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByRole("listitem")).toHaveCount(28);
+  // Native image dragging would interrupt dragging the row.
+  await expect(section.locator('img:not([draggable="false"])')).toHaveCount(0);
   await section
     .getByRole("button", { name: "Pause platform animation" })
     .click();
