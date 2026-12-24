@@ -168,6 +168,8 @@ gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
   if (matchMedia("(pointer:fine)").matches) {
     const len = (window.pageLenis = new Lenis({
       autoRaf: true,
+      lerp: 0.16,
+      wheelMultiplier: 1.08,
       prevent: () => !!$("dialog").open,
     }));
     return () => {
