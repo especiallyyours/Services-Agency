@@ -6,7 +6,7 @@ test("responsive hero, services, work options and stories", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   const mobile = info.project.name === "phone";
-  await expect(page.locator(".tile")).toHaveCount(5);
+  await expect(page.locator(".tile")).toHaveCount(7);
   await expect(
     page.locator(mobile ? "#phoneGrid button" : "#flow .service"),
   ).toHaveCount(6);
@@ -38,6 +38,7 @@ test("browse service categories", async ({page}, info) => {
   await page.goto("/");
   if (info.project.name === "phone") {
     await page.locator(".menu").click();
+    await expect(page.locator("dialog h2 img")).toHaveAttribute("alt", "Rulas Informatics");
     await page.locator(".browse").click();
     await page.locator("dialog .parents > button").nth(1).click();
     await expect(page.locator("dialog .children:visible")).toContainText("Shopify Development");
@@ -158,11 +159,25 @@ test("more FAQ questions can be revealed", async ({ page }) => {
   await expect(last.locator("p")).toBeVisible();
 });
 
-test("lists all 17 services in five areas", async ({ page }) => {
+test("lists all 35 services in 7 areas", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#bento .tile li")).toHaveCount(17);
-  await expect(page.locator("#mega .children button")).toHaveCount(17);
+  await expect(page.locator("#bento .tile li")).toHaveCount(35);
+  await expect(page.locator("#mega .children button")).toHaveCount(35);
   await page.locator(".t-btn").first().click();
   await expect(page.locator("#shScope li")).toHaveCount(3);
   await expect(page.locator("#shExtra")).toBeHidden();
+});
+
+test("see all services stays put across categories", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "hover menu is desktop only");
+  await page.goto("/");
+  await page.locator("#svc").hover();
+  const all = page.locator("#mega .seeServices");
+  await expect(page.locator("#mega")).toHaveClass(/open/);
+  await page.waitForTimeout(400);
+  const top = (await all.boundingBox())!.y;
+  for (const parent of await page.locator("#mega .parents button").all()) {
+    await parent.hover();
+    expect((await all.boundingBox())!.y).toBeCloseTo(top, 0);
+  }
 });

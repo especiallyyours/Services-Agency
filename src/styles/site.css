@@ -1522,7 +1522,7 @@ html:has(dialog[open]) {
       }
     }
     dialog[open] {
-      animation: openSheet 0.32s ease-out;
+      animation: openSheet 0.18s ease-out;
     }
     @keyframes openSheet {
       from {
@@ -1915,7 +1915,7 @@ html:has(dialog[open]) {
 }
 #business footer {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.8fr 1.3fr;
+  grid-template-columns: 1.4fr 0.8fr 1.3fr;
   gap: 35px;
   font: 500 16px Urbanist;
   letter-spacing: 0;
@@ -2040,7 +2040,7 @@ html:has(dialog[open]) {
     padding-top: 36px;
   }
   #business footer > div:first-child,
-  #business footer > div:nth-child(4) {
+  #business footer > div:nth-child(3) {
     grid-column: 1/-1;
   }
   #legal {
@@ -2091,13 +2091,13 @@ html:has(dialog[open]) {
     from { opacity: 0; transform: translateY(28px) scale(.92) }
   }
   #phoneGrid button {
-    animation: cardIn .58s cubic-bezier(.22,1,.36,1) .36s backwards;
+    animation: cardIn .34s cubic-bezier(.22,1,.36,1) .12s backwards;
   }
-  #phoneGrid button:nth-child(2) { animation-delay: 455ms }
-  #phoneGrid button:nth-child(3) { animation-delay: 550ms }
-  #phoneGrid button:nth-child(4) { animation-delay: 645ms }
-  #phoneGrid button:nth-child(5) { animation-delay: 740ms }
-  #phoneGrid button:nth-child(6) { animation-delay: 835ms }
+  #phoneGrid button:nth-child(2) { animation-delay: 150ms }
+  #phoneGrid button:nth-child(3) { animation-delay: 180ms }
+  #phoneGrid button:nth-child(4) { animation-delay: 210ms }
+  #phoneGrid button:nth-child(5) { animation-delay: 240ms }
+  #phoneGrid button:nth-child(6) { animation-delay: 270ms }
 }
 
 /* One white background and one vertical rhythm for every section. */
@@ -2118,4 +2118,27 @@ main,
 }
 #business footer {
   padding-top: var(--section-space);
+}
+
+/* Touch screens: respond the moment a finger lands. */
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+@media (hover: none) {
+  button,
+  a,
+  summary,
+  #phoneHero button {
+    -webkit-tap-highlight-color: transparent;
+    transition-duration: 0.12s;
+  }
+  button:active,
+  a:active,
+  summary:active,
+  #phoneHero button:active {
+    opacity: 0.7;
+    transition-duration: 0s;
+  }
 }

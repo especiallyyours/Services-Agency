@@ -19,7 +19,7 @@ function show(t, b) {
         { opacity: 0.4, transform: "translateY(6px)" },
         { opacity: 1, transform: "none" },
       ],
-      230,
+      140,
     );
   $("#content").innerHTML = "<h2>" + t + "</h2>" + b;
   $("dialog").showModal();
@@ -45,7 +45,7 @@ function directory() {
 function quote(t = "Ecommerce services") {
   show(
     "Contact Rulas Informatics",
-    '<p>Tell us about your store, what you need and your timeline.</p><a class=gold href="mailto:info@icpsolutions.in?subject=' +
+    '<p>Tell us about your store, what you need and your timeline.</p><a class=gold href="mailto:enquiry@rulasinformatics.com?subject=' +
       encodeURIComponent("Quote request — " + t) +
       '">Email Rulas Informatics →</a><a href="tel:+914029329474">Call +91 40 2932 9474</a>',
   );
@@ -56,7 +56,7 @@ function ways() {
 function menu() {
   show(
     "Menu",
-    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">Ways to work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
+    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">Ways to work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a>',
   );
   bindBrowse();
 }
@@ -160,7 +160,7 @@ function detail(i) {
 }
 
 // Hero cards, in order: Catalog, Websites, Campaigns, Creative, Analytics, Automation.
-const categories = [4, 1, 3, 2, 4, 0];
+const categories = [5, 1, 3, 2, 4, 0];
 function exploreCard(i) {
   detail(categories[i]);
 }
@@ -248,7 +248,7 @@ if (template) sectionRoot.append(template.content);
         ul.appendChild(li);
       });
       root.getElementById("shCta").href =
-        "mailto:info@icpsolutions.in?subject=" +
+        "mailto:enquiry@rulasinformatics.com?subject=" +
         encodeURIComponent("Enquiry: " + d.title);
       icons();
       toggle(false);
@@ -445,3 +445,6 @@ Object.assign(window, {
   quote,
   jumpTo,
 });
+
+// iOS only shows pressed (:active) styles when a touch listener exists.
+document.addEventListener("touchstart", () => {}, { passive: true });
