@@ -28,7 +28,7 @@ test("responsive hero, services, work options and stories", async ({
   if (mobile) await page.locator("header .menu").click();
   await page
     .locator(mobile ? "dialog" : "nav")
-    .getByText("How we work", { exact: true })
+    .getByText("Ways to work", { exact: true })
     .click();
   await expect(page.locator("#projects h2")).toBeInViewport();
   expect(errors).toEqual([]);
@@ -56,4 +56,75 @@ test("browse service categories", async ({page}, info) => {
     await page.keyboard.press("Escape");
     await expect(page.locator("#svc")).toBeFocused();
   }
+});
+
+test("platform cards scroll and respect reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#platform");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByRole("listitem")).toHaveCount(28);
+  // Native image dragging would interrupt dragging the row.
+  await expect(section.locator('img:not([draggable="false"])')).toHaveCount(0);
+  await expect(section.getByRole("button")).toHaveCount(0);
+  const lane = section.locator(".lane").first();
+  const position = () => lane.evaluate((el) => el.style.transform);
+  const start = await position();
+  await expect.poll(position).not.toBe(start);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(lane).toHaveCSS("transform", "none");
+  await expect(section.locator("li:visible")).toHaveCount(28);
+});
+
+test("keyboard users can navigate each platform row", async ({ page }) => {
+  await page.goto("/");
+  const lanes = page.locator("#platform .lane");
+  for (const lane of await lanes.all()) {
+    await lane.focus();
+    const position = () => lane.evaluate((el) => el.style.transform);
+    await expect.poll(position).toContain("translateX");
+    const before = await position();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(position).not.toBe(before);
+    await page.keyboard.press("ArrowLeft");
+    await expect.poll(position).toBe(before);
+  }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("first paint fits and all platforms remain reachable", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("#services h2")).toBeVisible();
+    await expect(page.locator(".stack-card")).toHaveCount(4);
+    await expect(page.locator("#platform li:visible")).toHaveCount(28);
+    for (const lane of await page.locator("#platform .lane").all()) {
+      await expect(lane).toHaveCSS("overflow-x", "auto");
+      await lane.locator("li:visible").last().scrollIntoViewIfNeeded();
+      await expect(lane.locator("li:visible").last()).toBeInViewport();
+    }
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    ).toBeTruthy();
+  });
+});
+
+test("sample sections and footer link", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#why h2")).toBeVisible();
+  await page.locator('footer a[href="#faq"]').click();
+  await expect(page.locator("#faq h2")).toBeInViewport();
+  const items = page.locator("#faq details");
+  await expect(items.first().locator("p")).toBeVisible();
+  await items.nth(1).locator("summary").click();
+  await expect(items.nth(1).locator("p")).toBeVisible();
+  await expect(items.first().locator("p")).toBeHidden();
+  expect(
+    await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+  ).toBeTruthy();
 });

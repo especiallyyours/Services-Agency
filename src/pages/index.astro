@@ -3,6 +3,8 @@ import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import Platforms from '../components/Platforms.astro'
 import Services from '../components/Services.astro'
+import WhyIcp from '../components/WhyIcp.astro'
+import Faq from '../components/Faq.astro'
 import HowWeWork from '../components/HowWeWork.astro'
 import ServicePanel from '../components/ServicePanel.astro'
 import Testimonials from '../components/Testimonials.astro'
@@ -17,6 +19,8 @@ import sectionsCss from "../styles/sections.css?raw"
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preload" href="/assets/urbanist.ttf" as="font" type="font/ttf" crossorigin="anonymous"/>
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
 <title>ICP Solutions | Ecommerce services</title>
 <meta name="description" content="Explore ecommerce development, marketing, catalog management and customer support with ICP Solutions."/>
 <link rel="icon" href="/favicon.svg"/>
@@ -27,14 +31,14 @@ import sectionsCss from "../styles/sections.css?raw"
 <Hero/><Platforms/>
 <div id="business">
 <div id="originalSections">
-<template>
+<template shadowrootmode="open">
 <style is:inline set:html={sectionsCss}></style>
 <div class="bg-white font-sans text-slate-900 antialiased">
-<Services/><HowWeWork/><ServicePanel/>
+<Services/><WhyIcp/><HowWeWork/><ServicePanel/>
 </div>
 </template>
 </div>
-<Testimonials/><Contact/><Footer/>
+<Testimonials/><Faq/><Contact/><Footer/>
 </div>
 </main>
 <Dialog/>

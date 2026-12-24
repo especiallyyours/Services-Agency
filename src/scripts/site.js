@@ -56,7 +56,7 @@ function ways() {
 function menu() {
   show(
     "Menu",
-    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">How we work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
+    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">Ways to work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a><a href="https://icpsolutions.in/about-us/">About us →</a>',
   );
   bindBrowse();
 }
@@ -172,12 +172,11 @@ gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
     };
   }
 });
-const sectionRoot = document
-  .getElementById("originalSections")
-  .attachShadow({ mode: "open" });
-sectionRoot.append(
-  document.querySelector("#originalSections template").content.cloneNode(true),
-);
+// Use the pre-rendered sections, with a fallback for older browsers.
+const host = document.getElementById("originalSections");
+const sectionRoot = host.shadowRoot || host.attachShadow({ mode: "open" });
+const template = host.querySelector("template");
+if (template) sectionRoot.append(template.content);
 ((root) => {
   {
     const DATA = Object.fromEntries(

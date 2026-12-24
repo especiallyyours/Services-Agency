@@ -1,1 +1,207 @@
-<div id="platform"><small>Platforms we work with</small><b><i>shopify</i></b><b>WooCommerce</b><b>BigCommerce</b><b>amazon</b><b>Meta Ads</b><b>Google Ads</b><b>klaviyo</b></div>
+---
+import rows from "../data/platforms.json";
+const labels = [
+  "Marketplaces and storefronts",
+  "Advertising, email and analytics tools",
+];
+---
+
+<section id="platform" aria-labelledby="platform-title">
+  <div class="inner">
+    <h2 id="platform-title">Platforms we work with</h2>
+    <div class="marquee">
+      {rows.map((items, index) => (
+        <div class="lane" tabindex="0" role="group" aria-label={labels[index]}>
+          {[false, true].map((copy) => (
+            <ul
+              aria-label={copy ? undefined : labels[index]}
+              aria-hidden={copy ? "true" : undefined}
+            >
+              {items.map(({ name, path, color, image, viewBox }) => (
+                <li>
+                  {path ? (
+                    <svg viewBox={viewBox ?? "0 0 24 24"} class:list={{ wide: viewBox }} aria-hidden="true">
+                      <path d={path} fill={color} />
+                    </svg>
+                  ) : (
+                    <img src={image} width="32" height="32" alt="" draggable="false" />
+                  )}
+                  {name}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  #platform {
+    display: block;
+    scroll-margin-top: 86px;
+    background: linear-gradient(115deg, #ecf4ff, white 48%, #eff5fd);
+    padding: 34px 0 22px;
+    border-block: 1px solid #dae4f0;
+    color: #132f55;
+  }
+  .inner {
+    max-width: 1232px;
+    margin: auto;
+    padding: 0 24px;
+    position: relative;
+  }
+  h2 {
+    margin: 0 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 4vw, 18px);
+    font:
+      750 clamp(11px, 3.44vw, 15px)/20px Urbanist,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #132f55;
+  }
+  h2:before,
+  h2:after {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: #d4a012;
+  }
+  .marquee {
+    position: relative;
+    --space: 14px;
+    display: grid;
+    gap: 16px;
+    overflow: hidden;
+    padding: 8px 0 15px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+    mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  }
+  .marquee:active {
+    cursor: grabbing;
+  }
+  .lane {
+    display: flex;
+    width: max-content;
+  }
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    gap: var(--space);
+    padding: 0 var(--space) 0 0;
+  }
+  li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 62px;
+    padding: 0 22px 0 14px;
+    border: 1px solid #dae4f0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px #132f5508;
+    font: 600 15px Urbanist;
+    white-space: nowrap;
+    transition:
+      transform 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  li:hover {
+    transform: translateY(-3px);
+    border-color: #e7b330;
+    box-shadow: 0 6px 12px #132f5515;
+  }
+  li svg,
+  li img {
+    width: 32px;
+    height: 32px;
+  }
+  li svg.wide {
+    width: 64px;
+    height: auto;
+  }
+  @media (max-width: 650px) {
+    #platform {
+      padding: 26px 0 13px;
+    }
+    .inner {
+      padding: 0 12px;
+    }
+    li {
+      height: 54px;
+      gap: 9px;
+      font-size: 14px;
+      padding: 0 15px 0 11px;
+    }
+    li svg,
+    li img {
+      width: 26px;
+      height: 26px;
+    }
+    li svg.wide {
+      width: 52px;
+      height: auto;
+    }
+
+    .marquee {
+      --space: 10px;
+      gap: 10px;
+    }
+  }
+  .lane:focus-visible {
+    outline: 2px solid #b98205;
+    outline-offset: -2px;
+  }
+  .marquee:has(.lane:focus-visible) {
+    mask-image: none;
+  }
+  /* No animation or inert controls if the enhancement script fails. */
+  .marquee:not(.ready) {
+    mask-image: none;
+    touch-action: auto;
+    cursor: auto;
+  }
+  .marquee:not(.ready) .lane {
+    width: 100%;
+    min-width: 0;
+    transform: none;
+    overflow-x: auto;
+  }
+  .marquee:not(.ready) ul[aria-hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ul[aria-hidden] {
+      display: none;
+    }
+    .marquee {
+      mask-image: none;
+      cursor: auto;
+      touch-action: auto;
+    }
+    .marquee .lane {
+      width: auto;
+      min-width: 0;
+    }
+    ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0;
+    }
+    li:hover {
+      transform: none;
+    }
+  }
+</style>
+<script>
+  import "../scripts/platforms";
+</script>

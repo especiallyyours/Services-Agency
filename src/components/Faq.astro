@@ -1,0 +1,57 @@
+---
+// Sample content: replace with approved questions and answers before launch.
+const questions = [
+  ["How is work priced?", "Sample answer: by task, milestone or monthly retainer, depending on how you work with us."],
+  ["How quickly can you start?", "Sample answer: we confirm a start date once the scope is agreed."],
+  ["What access do you need?", "Sample answer: only the store and tool access needed for the agreed work."],
+  ["Can you work under our agency’s brand?", "Sample answer: yes, through the white-label partnership."],
+];
+---
+<section id="faq" aria-labelledby="faq-title">
+  <div class="faq-inner">
+    <div>
+      <p class="faq-eyebrow">FAQ <span>Sample content</span></p>
+      <h2 id="faq-title">Common questions</h2>
+      <p class="faq-note">Something else on your mind? <a href="mailto:info@icpsolutions.in">Email our team</a></p>
+    </div>
+    <div class="faq-list">
+      {questions.map(([question, answer], i) => (
+        <details name="faq" open={i === 0}>
+          <summary>{question}<span aria-hidden="true"></span></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  #faq { display: block; padding: 88px 0; background: #fff; color: #132f55; }
+  .faq-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; width: min(90%, 1190px); margin: auto; }
+  .faq-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 12px; font-weight: 780; letter-spacing: .17em; text-transform: uppercase; }
+  .faq-eyebrow::before { content: ""; width: 32px; height: 2px; background: #d4a012; }
+  .faq-eyebrow span { padding: 2px 10px; border: 1px dashed #8a6a00; border-radius: 99px; color: #6b5200; letter-spacing: 0; text-transform: none; font-weight: 600; }
+  #faq h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; }
+  .faq-note { margin: 20px 0 0; line-height: 1.6; color: #405874; }
+  .faq-note a { color: #132f55; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .faq-list { display: grid; gap: 12px; align-content: start; }
+  details { border: 1px solid #dae4f0; border-radius: 16px; transition: background-color .2s, border-color .2s; }
+  details[open] { background: #eff5fd; border-color: #c9dbf0; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; font-size: 18px; font-weight: 700; list-style: none; cursor: pointer; border-radius: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { position: relative; flex: none; width: 14px; height: 14px; }
+  summary span::before, summary span::after { content: ""; position: absolute; top: 6px; left: 0; width: 14px; height: 2px; background: currentColor; }
+  summary span::after { transform: rotate(90deg); transition: transform .2s; }
+  details[open] summary span::after { transform: none; }
+  details p { margin: 0; padding: 0 24px 22px; line-height: 1.65; color: #405874; }
+  @media (max-width: 840px) {
+    #faq { padding: 52px 0; }
+    .faq-inner { grid-template-columns: 1fr; gap: 28px; width: calc(100% - 40px); }
+    .faq-note { margin-top: 12px; }
+    .faq-list { gap: 10px; }
+    summary { padding: 16px 18px; font-size: 16px; }
+    details p { padding: 0 18px 18px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details, summary span::after { transition: none; }
+  }
+</style>

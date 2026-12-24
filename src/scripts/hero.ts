@@ -52,40 +52,7 @@ cards.forEach((c, i) => {
 });
 gsap
   .matchMedia()
-  .add("(max-width:840px) and (prefers-reduced-motion:no-preference)", () => {
-    gsap
-      .timeline()
-      .from("#phoneHero small,#phoneHero h1,#phoneHero .action", {
-        opacity: 0,
-        y: 18,
-        duration: 0.54,
-        stagger: 0.12,
-        clearProps: "opacity,transform",
-      })
-      .from(
-        "#phoneGrid button",
-        {
-          opacity: 0,
-          y: 28,
-          scale: 0.92,
-          stagger: 0.095,
-          duration: 0.58,
-          ease: "power3.out",
-          clearProps: "opacity,transform",
-        },
-        0.36,
-      );
-  });
-gsap
-  .matchMedia()
   .add("(min-width:841px) and (prefers-reduced-motion:no-preference)", () => {
-    gsap.from("#message,#message small", {
-      opacity: 0,
-      y: 18,
-      duration: 0.54,
-      stagger: 0.06,
-      clearProps: "opacity,transform",
-    });
     cards.forEach((b, j) => {
       gsap.to(b, {
         y: 8,
