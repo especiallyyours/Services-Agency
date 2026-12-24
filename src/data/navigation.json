@@ -36,6 +36,26 @@
     "WordPress Development",
     "Business sites that are easy to update and maintain",
     1
+   ],
+   [
+    "BigCommerce Development",
+    "Storefront, catalog and checkout setup",
+    1
+   ],
+   [
+    "WooCommerce Development",
+    "WordPress e-commerce features, configured for your store",
+    1
+   ],
+   [
+    "Store Migration",
+    "Move your data, content and redirects to a new platform",
+    1
+   ],
+   [
+    "Speed Optimization & Maintenance",
+    "Performance fixes, routine updates and testing",
+    1
    ]
   ]
  ],
@@ -60,6 +80,11 @@
    [
     "Video Editing & AI Video",
     "Reels, promos and product videos, edited or AI-generated",
+    2
+   ],
+   [
+    "Product Image Editing",
+    "Retouching, background removal and marketplace-ready images",
     2
    ]
   ]
@@ -86,6 +111,21 @@
     "Content Writing & AI Content",
     "Web copy, blogs, product descriptions and editing, with AI-assisted drafts reviewed by a writer",
     3
+   ],
+   [
+    "Email & SMS Marketing",
+    "Campaigns, automations and audience segments",
+    3
+   ],
+   [
+    "Meta Ads Management",
+    "Creative tests, budgets and campaign performance",
+    3
+   ],
+   [
+    "Google Shopping & Merchant Center",
+    "Product feeds, Shopping campaigns and feed fixes",
+    3
    ]
   ]
  ],
@@ -106,6 +146,66 @@
     "Data Engineering",
     "Pipelines that bring your data together in one place",
     4
+   ],
+   [
+    "GA4 & Conversion Tracking",
+    "Analytics setup, tags and verified conversion events",
+    4
+   ]
+  ]
+ ],
+ [
+  "E-commerce Management",
+  [
+   [
+    "Product Catalog Management",
+    "Listings, variants, bulk uploads and catalog cleanup",
+    5
+   ],
+   [
+    "Marketplace Management",
+    "Amazon, Walmart, eBay and Etsy listings and accounts",
+    5
+   ],
+   [
+    "Amazon A+ Content & PPC",
+    "Enhanced product content and managed Amazon advertising",
+    5
+   ],
+   [
+    "Dropshipping Operations",
+    "Supplier integration, product imports and order processing",
+    5
+   ],
+   [
+    "Order & Inventory Management",
+    "Order tracking, stock checks and exception follow-up",
+    5
+   ]
+  ]
+ ],
+ [
+  "Sourcing & Support",
+  [
+   [
+    "Product & Market Research",
+    "Product, competitor and category trend research",
+    6
+   ],
+   [
+    "Supplier Sourcing",
+    "Supplier shortlists, quote comparisons and sample follow-up",
+    6
+   ],
+   [
+    "Customer Support",
+    "Email and live chat replies using your approved policies",
+    6
+   ],
+   [
+    "Virtual Assistance",
+    "Store administration, CRM upkeep and routine tasks",
+    6
    ]
   ]
  ]

@@ -1,6 +1,7 @@
 ---
+import { services } from "../data/catalog";
 const figures = [
-  ["17", "Core Services"],
+  [String(services.reduce((sum, service) => sum + service.scope.length, 0)), "Core Services"],
   ["145", "Specialized Offerings"],
   ["76", "Retail Locations Supported"],
 ];

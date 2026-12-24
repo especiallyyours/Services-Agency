@@ -1915,7 +1915,7 @@ html:has(dialog[open]) {
 }
 #business footer {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.8fr 1.3fr;
+  grid-template-columns: 1.4fr 0.8fr 1.3fr;
   gap: 35px;
   font: 500 16px Urbanist;
   letter-spacing: 0;
@@ -2040,7 +2040,7 @@ html:has(dialog[open]) {
     padding-top: 36px;
   }
   #business footer > div:first-child,
-  #business footer > div:nth-child(4) {
+  #business footer > div:nth-child(3) {
     grid-column: 1/-1;
   }
   #legal {
