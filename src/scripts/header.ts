@@ -67,7 +67,7 @@ export function bindBrowse() {
     tree.hidden = !tree.hidden;
     browse.setAttribute("aria-expanded", String(!tree.hidden));
   };
-  el("#content h2").textContent = "ICP Solutions";
+  el("#content h2").textContent = "Rulas Informatics";
   const categories = el("#mega .parents").cloneNode(true) as HTMLElement;
   const buttons = categories.querySelectorAll("button");
   tree.append(categories,el("#mega .seeServices").cloneNode(true));

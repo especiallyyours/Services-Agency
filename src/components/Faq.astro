@@ -1,57 +1,86 @@
 ---
-// Sample content: replace with approved questions and answers before launch.
-const questions = [
-  ["How is work priced?", "Sample answer: by task, milestone or monthly retainer, depending on how you work with us."],
-  ["How quickly can you start?", "Sample answer: we confirm a start date once the scope is agreed."],
-  ["What access do you need?", "Sample answer: only the store and tool access needed for the agreed work."],
-  ["Can you work under our agency’s brand?", "Sample answer: yes, through the white-label partnership."],
-];
+import faqs from "../data/faqs.json";
+const SHOWN = 6;
+const items = faqs.map(([question, answer], i) => ({ question, answer, number: String(i + 1).padStart(2, "0"), open: i === 0 }));
+const groups = [items.slice(0, SHOWN), items.slice(SHOWN)];
 ---
 <section id="faq" aria-labelledby="faq-title">
   <div class="faq-inner">
-    <div>
-      <p class="faq-eyebrow">FAQ <span>Sample content</span></p>
-      <h2 id="faq-title">Common questions</h2>
-      <p class="faq-note">Something else on your mind? <a href="mailto:info@icpsolutions.in">Email our team</a></p>
+    <div class="faq-side">
+      <header class="faq-head">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p class="faq-note">Have a question? We're here to help you find the right solution for your business.</p>
+      </header>
+      <div class="faq-card">
+        <strong>Still have a question?</strong>
+        <p>Tell us about your store and what you need.</p>
+        <a href="mailto:info@icpsolutions.in">Email our team <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="faq-list">
-      {questions.map(([question, answer], i) => (
-        <details name="faq" open={i === 0}>
-          <summary>{question}<span aria-hidden="true"></span></summary>
-          <p>{answer}</p>
-        </details>
-      ))}
+      {groups.map((group, g) => {
+        const list = group.map(({ question, answer, number, open }) => (
+          <details class="faq-item" name="faq" open={open}>
+            <summary><b aria-hidden="true">{number}</b><span>{question}</span><i aria-hidden="true"></i></summary>
+            <p>{answer}</p>
+          </details>
+        ));
+        return g === 0 ? list : (
+          <details class="faq-more">
+            <summary>View more FAQs</summary>
+            {list}
+          </details>
+        );
+      })}
     </div>
   </div>
 </section>
+<script>
+  // The button hides after opening, so move focus to the first new question.
+  const more = document.querySelector<HTMLDetailsElement>("#faq .faq-more");
+  more?.addEventListener("toggle", () => {
+    if (more.open) more.querySelector<HTMLElement>(".faq-item summary")?.focus({ preventScroll: true });
+  });
+</script>
 <style>
-  #faq { display: block; padding: 88px 0; background: #fff; color: #132f55; }
-  .faq-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; width: min(90%, 1190px); margin: auto; }
-  .faq-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 12px; font-weight: 780; letter-spacing: .17em; text-transform: uppercase; }
-  .faq-eyebrow::before { content: ""; width: 32px; height: 2px; background: #d4a012; }
-  .faq-eyebrow span { padding: 2px 10px; border: 1px dashed #8a6a00; border-radius: 99px; color: #6b5200; letter-spacing: 0; text-transform: none; font-weight: 600; }
-  #faq h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; }
-  .faq-note { margin: 20px 0 0; line-height: 1.6; color: #405874; }
-  .faq-note a { color: #132f55; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-  .faq-list { display: grid; gap: 12px; align-content: start; }
-  details { border: 1px solid #dae4f0; border-radius: 16px; transition: background-color .2s, border-color .2s; }
-  details[open] { background: #eff5fd; border-color: #c9dbf0; }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; font-size: 18px; font-weight: 700; list-style: none; cursor: pointer; border-radius: 16px; }
+  #faq { display: block; padding: var(--section-space) 0; background: var(--brand-white); color: var(--ink-96); }
+  .faq-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 72px; align-items: start; width: min(90%, 1190px); margin: auto; }
+  .faq-side { position: sticky; top: 32px; display: grid; gap: 32px; }
+  .faq-head { display: block; height: auto; }
+  #faq h2 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; text-wrap: balance; }
+  .faq-note { margin: 16px 0 0; line-height: 1.6; color: var(--ink-70); }
+  .faq-card { padding: 28px; border-radius: 20px; background: var(--ink-96); color: var(--brand-white); }
+  .faq-card strong { font-size: 20px; }
+  #faq .faq-card p { margin: 8px 0 20px; line-height: 1.55; color: var(--ink-11); }
+  .faq-card a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 40px; background: var(--action); color: var(--brand-white); font-size: 15px; font-weight: 750; }
+  .faq-card a:hover { text-decoration: none; background: var(--brand-red); }
+  .faq-list { border-top: 1px solid var(--ink-11); }
+  .faq-item { border-bottom: 1px solid var(--ink-11); }
+  .faq-item summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) 32px; align-items: center; gap: 14px; padding: 20px 4px; font-size: 18px; font-weight: 700; line-height: 1.35; list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
-  summary span { position: relative; flex: none; width: 14px; height: 14px; }
-  summary span::before, summary span::after { content: ""; position: absolute; top: 6px; left: 0; width: 14px; height: 2px; background: currentColor; }
-  summary span::after { transform: rotate(90deg); transition: transform .2s; }
-  details[open] summary span::after { transform: none; }
-  details p { margin: 0; padding: 0 24px 22px; line-height: 1.65; color: #405874; }
+  .faq-item b { font-size: 13px; font-weight: 750; color: var(--brand-red-deep); font-variant-numeric: tabular-nums; }
+  .faq-item i { position: relative; width: 32px; height: 32px; border: 1px solid var(--ink-18); border-radius: 50%; transition: background-color .2s, border-color .2s, color .2s; }
+  .faq-item i::before, .faq-item i::after { content: ""; position: absolute; top: 14px; left: 9px; width: 12px; height: 2px; background: currentColor; }
+  .faq-item i::after { transform: rotate(90deg); transition: transform .2s; }
+  .faq-item summary:hover i { border-color: var(--brand-red); }
+  .faq-item[open] i { background: var(--action); border-color: var(--action); color: var(--brand-white); }
+  .faq-item[open] i::after { transform: none; }
+  .faq-item p { margin: 0; padding: 0 46px 24px 52px; line-height: 1.65; color: var(--ink-70); }
+  .faq-more > summary { width: max-content; max-width: 100%; margin: 24px auto; padding: 13px 26px; border: 1px solid var(--ink-92); border-radius: 40px; font-size: 15px; font-weight: 750; list-style: none; cursor: pointer; }
+  .faq-more > summary:hover { background: var(--ink-96); color: var(--brand-white); }
+  .faq-more[open] > summary { display: none; }
   @media (max-width: 840px) {
-    #faq { padding: 52px 0; }
-    .faq-inner { grid-template-columns: 1fr; gap: 28px; width: calc(100% - 40px); }
+    #faq { padding: var(--section-space) 0; }
+    .faq-inner { display: flex; flex-direction: column; align-items: stretch; gap: 24px; width: calc(100% - 40px); }
+    .faq-side { display: contents; }
     .faq-note { margin-top: 12px; }
-    .faq-list { gap: 10px; }
-    summary { padding: 16px 18px; font-size: 16px; }
-    details p { padding: 0 18px 18px; font-size: 15px; }
+    .faq-item summary { grid-template-columns: minmax(0, 1fr) 32px; gap: 12px; padding: 16px 0; font-size: 16px; }
+    .faq-item b { display: none; }
+    .faq-item p { padding: 0 0 18px; font-size: 15px; }
+    .faq-more > summary { margin: 20px auto 0; }
+    .faq-card { order: 3; padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    details, summary span::after { transition: none; }
+    .faq-item i, .faq-item i::after { transition: none; }
   }
 </style>

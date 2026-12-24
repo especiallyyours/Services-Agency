@@ -1,0 +1,26 @@
+/* Single source for site colours. Change the brand palette here. */
+:root {
+  --brand-red: #EB2627;
+  --brand-red-deep: #B42025;
+  --brand-white: #FFFFFF;
+  --brand-black: #010101;
+  --action: var(--brand-red-deep); /* button fill behind white text */
+
+  --section-space: clamp(28px, 4vw, 48px); /* top and bottom gap of every section */
+
+  /* Shades mixed from the four brand colours */
+  --ink-4: color-mix(in srgb, var(--brand-black) 4%, var(--brand-white));
+  --ink-7: color-mix(in srgb, var(--brand-black) 7%, var(--brand-white));
+  --ink-11: color-mix(in srgb, var(--brand-black) 11%, var(--brand-white));
+  --ink-18: color-mix(in srgb, var(--brand-black) 18%, var(--brand-white));
+  --ink-30: color-mix(in srgb, var(--brand-black) 30%, var(--brand-white));
+  --ink-45: color-mix(in srgb, var(--brand-black) 45%, var(--brand-white));
+  --ink-62: color-mix(in srgb, var(--brand-black) 62%, var(--brand-white));
+  --ink-70: color-mix(in srgb, var(--brand-black) 70%, var(--brand-white));
+  --ink-84: color-mix(in srgb, var(--brand-black) 84%, var(--brand-white));
+  --ink-92: color-mix(in srgb, var(--brand-black) 92%, var(--brand-white));
+  --ink-96: color-mix(in srgb, var(--brand-black) 96%, var(--brand-white));
+  --ink-98: color-mix(in srgb, var(--brand-black) 98%, var(--brand-white));
+  --red-tint-12: color-mix(in srgb, var(--brand-red) 12%, var(--brand-white));
+  --red-tint-35: color-mix(in srgb, var(--brand-red) 35%, var(--brand-white));
+}

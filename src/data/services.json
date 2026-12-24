@@ -1,602 +1,120 @@
 [
   {
-    "cat": "Store & operations",
-    "icon": "package",
-    "title": "Ecommerce & catalog management",
-    "summary": "Maintain accurate, searchable product catalogs and reliable store operations.",
-    "scope": [
-      [
-        "Basic product upload",
-        "Upload approved data and images."
-      ],
-      [
-        "Listing creation",
-        "Create structured titles, descriptions, tags and attributes."
-      ],
-      [
-        "SEO listing optimization",
-        "Improve keyword alignment and metadata."
-      ],
-      [
-        "Product description writing",
-        "Write product copy from approved specifications."
-      ],
-      [
-        "Variant setup",
-        "Configure sizes, colors and variant relationships."
-      ],
-      [
-        "Bulk upload",
-        "Map import fields and validate batch uploads."
-      ],
-      [
-        "Catalog cleanup",
-        "Identify duplicates, missing fields and inconsistent data."
-      ],
-      [
-        "Collection/category setup",
-        "Build collections, categories and navigation rules."
-      ],
-      [
-        "Inventory management",
-        "Monitor stock records and flag discrepancies."
-      ],
-      [
-        "Complete store management",
-        "Coordinate routine catalog, content and promotion updates."
-      ]
-    ],
-    "platforms": "Shopify, BigCommerce, WooCommerce; CSV and spreadsheet workflows.",
-    "deliverables": "Validated listings, import files, QA checklist and exception report."
-  },
-  {
-    "cat": "Store & operations",
-    "icon": "code-xml",
-    "title": "Website & ecommerce development",
-    "summary": "Build, improve and maintain ecommerce storefronts.",
-    "scope": [
-      [
-        "Basic Shopify store",
-        "Configure a theme-based storefront and essential pages."
-      ],
-      [
-        "Advanced Shopify",
-        "Develop custom sections and advanced storefront features."
-      ],
-      [
-        "Theme customization",
-        "Modify theme layout, styling and functionality."
-      ],
-      [
-        "BigCommerce store",
-        "Configure storefront, catalog and checkout settings."
-      ],
-      [
-        "WordPress website",
-        "Build responsive business or content websites."
-      ],
-      [
-        "WooCommerce",
-        "Configure WordPress ecommerce features."
-      ],
-      [
-        "Landing page",
-        "Build campaign-specific responsive pages."
-      ],
-      [
-        "Website redesign",
-        "Refresh layout, navigation and visual experience."
-      ],
-      [
-        "Platform migration",
-        "Map and migrate agreed data, content and redirects."
-      ],
-      [
-        "App integration",
-        "Configure and test supported apps and integrations."
-      ],
-      [
-        "Speed optimization",
-        "Review performance and optimize agreed bottlenecks."
-      ],
-      [
-        "Bug fixing",
-        "Diagnose and resolve scoped technical issues."
-      ],
-      [
-        "Maintenance",
-        "Perform routine updates, testing and minor fixes."
-      ]
-    ],
-    "platforms": "Shopify, BigCommerce, WordPress, WooCommerce.",
-    "deliverables": "Tested storefront or code, release notes, handover and rollback plan."
-  },
-  {
-    "cat": "Creative & video",
-    "icon": "palette",
-    "title": "Graphic design & creative production",
-    "summary": "Create consistent, brand-aligned assets for ecommerce and advertising.",
-    "scope": [
-      [
-        "Product image editing",
-        "Crop, resize, retouch and correct product imagery."
-      ],
-      [
-        "Background removal",
-        "Isolate products and export clean backgrounds."
-      ],
-      [
-        "Website banner",
-        "Design promotional web graphics in agreed sizes."
-      ],
-      [
-        "Homepage hero",
-        "Create homepage hero and slider concepts."
-      ],
-      [
-        "Social creative",
-        "Design static social posts and ad graphics."
-      ],
-      [
-        "Email design",
-        "Design email layouts and visual assets."
-      ],
-      [
-        "Display ad set",
-        "Produce coordinated display advertising sizes."
-      ],
-      [
-        "Logo design",
-        "Develop logo concepts and approved exports."
-      ],
-      [
-        "Brand identity",
-        "Define colors, typography and visual guidelines."
-      ],
-      [
-        "Flyer/poster",
-        "Design promotional print or digital artwork."
-      ],
-      [
-        "Marketplace infographic",
-        "Create product feature and benefit graphics."
-      ],
-      [
-        "Creative support",
-        "Provide recurring creative production within agreed scope."
-      ]
-    ],
-    "platforms": "Design and image-editing tools selected by project.",
-    "deliverables": "Approved assets, export sizes and source files when agreed."
-  },
-  {
-    "cat": "Creative & video",
-    "icon": "clapperboard",
-    "title": "Video & AI creative production",
-    "summary": "Produce engaging short-form and promotional visual content.",
-    "scope": [
-      [
-        "AI promotional image",
-        "Create promotional visuals from approved briefs."
-      ],
-      [
-        "AI lifestyle image",
-        "Create product lifestyle scenes with reference assets."
-      ],
-      [
-        "Instagram reel",
-        "Edit vertical reels with captions and transitions."
-      ],
-      [
-        "YouTube Shorts",
-        "Edit short videos for YouTube."
-      ],
-      [
-        "Product promotional video",
-        "Assemble product-focused promotional footage."
-      ],
-      [
-        "AI commercial",
-        "Develop AI-assisted commercial scenes and edits."
-      ],
-      [
-        "Motion graphics",
-        "Animate typography, graphics and brand elements."
-      ],
-      [
-        "Animated banner",
-        "Create motion assets for web campaigns."
-      ],
-      [
-        "3D creative",
-        "Develop dimensional promotional concepts."
-      ],
-      [
-        "Video support",
-        "Provide recurring editing and production support."
-      ]
-    ],
-    "platforms": "Video editing, motion graphics and approved generative AI tools.",
-    "deliverables": "Approved video or image exports, aspect ratios and revision allowance; product fidelity and usage rights reviewed."
-  },
-  {
-    "cat": "Growth & data",
-    "icon": "megaphone",
-    "title": "Digital marketing",
-    "summary": "Plan, launch and optimize paid and organic social campaigns.",
-    "scope": [
-      [
-        "Google Ads setup",
-        "Configure account structure and initial campaigns."
-      ],
-      [
-        "Google Ads management",
-        "Monitor search campaigns and optimize agreed KPIs."
-      ],
-      [
-        "Meta Ads setup",
-        "Configure Meta campaigns and audiences."
-      ],
-      [
-        "Meta Ads management",
-        "Manage creative tests, budgets and campaign performance."
-      ],
-      [
-        "Google Shopping setup",
-        "Prepare shopping campaigns and product feed connections."
-      ],
-      [
-        "Merchant Center setup",
-        "Configure merchant account and resolve feed issues."
-      ],
-      [
-        "Performance Max",
-        "Manage Performance Max assets and performance."
-      ],
-      [
-        "Remarketing setup",
-        "Configure eligible remarketing audiences and campaigns."
-      ],
-      [
-        "Social media management",
-        "Plan and publish agreed social content."
-      ],
-      [
-        "Multichannel marketing",
-        "Coordinate campaigns across agreed channels."
-      ]
-    ],
-    "platforms": "Google Ads, Merchant Center, Meta Ads Manager.",
-    "deliverables": "Campaign structure, optimization log and performance report; media spend separate."
-  },
-  {
-    "cat": "Growth & data",
-    "icon": "search",
-    "title": "SEO & local SEO",
-    "summary": "Improve search visibility and the quality of website and local business information.",
-    "scope": [
-      [
-        "SEO audit",
-        "Review site visibility, content and technical issues."
-      ],
-      [
-        "Keyword research",
-        "Identify relevant search terms and intent."
-      ],
-      [
-        "On-page SEO",
-        "Optimize titles, headings, metadata and internal links."
-      ],
-      [
-        "Technical SEO",
-        "Review crawlability, indexing and technical issues."
-      ],
-      [
-        "Ecommerce SEO",
-        "Optimize category and product page search structure."
-      ],
-      [
-        "Business Profile setup",
-        "Configure eligible business profile information."
-      ],
-      [
-        "Business Profile management",
-        "Maintain profile details, posts and approved updates."
-      ],
-      [
-        "Local SEO",
-        "Optimize local pages and business information consistency."
-      ],
-      [
-        "Content writing",
-        "Draft search-informed content for approval."
-      ],
-      [
-        "Competitor SEO analysis",
-        "Compare competitor visibility and content gaps."
-      ]
-    ],
-    "platforms": "Search Console, Google Business Profile and SEO tools.",
-    "deliverables": "Audit, prioritized recommendations, optimized content and progress report; rankings not guaranteed."
-  },
-  {
-    "cat": "Growth & data",
-    "icon": "mail-check",
-    "title": "Email & SMS marketing",
-    "summary": "Support customer lifecycle campaigns and retention programs.",
-    "scope": [
-      [
-        "Email design",
-        "Design campaign layouts and graphics."
-      ],
-      [
-        "HTML email",
-        "Build responsive HTML templates and test rendering."
-      ],
-      [
-        "Complete campaign",
-        "Plan, write, build and deploy approved campaigns."
-      ],
-      [
-        "Platform setup",
-        "Configure sender settings, lists and integrations."
-      ],
-      [
-        "Welcome automation",
-        "Build onboarding messages and triggers."
-      ],
-      [
-        "Abandoned cart automation",
-        "Configure eligible cart recovery flows."
-      ],
-      [
-        "Complete automation",
-        "Build agreed lifecycle flows and test logic."
-      ],
-      [
-        "SMS campaign",
-        "Prepare and deploy consent-based SMS messages."
-      ],
-      [
-        "Segmentation",
-        "Create audience segments from approved criteria."
-      ],
-      [
-        "Email marketing",
-        "Manage recurring campaigns and performance reviews."
-      ],
-      [
-        "Email and SMS management",
-        "Coordinate email and SMS calendars and reporting."
-      ]
-    ],
-    "platforms": "Klaviyo, Mailchimp, Omnisend, Shopify Email; approved SMS tools.",
-    "deliverables": "Templates, campaign calendar, tested automations and reports; consent and regional compliance subject to client approval."
-  },
-  {
-    "cat": "Growth & data",
-    "icon": "bar-chart-3",
-    "title": "Data analytics & reporting",
-    "summary": "Turn ecommerce and marketing data into actionable reporting.",
-    "scope": [
-      [
-        "GA4 setup",
-        "Configure analytics properties and agreed events."
-      ],
-      [
-        "GTM setup",
-        "Implement and test approved tags and triggers."
-      ],
-      [
-        "Conversion tracking",
-        "Validate agreed conversion events and attribution settings."
-      ],
-      [
-        "Looker Studio dashboard",
-        "Build dashboards from approved data sources."
-      ],
-      [
-        "Shopify dashboard",
-        "Report store sales, orders and product KPIs."
-      ],
-      [
-        "Power BI dashboard",
-        "Build interactive reports and data models."
-      ],
-      [
-        "Sales analysis",
-        "Analyze sales trends and product/channel performance."
-      ],
-      [
-        "Funnel analysis",
-        "Identify funnel drop-offs and device/channel differences."
-      ],
-      [
-        "Reporting",
-        "Prepare recurring KPI reports and commentary."
-      ],
-      [
-        "Dedicated support",
-        "Provide ongoing dashboard and analysis support."
-      ]
-    ],
-    "platforms": "GA4, Google Tag Manager, Looker Studio, Shopify Analytics, Power BI.",
-    "deliverables": "Dashboard, KPI definitions, validation notes and actionable observations."
-  },
-  {
-    "cat": "Store & operations",
-    "icon": "store",
-    "title": "Marketplace management",
-    "summary": "Support accurate listings and ongoing marketplace operations.",
-    "scope": [
-      [
-        "Amazon listing",
-        "Create Amazon listings from approved product data."
-      ],
-      [
-        "Walmart listing",
-        "Prepare Walmart listings and required attributes."
-      ],
-      [
-        "eBay listing",
-        "Create eBay listings and item specifics."
-      ],
-      [
-        "Etsy listing",
-        "Create Etsy listings for eligible products."
-      ],
-      [
-        "Amazon A+ content",
-        "Design eligible Amazon enhanced content modules."
-      ],
-      [
-        "Account setup",
-        "Assist with account configuration and onboarding."
-      ],
-      [
-        "Listing optimization",
-        "Improve titles, attributes, images and search content."
-      ],
-      [
-        "Inventory support",
-        "Monitor inventory records and exceptions."
-      ],
-      [
-        "Amazon PPC",
-        "Manage approved Amazon advertising campaigns."
-      ],
-      [
-        "Complete management",
-        "Coordinate listing, inventory and account tasks."
-      ]
-    ],
-    "platforms": "Amazon, Walmart (US), eBay, Etsy; subject to seller eligibility.",
-    "deliverables": "Validated listings, content assets, issue log and performance reports; platform approval not guaranteed."
-  },
-  {
-    "cat": "Sourcing & support",
+    "cat": "3 services",
     "icon": "factory",
-    "title": "Product sourcing & supplier research",
-    "summary": "Identify product opportunities and support supplier evaluation.",
+    "title": "AI & Automation",
+    "summary": "Put AI to work in your business",
     "scope": [
       [
-        "Product research",
-        "Research products against agreed criteria."
+        "AI Chatbot Development",
+        "Chatbots that answer customers and capture leads around the clock"
       ],
       [
-        "Supplier research",
-        "Identify potential suppliers and document findings."
+        "Business Process Automation",
+        "Connect your tools and take repetitive work off your team"
       ],
       [
-        "Competitor research",
-        "Compare competitor ranges and product attributes."
-      ],
-      [
-        "Supplier comparison",
-        "Collect quotations and compare supplier terms."
-      ],
-      [
-        "Vendor coordination",
-        "Coordinate vendor follow-ups and sample status."
-      ],
-      [
-        "Market trend research",
-        "Research category trends and market signals."
-      ],
-      [
-        "Dedicated sourcing",
-        "Provide recurring research and supplier follow-up."
+        "Rapid AI Prototyping & MVPs",
+        "Turn an idea into a working prototype quickly"
       ]
     ],
-    "platforms": "Supplier directories, research tools and spreadsheets.",
-    "deliverables": "Research shortlist, comparison matrix and due diligence notes; supplier performance not guaranteed."
+    "platforms": "",
+    "deliverables": ""
   },
   {
-    "cat": "Store & operations",
-    "icon": "truck",
-    "title": "Dropshipping operations",
-    "summary": "Coordinate remote store, supplier and order workflows.",
+    "cat": "3 services",
+    "icon": "code-xml",
+    "title": "Web & E-commerce Development",
+    "summary": "Websites and stores, built and maintained",
     "scope": [
       [
-        "Store setup",
-        "Configure store and agreed dropship workflows."
+        "Custom Website Development",
+        "Fast, responsive websites and web apps"
       ],
       [
-        "Product import",
-        "Import supplier data and map product attributes."
+        "Shopify Development",
+        "Store setup, theme customization and ongoing improvements"
       ],
       [
-        "Product opportunity research",
-        "Research potential products against defined criteria."
-      ],
-      [
-        "Supplier integration",
-        "Connect and test supported supplier applications."
-      ],
-      [
-        "Order processing",
-        "Monitor orders and escalate processing exceptions."
-      ],
-      [
-        "Inventory monitoring",
-        "Check stock availability and flag discrepancies."
-      ],
-      [
-        "Supplier coordination",
-        "Follow up on supplier and tracking issues."
-      ],
-      [
-        "Complete management",
-        "Coordinate ongoing product, order and inventory tasks."
+        "WordPress Development",
+        "Business sites that are easy to update and maintain"
       ]
     ],
-    "platforms": "Ecommerce platforms and approved supplier integrations.",
-    "deliverables": "Order exception log, tracking updates and stock reports; physical fulfillment and customs excluded."
+    "platforms": "",
+    "deliverables": ""
   },
   {
-    "cat": "Sourcing & support",
-    "icon": "headset",
-    "title": "Virtual assistance & customer support",
-    "summary": "Provide structured remote administrative and customer service support.",
+    "cat": "4 services",
+    "icon": "palette",
+    "title": "Design & Creative",
+    "summary": "Visuals for your brand, site and campaigns",
     "scope": [
       [
-        "Data entry",
-        "Enter and validate records using agreed templates."
+        "Graphic Design",
+        "Banners, catalogs, ads and social creatives"
       ],
       [
-        "Ecommerce VA",
-        "Support routine store administration and task queues."
+        "Logo & Brand Identity",
+        "Logos, colors and guidelines that keep your brand consistent"
       ],
       [
-        "Email customer support",
-        "Respond to customer emails using approved policies."
+        "Website & UI/UX Design",
+        "Clear, easy-to-use layouts designed to convert"
       ],
       [
-        "Live chat",
-        "Handle chat inquiries within agreed coverage."
-      ],
-      [
-        "Order management",
-        "Monitor orders, tracking and escalations."
-      ],
-      [
-        "CRM management",
-        "Maintain customer records and CRM workflows."
-      ],
-      [
-        "Administrative support",
-        "Support documentation, scheduling and routine admin."
-      ],
-      [
-        "Dedicated ecommerce specialist",
-        "Provide assigned ecommerce operational support."
-      ],
-      [
-        "Project management",
-        "Coordinate tasks, deadlines, status and stakeholder updates."
+        "Video Editing & AI Video",
+        "Reels, promos and product videos, edited or AI-generated"
       ]
     ],
-    "platforms": "Client-approved helpdesk, CRM and task management systems.",
-    "deliverables": "Task tracker, support logs, escalation records and status reports; refunds and sensitive actions require authorization."
+    "platforms": "",
+    "deliverables": ""
+  },
+  {
+    "cat": "4 services",
+    "icon": "megaphone",
+    "title": "Digital Marketing",
+    "summary": "Get found, followed and clicked",
+    "scope": [
+      [
+        "Social Media Management",
+        "Content planning, posting and page growth"
+      ],
+      [
+        "SEO",
+        "Better visibility in search and more organic traffic"
+      ],
+      [
+        "Google Ads Management",
+        "Campaign setup, tracking and optimization"
+      ],
+      [
+        "Content Writing & AI Content",
+        "Web copy, blogs, product descriptions and editing, with AI-assisted drafts reviewed by a writer"
+      ]
+    ],
+    "platforms": "",
+    "deliverables": ""
+  },
+  {
+    "cat": "3 services",
+    "icon": "bar-chart-3",
+    "title": "Data & Analytics",
+    "summary": "Clean data and reports you can act on",
+    "scope": [
+      [
+        "Data Entry & Processing",
+        "Accurate product uploads, data cleanup and spreadsheet work"
+      ],
+      [
+        "Data Analysis & Dashboards",
+        "Reports that show what is working and what isn’t"
+      ],
+      [
+        "Data Engineering",
+        "Pipelines that bring your data together in one place"
+      ]
+    ],
+    "platforms": "",
+    "deliverables": ""
   }
 ]

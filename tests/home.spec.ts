@@ -6,7 +6,7 @@ test("responsive hero, services, work options and stories", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   const mobile = info.project.name === "phone";
-  await expect(page.locator(".tile")).toHaveCount(12);
+  await expect(page.locator(".tile")).toHaveCount(5);
   await expect(
     page.locator(mobile ? "#phoneGrid button" : "#flow .service"),
   ).toHaveCount(6);
@@ -40,7 +40,7 @@ test("browse service categories", async ({page}, info) => {
     await page.locator(".menu").click();
     await page.locator(".browse").click();
     await page.locator("dialog .parents > button").nth(1).click();
-    await expect(page.locator("dialog .children:visible")).toContainText("Shopify stores");
+    await expect(page.locator("dialog .children:visible")).toContainText("Shopify Development");
     await page.locator("dialog .parents > button").first().click();
     await expect(page.locator("dialog .children:visible")).toHaveCount(1);
     await page.locator("dialog .parents > button").first().click();
@@ -52,7 +52,7 @@ test("browse service categories", async ({page}, info) => {
     const panel = await page.locator("#mega").boundingBox();
     expect(panel!.x + panel!.width / 2).toBeCloseTo(trigger!.x + trigger!.width / 2, 0);
     await page.locator(".parents button").nth(1).hover();
-    await expect(page.locator(".children:visible")).toContainText("Shopify stores");
+    await expect(page.locator(".children:visible")).toContainText("Shopify Development");
     await page.keyboard.press("Escape");
     await expect(page.locator("#svc")).toBeFocused();
   }
@@ -114,12 +114,13 @@ test.describe("without JavaScript", () => {
   });
 });
 
-test("sample sections and footer link", async ({ page }) => {
+test("why and FAQ sections with footer link", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#why h2")).toBeVisible();
   await page.locator('footer a[href="#faq"]').click();
   await expect(page.locator("#faq h2")).toBeInViewport();
-  const items = page.locator("#faq details");
+  const items = page.locator("#faq .faq-item");
+  await expect(items).toHaveCount(14);
   await expect(items.first().locator("p")).toBeVisible();
   await items.nth(1).locator("summary").click();
   await expect(items.nth(1).locator("p")).toBeVisible();
@@ -127,4 +128,41 @@ test("sample sections and footer link", async ({ page }) => {
   expect(
     await page.evaluate(() => document.body.scrollWidth <= innerWidth),
   ).toBeTruthy();
+});
+
+test("services menu opens on hover on desktop", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "hover menu is desktop only");
+  await page.goto("/");
+  await page.locator("#svc").hover();
+  await expect(page.locator("#mega")).toHaveClass(/open/);
+  await page.locator(".parents button").nth(1).hover();
+  await page.waitForTimeout(400);
+  await expect(page.locator("#mega")).toHaveClass(/open/);
+  await page.locator("#svc").click();
+  await expect(page.locator("#mega")).toHaveClass(/open/);
+  await page.mouse.move(20, 600);
+  await expect(page.locator("#mega")).not.toHaveClass(/open/);
+});
+
+test("more FAQ questions can be revealed", async ({ page }) => {
+  await page.goto("/");
+  const last = page.locator("#faq .faq-item").last();
+  await expect(last).toBeHidden();
+  await page.locator("#faq .faq-more > summary").click();
+  await expect(page.locator("#faq .faq-more > summary")).toBeHidden();
+  await expect(page.locator("#faq .faq-item b")).toHaveText(
+    Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(2, "0")),
+  );
+  await expect(page.locator("#faq .faq-more .faq-item summary").first()).toBeFocused();
+  await last.locator("summary").click();
+  await expect(last.locator("p")).toBeVisible();
+});
+
+test("lists all 17 services in five areas", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#bento .tile li")).toHaveCount(17);
+  await expect(page.locator("#mega .children button")).toHaveCount(17);
+  await page.locator(".t-btn").first().click();
+  await expect(page.locator("#shScope li")).toHaveCount(3);
+  await expect(page.locator("#shExtra")).toBeHidden();
 });
