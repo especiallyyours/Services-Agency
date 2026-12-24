@@ -1,171 +1,32 @@
-<section id="services" class="bg-slate-50 py-12 lg:py-16">
+---
+import { services } from "../data/catalog";
+import icons from "../data/icons.json";
+const iconMap = icons as Record<string, string>;
+const total = services.reduce((sum, service) => sum + service.scope.length, 0);
+---
+<section style="padding-block:var(--section-space)" id="services" class="bg-white">
     <div class="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
-      <div class="flex items-end justify-between gap-8">
-        <div class="max-w-2xl">
-          <h2 class="text-3xl font-bold tracking-tight text-slate-900 lg:text-4xl">Flagship ecommerce pillars and specialized support.</h2>
-          <p class="mt-3 text-base text-slate-600 lg:text-lg">Open any service to see its full scope.</p>
-        </div>
-
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 lg:text-4xl">Our services</h2>
+        <p class="mt-3 text-base text-slate-600 lg:text-lg">{services.length} service areas and {total} services, run by one integrated team.</p>
       </div>
       <div class="mt-8 grid grid-cols-2 gap-3 lg:mt-10 lg:grid-cols-12 lg:gap-4" id="bento">
-        <article class="tile col-span-2 lg:col-span-6 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="storefront" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package h-[18px] w-[18px] lg:h-5 lg:w-5" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
-            <span class="t-badge inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Store & operations</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-lg lg:text-2xl">Ecommerce &amp; catalog management</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed lg:max-w-xl lg:text-[15px]">Keep product catalogs accurate and searchable, and store operations running smoothly on Shopify, BigCommerce and WooCommerce.</p>
-          <div class="mt-5 hidden flex-wrap gap-1.5 lg:flex"><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Listing creation</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">SEO optimization</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Variant setup</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Bulk upload</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Catalog cleanup</span></div>
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>10 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="01" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-2 lg:col-span-6 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="storefront" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml h-[18px] w-[18px] lg:h-5 lg:w-5" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
-            <span class="t-badge inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Store & operations</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-lg lg:text-2xl">Website &amp; ecommerce development</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed lg:max-w-xl lg:text-[15px]">Build, improve and maintain high-converting storefronts on Shopify, BigCommerce, WordPress and WooCommerce.</p>
-          <div class="mt-5 hidden flex-wrap gap-1.5 lg:flex"><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Advanced Shopify</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Theme customization</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Platform migration</span><span class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">Speed optimization</span></div>
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>13 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="02" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-4 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="creative" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette h-[18px] w-[18px] " aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Creative & video</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Graphic design &amp; creative production</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Product retouching, background removal, homepage heroes, banners, brand identity and ad sets.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>12 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="03" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-4 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="creative" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard h-[18px] w-[18px] " aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Creative & video</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Video &amp; AI creative production</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">AI lifestyle visuals, Reels, Shorts, motion graphics and 3D promotional concepts.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>10 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="04" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-4 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="growth" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-megaphone h-[18px] w-[18px] " aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Growth & data</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Digital marketing</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Google Ads, Shopping, Merchant Center, Performance Max, Meta Ads and multichannel campaigns.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>10 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="05" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-3 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="growth" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-[18px] w-[18px] " aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Growth & data</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">SEO &amp; local SEO</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Technical audits, ecommerce SEO and Google Business Profile management.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>10 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="06" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-3 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="growth" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-check h-[18px] w-[18px] " aria-hidden="true"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Growth & data</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Email &amp; SMS marketing</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Klaviyo flows, HTML templates, cart recovery and SMS campaigns.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>11 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="07" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-3 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="growth" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3 h-[18px] w-[18px] " aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Growth & data</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Data analytics &amp; reporting</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">GA4, Tag Manager, Looker Studio, Power BI and funnel drop-off analysis.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>10 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="08" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-3 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="storefront" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-store h-[18px] w-[18px] " aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Store & operations</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Marketplace management</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Amazon A+ content, Walmart, eBay and Etsy listings, and Amazon PPC.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>10 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="09" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-4 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="sourcing" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-factory h-[18px] w-[18px] " aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Sourcing & support</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Product sourcing &amp; supplier research</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Supplier shortlists, quote comparisons, sample tracking and category trend research.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>7 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="10" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-4 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="storefront" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck h-[18px] w-[18px] " aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Store & operations</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Dropshipping operations</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Store setup, supplier app integrations, order monitoring and stock checks.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>8 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="11" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
-        <article class="tile col-span-1 lg:col-span-4 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6" data-cat="sourcing" tabindex="0">
-          <div class="flex items-start justify-between gap-3">
-            <span class="t-icon flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headset h-[18px] w-[18px] " aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
-            <span class="t-badge hidden lg:inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">Sourcing & support</span>
-          </div>
-          <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-[15px] leading-snug lg:text-lg">Virtual assistance &amp; customer support</h3>
-          <p class="t-desc mt-2 text-sm leading-relaxed hidden lg:block">Email and live chat support, order tracking, CRM upkeep and dedicated ecommerce assistants.</p>
-          
-          <div class="t-foot mt-auto flex flex-col gap-2 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pt-6">
-            <span class="t-count inline-flex items-center gap-1.5 text-xs font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-3.5 w-3.5" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>9 items<span class="hidden lg:inline">&nbsp;in scope</span></span>
-            <button type="button" data-sheet="12" class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium">View scope<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </article>
+        {services.map((service, i) => (
+          <article class:list={["tile col-span-2 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6", i < 2 ? "lg:col-span-6" : "lg:col-span-4"]} tabindex="0">
+            <div class="flex items-start justify-between gap-3">
+              <span class="t-icon flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-lg border"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconMap[service.icon]}></svg></span>
+              <span class="t-badge inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">{service.cat}</span>
+            </div>
+            <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-lg lg:text-2xl">{service.title}</h3>
+            <p class="t-desc mt-2 text-sm leading-relaxed">{service.summary}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" style="list-style:none;margin-bottom:0;padding:0">
+              {service.scope.map(([name]) => <li class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">{name}</li>)}
+            </ul>
+            <div class="t-foot mt-auto flex justify-end pt-4 lg:pt-6">
+              <button type="button" data-sheet={String(i + 1).padStart(2, "0")} class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium" aria-label={`View details: ${service.title}`}>View details <span aria-hidden="true">›</span></button>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
-
-  <!-- ============ Ways to work: stacked cards on scroll ============ -->

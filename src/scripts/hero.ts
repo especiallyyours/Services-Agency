@@ -21,14 +21,14 @@ function connect() {
         i +
         '" d="' +
         d +
-        '" stroke="#afc2da" stroke-width="1.5" fill="none"/><circle cx="' +
+        '" stroke-width="1.5" fill="none" style="stroke:var(--ink-30)"/><circle cx="' +
         X +
         '" cy="' +
         Y +
-        '" r="5" fill="#efb82f" stroke="white" stroke-width="2"/>' +
+        '" r="5" stroke="white" stroke-width="2" style="fill:var(--brand-red)"/>' +
         (motion.matches
           ? ""
-          : '<circle r="5" fill="#d4a012"><animateMotion path="' +
+          : '<circle r="5" style="fill:var(--brand-red)"><animateMotion path="' +
             d +
             '" dur="' +
             (3 + i * 0.24) +
@@ -46,7 +46,7 @@ cards.forEach((c, i) => {
       ev,
       () =>
         ($("#edge" + i).style.stroke = ["focus", "mouseenter"].includes(ev)
-          ? "#dfaa32"
+          ? "var(--brand-red)"
           : ""),
     );
 });

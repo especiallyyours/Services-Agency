@@ -44,10 +44,10 @@ function directory() {
 
 function quote(t = "Ecommerce services") {
   show(
-    "Contact ICP Solutions",
+    "Contact Rulas Informatics",
     '<p>Tell us about your store, what you need and your timeline.</p><a class=gold href="mailto:info@icpsolutions.in?subject=' +
       encodeURIComponent("Quote request — " + t) +
-      '">Email ICP Solutions →</a><a href="tel:+914029329474">Call +91 40 2932 9474</a>',
+      '">Email Rulas Informatics →</a><a href="tel:+914029329474">Call +91 40 2932 9474</a>',
   );
 }
 function ways() {
@@ -93,7 +93,27 @@ function toggle(on) {
   svc.setAttribute("aria-expanded", on);
   reset();
 }
-svc.onclick = () => toggle(mega.inert);
+// Desktop pointers open the menu on hover; click and keyboard still work.
+const hoverMenu = matchMedia("(min-width: 1001px) and (hover: hover)");
+let closeTimer;
+const keepOpen = () => clearTimeout(closeTimer);
+const closeSoon = (e) => {
+  if (e.pointerType !== "mouse" || !hoverMenu.matches) return;
+  keepOpen();
+  closeTimer = setTimeout(() => {
+    if (!mega.contains(document.activeElement)) toggle(false);
+  }, 220);
+};
+svc.addEventListener("pointerenter", (e) => {
+  if (e.pointerType !== "mouse" || !hoverMenu.matches) return;
+  keepOpen();
+  if (mega.inert) toggle(true);
+});
+mega.addEventListener("pointerenter", keepOpen);
+svc.addEventListener("pointerleave", closeSoon);
+mega.addEventListener("pointerleave", closeSoon);
+// A mouse click on an already hovered button must not close the menu.
+svc.onclick = (e) => toggle(hoverMenu.matches && e.detail ? true : mega.inert);
 for (let el of nav.querySelectorAll("a,button")) {
   el.onmouseenter = el.onfocus = () => line(el);
 }
@@ -131,34 +151,18 @@ function detail(i) {
     s.title,
     "<p>" +
       s.summary +
-      "</p><details open><summary>What’s included</summary><ul>" +
-      s.scope
-        .map((x) => "<li><b>" + x[0] + "</b> — " + x[1] + "</li>")
-        .join("") +
-      "</ul></details><details><summary>Platforms and tools</summary><p>" +
-      s.platforms +
-      "</p></details><details><summary>What you receive</summary><p>" +
-      s.deliverables +
-      '</p></details><button onclick="quote(services[' +
+      "</p><ul>" +
+      s.scope.map((x) => "<li><b>" + x[0] + "</b> — " + x[1] + "</li>").join("") +
+      '</ul><button onclick="quote(services[' +
       i +
       '].title)">Ask about this service →</button><button onclick="directory()">All services</button>',
   );
 }
 
-const categories = [
-  [0, 9],
-  [1, 8],
-  [4, 6],
-  [2, 3],
-  [7, 5],
-  [10, 11],
-];
+// Hero cards, in order: Catalog, Websites, Campaigns, Creative, Analytics, Automation.
+const categories = [4, 1, 3, 2, 4, 0];
 function exploreCard(i) {
-  show(
-    cards[i].innerText,
-    list(categories[i]) +
-      '<button onclick="directory()">All services →</button>',
-  );
+  detail(categories[i]);
 }
 gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
   if (matchMedia("(pointer:fine)").matches) {
@@ -227,6 +231,7 @@ if (template) sectionRoot.append(template.content);
       root.getElementById("shSum").textContent = d.summary;
       root.getElementById("shPlat").textContent = d.platforms;
       root.getElementById("shDel").textContent = d.deliverables;
+      root.getElementById("shExtra").hidden = !d.platforms && !d.deliverables;
       root.getElementById("shIcon").innerHTML =
         '<i data-lucide="' + d.icon + '" class="h-5 w-5"></i>';
       const ul = root.getElementById("shScope");

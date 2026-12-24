@@ -2,8 +2,7 @@
 import data from "../data/navigation.json";
 const categories = data as [string, [string,string,number][]][];
 ---
-<header class="wrap" id="siteHeader"><a class="logo" href="#" aria-label="ICP Solutions home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#1A365D"/><g transform="translate(6.5 8) scale(1.0)"><path d="M4 6L16 26L11 26L0 8L4 6Z" fill="white"/><path d="M12 4L24 26L18 26L7 6L12 4Z" fill="white"/><path d="M21 4L33 16L21 28L17 24L25 16L17 8L21 4Z" fill="#D4A012"/></g></svg>
-<span>ICP Solutions<small>Agency services</small></span></a>  <nav aria-label="Main navigation">
+<header class="wrap" id="siteHeader"><a class="logo" href="#" aria-label="Rulas Informatics home"><img src="/assets/rulas-logo.png" width="480" height="179" alt=""/></a>  <nav aria-label="Main navigation">
     <a href="#">Home</a>
     <button id="svc" aria-controls="mega" aria-expanded="false">
       Services
@@ -43,11 +42,11 @@ const categories = data as [string, [string,string,number][]][];
   #siteHeader {
     padding-inline: max(4%, (100% - 1390px) / 2);
     gap: clamp(12px, 1.5vw, 24px);
-    border-bottom: 1px solid #e3ebf5;
-    box-shadow: 0 3px 15px #132f5505;
+    border-bottom: 1px solid var(--ink-7);
+    box-shadow: 0 3px 15px color-mix(in srgb, var(--ink-96) 2%, transparent);
   }
   #siteHeader .logo { line-height: 1.08; text-decoration: none; white-space: nowrap }
-  #siteHeader .logo small { margin-top: 4px }
+  #siteHeader .logo img { width: 162px; height: auto; flex: none }
   #siteHeader svg[aria-hidden] {
     fill: none; stroke: currentColor; stroke-width: 1.85;
     stroke-linecap: round; stroke-linejoin: round; display: block;
@@ -55,15 +54,15 @@ const categories = data as [string, [string,string,number][]][];
   #siteHeader nav { gap: clamp(20px, 2.1vw, 34px) }
   #siteHeader nav > :is(a,button) { font-weight: 650; letter-spacing: -.015em }
   #siteHeader #bar { left: 0; pointer-events: none }
-  #siteHeader :focus-visible { outline: 3px solid #b98205; outline-offset: -3px; border-radius: 8px }
+  #siteHeader :focus-visible { outline: 3px solid var(--brand-red-deep); outline-offset: -3px; border-radius: 8px }
   #siteHeader .gold, #siteHeader .phone {
     align-items: center; justify-content: center; gap: 8px; white-space: nowrap; min-height: 46px;
   }
   #siteHeader .gold {
     display: inline-flex; padding: 0 19px; border-radius: 12px; font-size: 15px;
-    background: #fff; transition: background .22s, box-shadow .22s;
+    color: var(--brand-black); background: #fff; transition: color .22s, background .22s, box-shadow .22s;
   }
-  #siteHeader .gold:hover { background: #f3f7fd; box-shadow: 0 4px 12px #132f5515 }
+  #siteHeader .gold:hover { color: var(--brand-white); background: var(--ink-4); box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-96) 8%, transparent) }
   #siteHeader .gold svg { transition: transform .22s }
   #siteHeader .gold:hover svg { transform: translateX(3px) }
   @media(min-width:1231px){ #siteHeader .phone { display: inline-flex } }
@@ -71,14 +70,14 @@ const categories = data as [string, [string,string,number][]][];
     #siteHeader {gap: 8px}
     #siteHeader .gold { margin-left:auto; min-height:44px; font-size:14px; padding:0 14px; gap:6px }
     #siteHeader .menu { display:grid; place-items:center; margin-right:-6px; border-radius:10px }
-    #siteHeader .menu:hover {background:#f0f5fc}
+    #siteHeader .menu:hover {background:var(--ink-4)}
     #siteHeader .logo {font-size:clamp(18px,4.8vw,21px); gap:7px}
-    #siteHeader .logo svg {width:clamp(32px,8.5vw,38px)}
-    #siteHeader .logo small {font-size:11px}
+    #siteHeader .logo img {width:clamp(112px,32vw,136px)}
   }
   @media(max-width:360px){
     #siteHeader {gap:4px; padding-inline: 10px}
-    #siteHeader .logo {font-size:16px;gap:5px}
+    #siteHeader .logo {gap:5px}
+    #siteHeader .logo img {width:104px}
     #siteHeader .gold {padding:0 9px; font-size:13px; gap:4px}
   }
   @media(prefers-reduced-motion:reduce){#siteHeader *{transition:none!important}}
@@ -86,7 +85,7 @@ const categories = data as [string, [string,string,number][]][];
   position: relative;
   overflow: hidden;
   border-radius: 40px;
-  border-color: #c7d4e7;
+  border-color: var(--ink-18);
   padding: 0 30px;
 }
 #siteHeader .restLabel,
@@ -102,6 +101,7 @@ const categories = data as [string, [string,string,number][]][];
   inset: 0;
   opacity: 0;
   transform: translateX(32px);
+  color: var(--brand-white);
 }
 #siteHeader .gold:is(:hover, :focus-visible) .restLabel {
   transform: translateX(38px);
@@ -112,32 +112,32 @@ const categories = data as [string, [string,string,number][]][];
   transform: none;
 }
 #siteHeader #mega {
-  width:594px;left:clamp(16px,var(--menu-x,25%),100% - 610px);
-  border:1px solid #dce5ef;border-radius:20px;padding:0;
-  box-shadow:0 12px 36px #132f5517;overscroll-behavior:contain;
+  width:750px;left:clamp(16px,var(--menu-x,25%),100% - 766px);
+  border:1px solid var(--ink-11);border-radius:20px;padding:0;
+  box-shadow:0 12px 36px color-mix(in srgb, var(--ink-96) 9%, transparent);overscroll-behavior:contain;
   max-height:calc(100dvh - 100px);
 }
-#mega .tree {overflow-x:clip;display:grid;grid-template-columns:232px 1fr;min-height:min(420px,100dvh - 166px)}
-.tree .caption {padding:25px 24px 22px;font:700 13px/18px Urbanist;text-transform:uppercase;color:#576981}
-.tree .children {padding-bottom:13px}
+#mega .tree {overflow-x:clip;display:grid;grid-template-columns:296px 1fr}
+#mega .parents{border-right:1px solid var(--ink-11)}
+.tree .caption {padding:20px 24px 12px;font:700 12px/16px Urbanist;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-62)}
+.tree .children {padding-bottom:6px}
 .tree .children[hidden]{display:none}
 #mega button,dialog.navSheet .tree button {
   display:block;width:100%;margin:0;border:none;border-radius:0;background:white;
-  text-align:left;color:#132f55;font:680 16px/20px Urbanist;
+  text-align:left;color:var(--ink-96);font:680 15px/20px Urbanist;letter-spacing:0;
 }
 #mega .parents button,dialog.navSheet .parents > button {
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 20px 0 24px;min-height:44px;color:#56677c;
+  padding:0 20px 0 24px;min-height:44px;color:var(--ink-62);
 }
 .parents button span,.seeServices span,#content .browse span{
   display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg)
 }
-#mega .parents button[aria-pressed=true],dialog.navSheet .parents button:active{background:#e2eaf2;color:#132f55}
-#mega .children button {padding:12px 20px 12px 24px;min-height:70px}
-#mega .children .caption{padding-bottom:10px}
-.tree small{display:block;color:#586a80;font:500 14px/19px Urbanist;margin-top:3px}
-#mega .children button:hover,#mega .seeServices:hover,dialog.navSheet .tree button:hover{background:#eff5fd}
-#mega .seeServices,dialog.navSheet #content .seeServices{border-top:1px solid #dce5ef;padding:0 24px;min-height:54px;font-size:14px;color:#174977}
+#mega .parents button[aria-pressed=true],dialog.navSheet .parents button:active{background:var(--ink-11);color:var(--ink-96)}
+#mega .children button {padding:9px 24px;white-space:normal}
+.tree small{display:block;color:var(--ink-62);font:500 13px/18px Urbanist;letter-spacing:0;white-space:normal;margin-top:2px}
+#mega .children button:hover,#mega .seeServices:hover,dialog.navSheet .tree button:hover{background:var(--ink-4)}
+#mega .seeServices,dialog.navSheet #content .seeServices{border-top:1px solid var(--ink-11);padding:0 24px;min-height:48px;font-size:14px;color:var(--ink-84)}
 .seeServices span{margin-left:8px}
 @media(prefers-reduced-motion:no-preference){
  .tree .children:not([hidden]),.navSheet .tree .parents{animation:enterGroup .18s ease-out}
@@ -160,7 +160,7 @@ const categories = data as [string, [string,string,number][]][];
 }
 
 #siteHeader .gold::before {
- content:"";position:absolute;inset:0;background:#efb526;
+ content:"";position:absolute;inset:0;background:var(--brand-black);
  clip-path:circle(0 at 20% 50%);transition:clip-path .38s;
 }
 #siteHeader .restLabel {position:relative}
@@ -171,11 +171,11 @@ const categories = data as [string, [string,string,number][]][];
   position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,470px);
   max-width:none;height:100dvh;max-height:none;border:none;border-radius:0;
   padding:0 0 max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
-  box-shadow:-16px 0 60px #102e5226;background:white;animation:none;
+  box-shadow:-16px 0 60px color-mix(in srgb, var(--ink-96) 15%, transparent);background:white;animation:none;
  }
- dialog.navSheet::backdrop {background:#102e5266;backdrop-filter:blur(3px)}
+ dialog.navSheet::backdrop {background:color-mix(in srgb, var(--ink-96) 40%, transparent);backdrop-filter:blur(3px)}
  dialog.navSheet .close{float:left;position:sticky;top:10px;margin:10px 0 0 7px;z-index:2;width:44px;height:44px;font:400 32px/44px Arial;background:white}
- dialog.navSheet h2{position:sticky;top:0;z-index:1;background:white;margin:0 0 14px;padding:0 0 0 56px;font:750 21px/64px Urbanist;letter-spacing:-.04em;border-bottom:1px solid #dbe5f1}
+ dialog.navSheet h2{position:sticky;top:0;z-index:1;background:white;margin:0 0 14px;padding:0 0 0 56px;font:750 21px/64px Urbanist;letter-spacing:-.04em;border-bottom:1px solid var(--ink-11)}
  dialog.navSheet #content>:is(button,a){
   display:flex;align-items:center;gap:10px;padding:0 20px;min-height:52px;margin:0;font:670 16px Urbanist;border:none;border-radius:0;cursor:pointer
  }
@@ -183,14 +183,14 @@ const categories = data as [string, [string,string,number][]][];
  #content .browse[aria-expanded=true] span{transform:rotate(225deg);margin-top:4px}
  dialog.navSheet .tree .caption{display:none}
  dialog.navSheet .parents > button{padding:0 20px 0 28px;min-height:45px;font-size:15px;scroll-margin-top:66px}
- dialog.navSheet .parents > button[aria-expanded=true]{background:#e2eaf2;color:#132f55}
+ dialog.navSheet .parents > button[aria-expanded=true]{background:var(--ink-11);color:var(--ink-96)}
  dialog.navSheet .parents > button[aria-expanded=true] span{transform:rotate(45deg)}
  dialog.navSheet .tree .children{padding:3px 0}
  dialog.navSheet .children button{padding:10px 18px 10px 28px;font-size:15px;scroll-margin-top:66px}
  dialog.navSheet .tree small{font:500 13px/18px Urbanist}
  dialog.navSheet #content .seeServices{padding:0 28px;min-height:46px;border:none}
- dialog.navSheet #content button:active{background:#eff5fd}
- dialog.navSheet #content :focus-visible{outline:2px solid #b98205;outline-offset:-2px}
+ dialog.navSheet #content button:active{background:var(--ink-4)}
+ dialog.navSheet #content :focus-visible{outline:2px solid var(--brand-red-deep);outline-offset:-2px}
  dialog.navSheet[open] #content{animation:none}
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
