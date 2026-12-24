@@ -30,3 +30,14 @@ const total = services.reduce((sum, service) => sum + service.scope.length, 0);
       </div>
     </div>
   </section>
+<style is:inline>
+  #services button { touch-action: manipulation; }
+  @media (hover: none) {
+    #services button { -webkit-tap-highlight-color: transparent; }
+    #services button:active { opacity: .7; }
+    #services .tile, #services .tile * { transition-duration: .1s; }
+    .sheet, .sheet.open { transition-duration: .2s, 0s; }
+    .sheet:not(.open) { transition-delay: 0s, .2s; }
+    .sheet-bg { transition-duration: .15s; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+</style>

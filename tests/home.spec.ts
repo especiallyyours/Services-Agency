@@ -38,6 +38,7 @@ test("browse service categories", async ({page}, info) => {
   await page.goto("/");
   if (info.project.name === "phone") {
     await page.locator(".menu").click();
+    await expect(page.locator("dialog h2 img")).toHaveAttribute("alt", "Rulas Informatics");
     await page.locator(".browse").click();
     await page.locator("dialog .parents > button").nth(1).click();
     await expect(page.locator("dialog .children:visible")).toContainText("Shopify Development");

@@ -19,7 +19,7 @@ function show(t, b) {
         { opacity: 0.4, transform: "translateY(6px)" },
         { opacity: 1, transform: "none" },
       ],
-      230,
+      140,
     );
   $("#content").innerHTML = "<h2>" + t + "</h2>" + b;
   $("dialog").showModal();
@@ -445,3 +445,6 @@ Object.assign(window, {
   quote,
   jumpTo,
 });
+
+// iOS only shows pressed (:active) styles when a touch listener exists.
+document.addEventListener("touchstart", () => {}, { passive: true });

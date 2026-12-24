@@ -181,9 +181,12 @@ const categories = data as [string, [string,string,number][]][];
   padding:0 0 max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
   box-shadow:-16px 0 60px color-mix(in srgb, var(--ink-96) 15%, transparent);background:white;animation:none;
  }
- dialog.navSheet::backdrop {background:color-mix(in srgb, var(--ink-96) 40%, transparent);backdrop-filter:blur(3px)}
+ dialog.navSheet::backdrop {background:color-mix(in srgb, var(--ink-96) 40%, transparent)}
  dialog.navSheet .close{float:left;position:sticky;top:10px;margin:10px 0 0 7px;z-index:2;width:44px;height:44px;font:400 32px/44px Arial;background:white}
  dialog.navSheet h2{position:sticky;top:0;z-index:1;background:white;margin:0 0 14px;padding:0 0 0 56px;font:750 21px/64px Urbanist;letter-spacing:-.04em;border-bottom:1px solid var(--ink-11)}
+ /* Logo centred between the close button and a matching space on the right. */
+ dialog.navSheet h2{padding:0 56px;text-align:center}
+ dialog.navSheet h2 img{width:120px;height:auto;vertical-align:middle}
  dialog.navSheet #content>:is(button,a){
   display:flex;align-items:center;gap:10px;padding:0 20px;min-height:52px;margin:0;font:670 16px Urbanist;border:none;border-radius:0;cursor:pointer
  }
@@ -203,7 +206,7 @@ const categories = data as [string, [string,string,number][]][];
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){
- dialog.navSheet[open]{animation:slideMenu .3s cubic-bezier(.22,.8,.24,1)}
+ dialog.navSheet[open]{animation:slideMenu .18s cubic-bezier(.22,.8,.24,1)}
  @keyframes slideMenu{from{transform:translateX(100%)}to{transform:none}}
 }
 </style>
