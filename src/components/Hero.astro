@@ -1,6 +1,122 @@
-<div id="phoneHero"><small>Ecommerce services</small><h1>Your store.<br>One expert team<em>.</em></h1>
-<button class="action" onclick="jumpTo('services')">Explore services <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<div id="phoneGrid"><button style="--delay:-0.0s" onclick="exploreCard(0)"><span><img alt="" src="/assets/catalog.jpg"></span><b>Catalog<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button style="--delay:-1.4s" onclick="exploreCard(1)"><span><img alt="" src="/assets/store.jpg"></span><b>Websites<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button style="--delay:-2.8s" onclick="exploreCard(2)"><span><img alt="" src="/assets/campaign.jpg"></span><b>Campaigns<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button style="--delay:-4.199999999999999s" onclick="exploreCard(5)"><span><img alt="" src="/assets/support.jpg"></span><b>Automation<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button style="--delay:-5.6s" onclick="exploreCard(4)"><span><img alt="" src="/assets/people.jpg"></span><b>Analytics<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button style="--delay:-7.0s" onclick="exploreCard(3)"><span><img alt="" src="/assets/creative.jpg"></span><b>Creative<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button></div></div>
-<section id="eco"><div id="flow"><svg id="links" aria-hidden="true"></svg>
-<div id="message"><small>Ecommerce services</small><h1>Your store.<br>One expert team.</h1><button onclick="jumpTo('services')">Explore services <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
-<button class="service" data-node onclick="exploreCard(0)" style="--row:1"><span><img alt="" src="/assets/catalog.jpg"></span><b>Catalog<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button class="service" data-node onclick="exploreCard(1)" style="--row:2"><span><img alt="" src="/assets/store.jpg"></span><b>Websites<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button class="service" data-node onclick="exploreCard(2)" style="--row:3"><span><img alt="" src="/assets/campaign.jpg"></span><b>Campaigns<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button class="service" data-node onclick="exploreCard(3)" style="--row:1"><span><img alt="" src="/assets/creative.jpg"></span><b>Creative<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button class="service" data-node onclick="exploreCard(4)" style="--row:2"><span><img alt="" src="/assets/analytics.jpg"></span><b>Analytics<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button><button class="service" data-node onclick="exploreCard(5)" style="--row:3"><span><img alt="" src="/assets/people.jpg"></span><b>Automation<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></button></div></section>
+---
+import slides from "../data/hero.json";
+import { serviceAreas } from "../data/catalog";
+if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id === slide.area))) {
+  throw new Error("hero.json needs at least one slide and a valid service area for every slide");
+}
+---
+<!-- Keep the existing anchor for the service browser. -->
+<section id="openBox" aria-label="Our services" aria-roledescription="carousel">
+  <div class="copy">
+    <div class="messages" aria-live="polite">
+      {slides.map((s,i) => (
+        <div class="message" aria-hidden={i!==0} data-service={s.area} data-cta={s.cta}>
+          <small>{s.tag}</small>
+          <h1>{s.title.split(" ").map((word,j)=><><span style={'--order:'+j}>{word}</span>{" "}</>)}<em>{s.accent.split(" ").map((word,j)=><><span style={'--order:'+(j+s.title.split(" ").length)}>{word}</span>{" "}</>)}</em></h1>
+          <p>{s.description}</p>
+        </div>
+      ))}
+    </div>
+    <button class="explore" data-area={slides[0].area}><strong>{slides[0].cta}</strong> <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="visual">
+    <div class="arch">
+      {slides.map((s,i) => <img src={s.image} alt="" fetchpriority={i===0?'high':'low'} class:list={[{active:i===0}]} />)}
+    </div>
+    <div class="controls" hidden={slides.length < 2}>
+      <span>01 / {String(slides.length).padStart(2,"0")}</span>
+      <button aria-label="Previous slide">←</button>
+      <button aria-label="Next slide">→</button>
+    </div>
+  </div>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>("#openBox")!;
+  const messages = [...hero.querySelectorAll<HTMLElement>(".message")];
+  const photos = [...hero.querySelectorAll("img")];
+  const action = hero.querySelector<HTMLButtonElement>(".explore")!;
+  const counter = hero.querySelector(".controls span")!;
+  const arch = hero.querySelector<HTMLElement>(".arch")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = "cubic-bezier(.2,.75,.22,1)";
+  let current = 0;
+  let reveal: Animation | undefined;
+  function show(index: number) {
+    reveal?.cancel();
+    const previous = current;
+    current = (index + messages.length) % messages.length;
+    const active = messages[current];
+    messages.forEach((message,i) => message.setAttribute("aria-hidden", String(i !== current)));
+    action.dataset.area = active.dataset.service!;
+    action.querySelector("strong")!.textContent = active.dataset.cta!;
+    counter.textContent = String(current + 1).padStart(2,"0") + " / " + String(messages.length).padStart(2,"0");
+    photos.forEach((photo,i) => {
+      photo.classList.toggle("active", i===current);
+      photo.classList.toggle("behind", i===previous && previous!==current && !reduced.matches);
+    });
+    if (reduced.matches) return;
+    reveal = photos[current].animate([
+      {clipPath:"circle(0% at 50% 100%)",scale:"1.14"},
+      {clipPath:"circle(120% at 50% 100%)",scale:"1"}
+    ],{duration:1080,easing:ease});
+    reveal.onfinish = () => photos[previous].classList.remove("behind");
+  }
+  hero.querySelectorAll(".controls button").forEach((button,i) =>
+    button.addEventListener("click", () => show(current + (i ? 1 : -1))));
+  let start: Touch | undefined;
+  arch.addEventListener("touchstart", e => { start = e.touches.length===1 ? e.touches[0] : undefined; },{passive:true});
+  arch.addEventListener("touchend", e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.6) show(current + (dx<0?1:-1));
+  },{passive:true});
+  arch.addEventListener("touchcancel",()=>{start=undefined});
+  show(0);
+</script>
+<style>
+  @font-face {font-family:StudioInter;src:url('/assets/inter.woff2');font-weight:100 900}
+  #openBox {background:white;color:#1b1919;padding:clamp(36px,5vw,88px) 4vw clamp(36px,5vw,88px) max(6vw,(100vw - 1320px)/2);display:grid;grid-template-columns:49% 47%;gap:4%;align-items:center;font-family:StudioInter,sans-serif}
+  .messages {display:grid}
+  .message {grid-area:1/1;align-self:end}
+  .message[aria-hidden=true] {visibility:hidden}
+  small {display:flex;align-items:center;gap:10px;font:650 14px StudioInter;color:#ce1b25;letter-spacing:.04em;margin-bottom:20px}
+  small:before {content:"";background:currentColor;width:8px;height:8px;border-radius:50%}
+  h1 {font:700 clamp(40px,5.1vw,86px)/1.02 StudioInter;letter-spacing:-.07em;text-wrap:balance}
+  h1 span {display:inline-block;color:inherit}
+  em {color:#d82026;font-style:normal}
+  p {color:#383636;font:400 clamp(17px,1.4vw,22px)/1.55 StudioInter;max-width:49ch;margin:24px 0 32px}
+  button {font:650 15px StudioInter;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
+  button:hover {text-decoration:none;background:#1b1919;color:white}
+  .explore {background:#ce1b25;color:white;padding:16px 25px;gap:22px}
+  .explore strong {font:inherit}
+  .explore span {font:21px Arial}
+  .visual {position:relative;height:clamp(460px,66svh,760px)}
+  .arch {position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 0 0;touch-action:pan-y pinch-zoom;background:#eee}
+  img {position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(1);visibility:hidden}
+  img.active {visibility:visible;z-index:1}
+  img.behind {visibility:visible}
+  .controls {position:absolute;z-index:2;right:0;bottom:0;background:white;display:flex;align-items:center;gap:9px;padding:12px}
+  .controls[hidden] {display:none}
+  .controls span {font:550 13px StudioInter;letter-spacing:.1em;margin-right:10px}
+  .controls button {border:1px solid currentColor;width:46px;height:46px;font-size:22px}
+  @media(max-width:740px){
+    #openBox {display:block;padding:28px 6vw 24px}
+    .visual {height:68vw;margin-top:28px}
+    .controls {padding:7px}
+    .controls button {width:44px;height:44px}
+    h1 {font-size:clamp(35px,10vw,62px)}
+    small {font-size:12px;margin-bottom:16px}
+    p {font-size:16px;margin:18px 0 24px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .active {animation:drift 18s ease-in-out infinite alternate}
+    .message[aria-hidden=false] small,.message[aria-hidden=false] p,.message[aria-hidden=false] h1 span {animation:lift .65s cubic-bezier(.2,.75,.22,1) backwards}
+    .message[aria-hidden=false] h1 span {animation-delay:calc(.07s + var(--order)*.052s)}
+    .message[aria-hidden=false] p {animation-delay:.28s}
+    .explore {animation:lift .55s .4s backwards}
+  }
+  @keyframes lift {from{opacity:0;transform:translateY(15px)}}
+  @keyframes drift {to{transform:scale(1.09)}}
+</style>

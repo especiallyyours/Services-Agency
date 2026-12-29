@@ -72,7 +72,7 @@ nav {
   text-decoration: none;
 }
 main {
-  border-block: 1px solid var(--ink-7);
+  border-bottom: 1px solid var(--ink-7);
   background: var(--ink-4);
 }
 section {
@@ -1166,372 +1166,7 @@ html:has(dialog[open]) {
   display: inline-block;
 }
 
-#eco {
-  display: block;
-  width: 100%;
-  max-width: none;
-  background:
-    radial-gradient(ellipse at center, white 23%, transparent 76%),
-    radial-gradient(color-mix(in srgb, var(--ink-18) 60%, transparent) 0.8px, transparent 1px) center/20px 20px,
-    var(--ink-4);
-  color: var(--ink-96);
-  padding: clamp(36px, 6vh, 78px) 0;
-}
-#flow {
-  position: relative;
-  width: min(92%, 1390px);
-  height: clamp(510px, calc(100svh - 12vh - 178px), 765px);
-  margin: auto;
-  display: grid;
-  grid-template-columns: 24% 52% 24%;
-  grid-template-rows: repeat(3, 1fr);
-  align-items: center;
-  justify-items: center;
-}
-#links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-#message {
-  grid-area: 1/2/4/3;
-  position: relative;
-  text-align: center;
-  width: 100%;
-}
-#message h1 {
-  font: 750 clamp(40px, 5.55vw, 84px)/1.02 Urbanist;
-  letter-spacing: -0.055em;
-  margin: 22px auto 32px;
-  color: var(--ink-96);
-}
-#message small {
-  font: 750 12px Urbanist;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-#message small:before,
-#message small:after {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--brand-red);
-}
-#message button {
-  background: var(--action);
-  border-radius: 40px;
-  padding: 17px 26px;
-  font: 750 17px Urbanist;
-  
-  display: inline-flex;
-  align-items: center;
-  gap: 26px;
-  transition: 0.25s;
-  color: var(--brand-white);
-}
-#message button:hover {
-  background: var(--brand-black);
-  box-shadow: 0 6px 22px color-mix(in srgb, var(--brand-red) 20%, transparent);
-  color: var(--brand-white);
-}
-#flow .service {
-  position: relative;
-  grid-row: var(--row);
-  grid-column: 1;
-  justify-self: end;
-  margin-right: 4vw;
-  width: clamp(125px, min(14vw, 24vh), 212px);
-  background: white;
-  color: inherit;
-  padding: 9px;
-  border: 1px solid var(--ink-11);
-  border-radius: 19px;
-  box-shadow:
-    0 8px 25px color-mix(in srgb, var(--ink-92) 6%, transparent),
-    0 2px 5px color-mix(in srgb, var(--ink-92) 3%, transparent);
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
-}
-#flow .service:nth-of-type(n + 4) {
-  grid-column: 3;
-  justify-self: start;
-  margin: 0 0 0 4vw;
-}
-#flow .service:nth-of-type(2) {
-  margin: 0;
-  justify-self: start;
-}
-#flow .service:nth-of-type(5) {
-  margin: 0;
-  justify-self: end;
-}
-#flow .service span {
-  display: block;
-  border-radius: 12px;
-  overflow: hidden;
-}
-#flow .service img {
-  width: 100%;
-  height: clamp(72px, min(8vw, 12vh), 133px);
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s;
-}
-#flow .service b {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 5px 2px;
-  font: 700 16px Urbanist;
-}
-#flow .service:hover,
-#flow .service:focus-visible {
-  border-color: var(--brand-red);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink-92) 13%, transparent);
-}
-.service:hover img {
-  transform: scale(1.07);
-}
-#flow button:focus-visible {
-  outline: 3px solid var(--ink-62);
-  outline-offset: 3px;
-}
-@media (max-width: 840px) {
-  #eco {
-    padding: 32px 0;
-  }
-  #flow {
-    width: min(94%, 610px);
-    height: clamp(524px, calc(100svh - 146px), 760px);
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto 1fr auto;
-    column-gap: 8px;
-  }
-  #message {
-    grid-area: 2/1/3/4;
-  }
-  #message small {
-    font-size: 10px;
-  }
-  #message h1 {
-    font-size: clamp(34px, 10vw, 62px);
-    margin: 14px auto 20px;
-  }
-  #message button {
-    padding: 14px 21px;
-    font-size: 15px;
-  color: var(--brand-white);
-}
-  #flow .service:nth-of-type(n) {
-    grid-row: auto;
-    grid-column: auto;
-    margin: 0;
-    justify-self: center;
-    width: 100%;
-    padding: 5px;
-    border-radius: 13px;
-  }
-  #flow .service span {
-    border-radius: 9px;
-  }
-  #flow .service b {
-    font-size: clamp(11px, 3.25vw, 16px);
-    padding: 7px 2px 3px;
-  }
-  #flow .service img {
-    height: clamp(52px, 17vw, 99px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #flow * {
-    transition: none !important;
-  }
-}
-
-@media (min-width: 841px) {
-  #links {
-    mask-image: linear-gradient(
-      to right,
-      #000 15%,
-      transparent 27% 73%,
-      #000 85%
-    );
-    clip-path: inset(1px);
-  }
-  #links path {
-    stroke-dasharray: 5 8;
-    stroke-linecap: round;
-    stroke-width: 1.6;
-  }
-  #flow .service {
-    margin-right: 0;
-    padding: clamp(9px, 1vw, 15px);
-    border-radius: 22px;
-  }
-  #flow .service:nth-of-type(n + 4) {
-    margin-left: 0;
-  }
-  #flow .service img {
-    height: clamp(67px, min(6vw, 10vh), 92px);
-  }
-  #flow .service b {
-    justify-content: center;
-    gap: 4px;
-    font-size: clamp(14px, 1.15vw, 19px);
-  }
-  #flow .service b svg {
-    width: 13px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-  }
-}
-
-#phoneHero {
-  display: none;
-}
-@media (max-width: 840px) {
-  #eco {
-    display: none;
-  }
-  #phoneHero {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    text-align: center;
-    color: var(--ink-96);
-    background:
-      radial-gradient(ellipse at center, #fff 20%, transparent 76%),
-      radial-gradient(var(--ink-18) 1px, transparent 1.25px) center/24px 24px,
-      var(--ink-4);
-    padding: clamp(35px, 9svh, 95px) 0;
-    min-height: min(83svh, 790px);
-  }
-  #phoneHero small {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font: 750 clamp(10px, 2.6vw, 13px) Urbanist;
-    letter-spacing: 0.17em;
-    text-transform: uppercase;
-  }
-  #phoneHero small:before,
-  #phoneHero small:after {
-    content: "";
-    height: 2px;
-    width: 32px;
-    background: var(--brand-red);
-  }
-  #phoneHero h1 {
-    font: 750 clamp(32px, 10vw, 59px)/1.01 Urbanist;
-    letter-spacing: -0.055em;
-    margin: clamp(15px, 4vw, 23px) 0 clamp(24px, 7vw, 36px);
-    color: inherit;
-  }
-  #phoneHero em {
-    color: var(--brand-red);
-    font-style: normal;
-  }
-  #phoneHero button {
-    color: inherit;
-    touch-action: manipulation;
-    transition:
-      scale 0.22s,
-      box-shadow 0.3s;
-  }
-  #phoneHero button:active {
-    scale: 0.94;
-  }
-  #phoneHero .action {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    background: var(--action);
-    border-radius: 80px;
-    padding: clamp(15px, 4.3vw, 21px) clamp(24px, 6.7vw, 34px);
-    font: 700 clamp(16px, 4.15vw, 20px) Urbanist;
-  color: var(--brand-white);
-}
-  #phoneGrid {
-    width: min(92%, 570px);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(7px, 2.7vw, 15px);
-    margin-top: clamp(26px, 7.3vw, 39px);
-  }
-  #phoneGrid button {
-    min-width: 0;
-    display: grid;
-    gap: clamp(5px, 1.5vw, 8px);
-    padding: clamp(5px, 1.8vw, 10px);
-    background: white;
-    border: 1px solid var(--ink-11);
-    box-shadow: 0 14px 28px color-mix(in srgb, var(--ink-92) 6%, transparent);
-    border-radius: clamp(15px, 5vw, 26px);
-  }
-  #phoneGrid span {
-    display: block;
-    overflow: hidden;
-    border-radius: clamp(10px, 3.3vw, 17px);
-  }
-  #phoneGrid img {
-    width: 100%;
-    height: clamp(51px, 17vw, 104px);
-    object-fit: cover;
-    display: block;
-  }
-  #phoneGrid b {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2px;
-    letter-spacing: -0.025em;
-    font: 700 clamp(11px, 3.42vw, 18px) Urbanist;
-  }
-  #phoneGrid svg {
-    width: 0.8em;
-    height: 0.8em;
-    stroke-width: 2.3;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    #phoneHero .action svg {
-      animation: nudge 3s ease-in-out infinite;
-    }
-    @keyframes nudge {
-      40%,
-      70% {
-        translate: 0;
-      }
-      55% {
-        translate: 6px;
-      }
-    }
-    #phoneGrid img {
-      animation: drift 6s ease-in-out infinite alternate;
-      animation-delay: var(--delay);
-    }
-    @keyframes drift {
-      to {
-        transform: scale(1.13);
-      }
-    }
-    dialog[open] {
-      animation: openSheet 0.18s ease-out;
-    }
-    @keyframes openSheet {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-    }
-  }
-}
+@media (max-width:840px) and (prefers-reduced-motion:no-preference){dialog[open]{animation:openSheet .18s ease-out}@keyframes openSheet{from{opacity:0;transform:translateY(22px)}}}
 
 #business {
   color: var(--ink-96);
@@ -2078,44 +1713,18 @@ html:has(dialog[open]) {
   #siteHeader .phone { animation-delay: 210ms }
   #siteHeader .gold { animation-delay: 245ms }
   #siteHeader .menu { animation-delay: 280ms }
-  @keyframes heroIn {
-    from { opacity: 0; translate: 0 18px }
-  }
-  #message, #message small, #phoneHero > :is(small,h1,.action) {
-    animation: heroIn .54s ease-out backwards;
-  }
-  #message small { animation-delay: 60ms }
-  #phoneHero h1 { animation-delay: 120ms }
-  #phoneHero .action { animation-delay: 240ms }
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(28px) scale(.92) }
-  }
-  #phoneGrid button {
-    animation: cardIn .34s cubic-bezier(.22,1,.36,1) .12s backwards;
-  }
-  #phoneGrid button:nth-child(2) { animation-delay: 150ms }
-  #phoneGrid button:nth-child(3) { animation-delay: 180ms }
-  #phoneGrid button:nth-child(4) { animation-delay: 210ms }
-  #phoneGrid button:nth-child(5) { animation-delay: 240ms }
-  #phoneGrid button:nth-child(6) { animation-delay: 270ms }
 }
 
 /* One white background and one vertical rhythm for every section. */
 main,
-#eco,
-#phoneHero,
 #business,
 #testimonials {
   background: var(--brand-white);
 }
-#eco,
-#phoneHero,
 #business .inside {
   padding-block: var(--section-space);
 }
-#phoneHero {
-  min-height: 0;
-}
+
 #business footer {
   padding-top: var(--section-space);
 }
@@ -2129,16 +1738,58 @@ summary {
 @media (hover: none) {
   button,
   a,
-  summary,
-  #phoneHero button {
+  summary {
     -webkit-tap-highlight-color: transparent;
     transition-duration: 0.12s;
   }
   button:active,
   a:active,
-  summary:active,
-  #phoneHero button:active {
+  summary:active {
     opacity: 0.7;
     transition-duration: 0s;
   }
+}
+
+
+#siteHeader.wrap {
+  background: var(--header-bg);
+  color: var(--header-fg);
+  padding-inline: 5.5%;
+  --header-bg: var(--brand-white);
+  --header-fg: var(--brand-black);
+  --header-accent: var(--brand-red-deep);
+  --contact-fg: var(--brand-white);
+  box-shadow: 0 1px var(--ink-11);
+}
+#siteHeader :is(.logo, nav > a, nav > button, .phone, .menu) {
+  background: transparent;
+  color: var(--header-fg);
+}
+#siteHeader #mega { color: var(--brand-black); }
+#siteHeader #bar { background: var(--header-accent); }
+#siteHeader.wrap .logo img { width:144px; }
+#siteHeader.wrap .gold {
+  background: var(--header-accent);
+  color: var(--contact-fg);
+  border: 0;
+  border-radius: 12px;
+}
+#siteHeader .hoverLabel { color: white; }
+#siteHeader > :focus-visible, #siteHeader nav :focus-visible {
+  outline: 2px solid var(--header-fg);
+  outline-offset: -3px;
+}
+
+@media (max-width: 1000px) {
+  #siteHeader.wrap { padding-inline: 4%; }
+  #siteHeader.wrap .logo img { width: clamp(94px, 29vw, 126px); }
+  #siteHeader.wrap .gold { min-height: 44px; border-radius: 10px; }
+  #siteHeader.wrap .menu {
+    background: color-mix(in srgb, var(--header-fg) 10%, transparent);
+    margin: 0;
+  }
+}
+@media (max-width: 360px) {
+  #siteHeader.wrap { gap: 5px; }
+  #siteHeader.wrap .logo img { width: 90px; }
 }

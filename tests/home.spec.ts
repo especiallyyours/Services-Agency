@@ -1,3 +1,4 @@
+import slides from "../src/data/hero.json" with { type: "json" };
 import { test, expect } from "@playwright/test";
 test("responsive hero, services, work options and stories", async ({
   page,
@@ -6,54 +7,71 @@ test("responsive hero, services, work options and stories", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   const mobile = info.project.name === "phone";
-  await expect(page.locator(".tile")).toHaveCount(7);
-  await expect(
-    page.locator(mobile ? "#phoneGrid button" : "#flow .service"),
-  ).toHaveCount(6);
-  await expect(page.locator(mobile ? "#phoneHero" : "#eco")).toBeVisible();
+  await expect(page.locator("#siteHeader .logo")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  await expect(page.locator("#openBox h1:visible")).toHaveText(slides[0].title + " " + slides[0].accent);
   expect(
     await page.evaluate(() => document.body.scrollWidth <= innerWidth),
   ).toBeTruthy();
-  await page.getByRole("button", { name: "Explore services" }).click();
+  await page.getByRole("button", { name: slides[0].cta }).click();
   await expect(page.locator("#services h2")).toBeInViewport();
   await expect(page.locator(".stack-card")).toHaveCount(4);
   await expect(page.locator("#stories>div")).toHaveCount(5);
-  for (const button of await page.locator(".t-btn").all()) {
-    await button.evaluate((e: HTMLElement) => e.click());
+  for (const category of await page.locator(".categories button").all()) {
+    await category.click();
+    const button = page.locator(".overview:visible");
+    await button.click();
     await expect(page.locator("#sheet")).toHaveClass(/open/);
     expect(await page.locator("#shScope li").count()).toBeGreaterThan(0);
     await page.keyboard.press("Escape");
     await expect(page.locator("#sheet")).not.toHaveClass(/open/);
+    await expect(button).toBeFocused();
   }
   if (mobile) await page.locator("header .menu").click();
   await page
-    .locator(mobile ? "dialog" : "nav")
+    .locator(mobile ? "#mobileNav" : "#siteHeader nav:first-of-type")
     .getByText("Ways to work", { exact: true })
     .click();
   await expect(page.locator("#projects h2")).toBeInViewport();
   expect(errors).toEqual([]);
 });
 
-test("browse service categories", async ({page}, info) => {
+test("browse service categories", async ({ page }, info) => {
   await page.goto("/");
   if (info.project.name === "phone") {
-    await page.locator(".menu").click();
-    await expect(page.locator("dialog h2 img")).toHaveAttribute("alt", "Rulas Informatics");
-    await page.locator(".browse").click();
-    await page.locator("dialog .parents > button").nth(1).click();
-    await expect(page.locator("dialog .children:visible")).toContainText("Shopify Development");
-    await page.locator("dialog .parents > button").first().click();
-    await expect(page.locator("dialog .children:visible")).toHaveCount(1);
-    await page.locator("dialog .parents > button").first().click();
-    await expect(page.locator("dialog .children:visible")).toHaveCount(0);
-    await expect(page.locator("dialog .parents")).toBeVisible();
+    const button = page.locator("#siteHeader .menu");
+    const menu = page.locator("#mobileNav");
+    await button.click();
+    await expect(menu).toBeVisible();
+    await expect(menu.locator("a").first()).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(menu.locator("a").nth(1)).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(button).toBeFocused();
+    await expect(menu).toBeHidden();
+    await button.click();
+    await page.mouse.click(10, 610);
+    await expect(menu).toBeHidden();
+    for (const id of ["services", "projects", "testimonials", "faq"]) {
+      await button.click();
+      await menu.locator('a[href="#' + id + '"]').click();
+      await expect(menu).toBeHidden();
+      await expect(page.locator("#" + id + " h2")).toBeInViewport();
+    }
   } else {
     await page.locator("#svc").click();
     const trigger = await page.locator("#svc").boundingBox();
     const panel = await page.locator("#mega").boundingBox();
-    expect(panel!.x + panel!.width / 2).toBeCloseTo(trigger!.x + trigger!.width / 2, 0);
+    expect(panel!.x + panel!.width / 2).toBeCloseTo(
+      trigger!.x + trigger!.width / 2,
+      0,
+    );
     await page.locator(".parents button").nth(1).hover();
-    await expect(page.locator(".children:visible")).toContainText("Shopify Development");
+    await expect(page.locator(".children:visible")).toContainText(
+      "Shopify Development",
+    );
     await page.keyboard.press("Escape");
     await expect(page.locator("#svc")).toBeFocused();
   }
@@ -154,16 +172,20 @@ test("more FAQ questions can be revealed", async ({ page }) => {
   await expect(page.locator("#faq .faq-item b")).toHaveText(
     Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(2, "0")),
   );
-  await expect(page.locator("#faq .faq-more .faq-item summary").first()).toBeFocused();
+  await expect(
+    page.locator("#faq .faq-more .faq-item summary").first(),
+  ).toBeFocused();
   await last.locator("summary").click();
   await expect(last.locator("p")).toBeVisible();
 });
 
 test("lists all 35 services in 7 areas", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#bento .tile li")).toHaveCount(35);
+  await expect(page.locator("#services details")).toHaveCount(35);
   await expect(page.locator("#mega .children button")).toHaveCount(35);
-  await page.locator(".t-btn").first().click();
+  await page.locator(".explore").click();
+  await page.locator(".categories [data-area='0']").click();
+  await page.locator(".overview:visible").click();
   await expect(page.locator("#shScope li")).toHaveCount(3);
   await expect(page.locator("#shExtra")).toBeHidden();
 });
@@ -179,5 +201,74 @@ test("see all services stays put across categories", async ({ page }, info) => {
   for (const parent of await page.locator("#mega .parents button").all()) {
     await parent.hover();
     expect((await all.boundingBox())!.y).toBeCloseTo(top, 0);
+  }
+});
+
+test("Studio slides open the matching service across breakpoints", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  await expect(page.locator(".arch .active")).toHaveCSS("animation-name","none");
+  for (const width of [840,841]) {
+    await page.setViewportSize({width,height:840});
+    for (const {area:id,cta,image} of slides) {
+      await expect(page.locator(".explore")).toHaveAccessibleName(cta);
+      await expect(page.locator(".arch .active")).toHaveAttribute("src",image);
+      await expect.poll(() => page.locator(".arch .active").evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await page.locator(".explore").click();
+      await expect(page.locator("#area-"+id)).toBeVisible();
+      await expect(page.locator("#services article:visible")).toHaveCount(1);
+      await expect(page.locator("#services h2")).toBeInViewport();
+      await page.locator("#openBox .controls button").last().click();
+    }
+  }
+});
+
+test("service categories and expanded tasks keep the following section in place", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator(".explore").click();
+  const top = () =>
+    page
+      .locator("#why")
+      .evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  const initial = await top();
+  for (const button of await page.locator(".categories button").all()) {
+    await button.click();
+    expect(await top()).toBeCloseTo(initial, 0);
+    for (const task of await page
+      .locator("#services article:visible summary")
+      .all()) {
+      await task.click();
+      expect(await top()).toBeCloseTo(initial, 0);
+    }
+  }
+});
+
+test("sticky header stays white across the visible hero boundary", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const header = page.locator("#siteHeader");
+  const height = (await header.boundingBox())!.height;
+  const hero = (await page.locator("#openBox").boundingBox())!;
+  for (const offset of [-8, 8, -8]) {
+    await page.evaluate(
+      (y) => window.scrollTo(0, y),
+      hero.y + hero.height - height + offset,
+    );
+    await expect(header).toHaveCSS(
+      "background-color",
+      "rgb(255, 255, 255)",
+    );
+    await expect(header.locator(".logo img")).toHaveCSS(
+      "filter",
+      "none",
+    );
+    expect((await header.boundingBox())!.height).toBe(height);
   }
 });
