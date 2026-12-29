@@ -6,9 +6,9 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
 }
 ---
 <!-- Keep the existing anchor for the service browser. -->
-<section id="openBox" aria-label="Our services" aria-roledescription="carousel">
+<section id="openBox" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" aria-label="Our services" aria-roledescription="carousel">
   <div class="copy">
-    <div class="messages" aria-live="polite">
+    <div class="messages" aria-live="off">
       {slides.map((s,i) => (
         <div class="message" aria-hidden={i!==0} data-service={s.area} data-cta={s.cta}>
           <small>{s.tag}</small>
@@ -23,11 +23,6 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
     <div class="arch">
       {slides.map((s,i) => <img src={s.image} alt="" fetchpriority={i===0?'high':'low'} class:list={[{active:i===0}]} />)}
     </div>
-    <div class="controls" hidden={slides.length < 2}>
-      <span>01 / {String(slides.length).padStart(2,"0")}</span>
-      <button aria-label="Previous slide">←</button>
-      <button aria-label="Next slide">→</button>
-    </div>
   </div>
 </section>
 <script>
@@ -35,13 +30,13 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
   const messages = [...hero.querySelectorAll<HTMLElement>(".message")];
   const photos = [...hero.querySelectorAll("img")];
   const action = hero.querySelector<HTMLButtonElement>(".explore")!;
-  const counter = hero.querySelector(".controls span")!;
   const arch = hero.querySelector<HTMLElement>(".arch")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const ease = "cubic-bezier(.2,.75,.22,1)";
   let current = 0;
   let reveal: Animation | undefined;
   function show(index: number) {
+    schedule();
     reveal?.cancel();
     const previous = current;
     current = (index + messages.length) % messages.length;
@@ -49,7 +44,6 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
     messages.forEach((message,i) => message.setAttribute("aria-hidden", String(i !== current)));
     action.dataset.area = active.dataset.service!;
     action.querySelector("strong")!.textContent = active.dataset.cta!;
-    counter.textContent = String(current + 1).padStart(2,"0") + " / " + String(messages.length).padStart(2,"0");
     photos.forEach((photo,i) => {
       photo.classList.toggle("active", i===current);
       photo.classList.toggle("behind", i===previous && previous!==current && !reduced.matches);
@@ -61,8 +55,31 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
     ],{duration:1080,easing:ease});
     reveal.onfinish = () => photos[previous].classList.remove("behind");
   }
-  hero.querySelectorAll(".controls button").forEach((button,i) =>
-    button.addEventListener("click", () => show(current + (i ? 1 : -1))));
+  let timer: number | undefined;
+  let visible = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (messages.length < 2 || !visible || document.hidden || reduced.matches ||
+        hero.matches(":focus-within") || action.matches(":hover")) return;
+    timer = window.setTimeout(() => {
+      show(current + 1);
+    }, 6000);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", schedule);
+  hero.addEventListener("focusin", () => clearTimeout(timer));
+  hero.addEventListener("focusout", () => queueMicrotask(schedule));
+  action.addEventListener("mouseenter", schedule);
+  action.addEventListener("mouseleave", schedule);
+  hero.addEventListener("keydown", event => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    show(current + (event.key === "ArrowRight" ? 1 : -1));
+  });
   let start: Touch | undefined;
   arch.addEventListener("touchstart", e => { start = e.touches.length===1 ? e.touches[0] : undefined; },{passive:true});
   arch.addEventListener("touchend", e => {
@@ -77,35 +94,32 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
 </script>
 <style>
   @font-face {font-family:StudioInter;src:url('/assets/inter.woff2');font-weight:100 900}
-  #openBox {background:white;color:#1b1919;padding:clamp(36px,5vw,88px) 4vw clamp(36px,5vw,88px) max(6vw,(100vw - 1320px)/2);display:grid;grid-template-columns:49% 47%;gap:4%;align-items:center;font-family:StudioInter,sans-serif}
+  #openBox {background:white;color:#1b1919;padding:clamp(22px,5svh,62px) 4vw clamp(22px,5svh,62px) max(6vw,(100vw - 1320px)/2);display:grid;grid-template-columns:49% 47%;gap:4%;align-items:center;font-family:StudioInter,sans-serif}
   .messages {display:grid}
   .message {grid-area:1/1;align-self:end}
   .message[aria-hidden=true] {visibility:hidden}
   small {display:flex;align-items:center;gap:10px;font:650 14px StudioInter;color:#ce1b25;letter-spacing:.04em;margin-bottom:20px}
   small:before {content:"";background:currentColor;width:8px;height:8px;border-radius:50%}
-  h1 {font:700 clamp(40px,5.1vw,86px)/1.02 StudioInter;letter-spacing:-.07em;text-wrap:balance}
+  h1 {font:700 clamp(40px,min(5.1vw,9.5svh),86px)/1.02 StudioInter;letter-spacing:-.07em;text-wrap:balance}
   h1 span {display:inline-block;color:inherit}
   em {color:#d82026;font-style:normal}
-  p {color:#383636;font:400 clamp(17px,1.4vw,22px)/1.55 StudioInter;max-width:49ch;margin:24px 0 32px}
+  p {color:#383636;font:400 clamp(17px,min(1.4vw,2.6svh),22px)/1.55 StudioInter;max-width:49ch;margin:24px 0 32px}
   button {font:650 15px StudioInter;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
   button:hover {text-decoration:none;background:#1b1919;color:white}
   .explore {background:#ce1b25;color:white;padding:16px 25px;gap:22px}
   .explore strong {font:inherit}
   .explore span {font:21px Arial}
-  .visual {position:relative;height:clamp(460px,66svh,760px)}
+  .visual {position:relative;height:clamp(360px,min(72svh, max(460px,44vw)),720px);max-width:640px;width:100%;justify-self:center}
   .arch {position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 0 0;touch-action:pan-y pinch-zoom;background:#eee}
-  img {position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(1);visibility:hidden}
+  img {position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 46%;visibility:hidden}
+  img[src$="hero-development.jpg"] {object-position:right 28%}
+  img[src$="hero-design.jpg"] {object-position:left 56%}
+  img[src$="hero-marketing.jpg"] {object-position:center 40%}
   img.active {visibility:visible;z-index:1}
   img.behind {visibility:visible}
-  .controls {position:absolute;z-index:2;right:0;bottom:0;background:white;display:flex;align-items:center;gap:9px;padding:12px}
-  .controls[hidden] {display:none}
-  .controls span {font:550 13px StudioInter;letter-spacing:.1em;margin-right:10px}
-  .controls button {border:1px solid currentColor;width:46px;height:46px;font-size:22px}
   @media(max-width:740px){
     #openBox {display:block;padding:28px 6vw 24px}
-    .visual {height:68vw;margin-top:28px}
-    .controls {padding:7px}
-    .controls button {width:44px;height:44px}
+    .visual {height:min(92vw,560px);margin-top:28px}
     h1 {font-size:clamp(35px,10vw,62px)}
     small {font-size:12px;margin-bottom:16px}
     p {font-size:16px;margin:18px 0 24px}
@@ -118,5 +132,5 @@ if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id ==
     .explore {animation:lift .55s .4s backwards}
   }
   @keyframes lift {from{opacity:0;transform:translateY(15px)}}
-  @keyframes drift {to{transform:scale(1.09)}}
+  @keyframes drift {to{transform:scale(1.035)}}
 </style>
