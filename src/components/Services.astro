@@ -1,43 +1,281 @@
 ---
-import { services } from "../data/catalog";
-import icons from "../data/icons.json";
-const iconMap = icons as Record<string, string>;
-const total = services.reduce((sum, service) => sum + service.scope.length, 0);
+import { serviceAreas, services } from "../data/catalog";
 ---
-<section style="padding-block:var(--section-space)" id="services" class="bg-white">
-    <div class="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
-      <div class="max-w-2xl">
-        <h2 class="text-3xl font-bold tracking-tight text-slate-900 lg:text-4xl">Our services</h2>
-        <p class="mt-3 text-base text-slate-600 lg:text-lg">{services.length} service areas and {total} services, run by one integrated team.</p>
+
+<section id="services" aria-labelledby="serviceHeading">
+  <div class="compact">
+    <h2 id="serviceHeading">
+      Explore our <em>services.</em>
+    </h2>
+    <div class="browser">
+      <div class="categories" role="group" aria-label="Service categories">
+        {serviceAreas.map(({ id, label, short, icon }) => (
+          <button
+            data-area={id}
+            aria-controls={"area-" + id}
+            aria-label={label}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            <span class="long-label">{label}</span>
+            <span class="short-label">{short}</span>
+          </button>
+        ))}
       </div>
-      <div class="mt-8 grid grid-cols-2 gap-3 lg:mt-10 lg:grid-cols-12 lg:gap-4" id="bento">
-        {services.map((service, i) => (
-          <article class:list={["tile col-span-2 group flex flex-col rounded-xl border p-4 shadow-sm lg:p-6", i > 1 && i < 5 ? "lg:col-span-4" : "lg:col-span-6"]} tabindex="0">
-            <div class="flex items-start justify-between gap-3">
-              <span class="t-icon flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-lg border"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconMap[service.icon]}></svg></span>
-              <span class="t-badge inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold">{service.cat}</span>
-            </div>
-            <h3 class="t-title mt-3 font-semibold tracking-tight lg:mt-5 text-lg lg:text-2xl">{service.title}</h3>
-            <p class="t-desc mt-2 text-sm leading-relaxed">{service.summary}</p>
-            <ul class="mt-4 flex flex-wrap gap-1.5" style="list-style:none;margin-bottom:0;padding:0">
-              {service.scope.map(([name]) => <li class="t-pill inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium">{name}</li>)}
-            </ul>
-            <div class="t-foot mt-auto flex justify-end pt-4 lg:pt-6">
-              <button type="button" data-sheet={String(i + 1).padStart(2, "0")} class="t-btn inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium" aria-label={`View details: ${service.title}`}>View details <span aria-hidden="true">›</span></button>
-            </div>
+      <div class="results">
+        {serviceAreas.map(({ id, label }) => (
+          <article
+            id={"area-" + id}
+            data-panel={id}
+            aria-labelledby={"heading-" + id}
+          >
+            <h3 id={"heading-" + id}>{label}</h3>
+            {services[id].scope.map(([name, description]) => (
+              <details name={"tasks-" + id}>
+                <summary>{name}</summary>
+                <p>{description}</p>
+                <a
+                  href={
+                    "mailto:enquiry@rulasinformatics.com?subject=" +
+                    encodeURIComponent("Enquiry about " + name)
+                  }
+                >
+                  Ask about this service ↗
+                </a>
+              </details>
+            ))}
+            <button
+              class="overview"
+              data-sheet={String(id + 1).padStart(2, "0")}
+              aria-haspopup="dialog"
+            >
+              View category overview ↗
+            </button>
           </article>
         ))}
       </div>
     </div>
-  </section>
+  </div>
+</section>
 <style is:inline>
-  #services button { touch-action: manipulation; }
-  @media (hover: none) {
-    #services button { -webkit-tap-highlight-color: transparent; }
-    #services button:active { opacity: .7; }
-    #services .tile, #services .tile * { transition-duration: .1s; }
-    .sheet, .sheet.open { transition-duration: .2s, 0s; }
-    .sheet:not(.open) { transition-delay: 0s, .2s; }
-    .sheet-bg { transition-duration: .15s; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #services {
+    background: #fafafa;
+    color: #111;
+    padding: clamp(32px, 3vw, 48px) 5vw 24px;
+    font:
+      450 16px/1.45 Inter,
+      sans-serif;
+  }
+  #services .compact {
+    max-width: 1200px;
+    margin: auto;
+  }
+  #services h2 {
+    font: 780 clamp(34px, 3.3vw, 52px)/1.06 Urbanist;
+    letter-spacing: -0.045em;
+    margin: 0 0 26px;
+  }
+  #services h2 em {
+    font: italic 1.02em Georgia;
+    letter-spacing: -0.055em;
+    color: var(--brand-red-deep);
+  }
+  #services .browser {
+    display: grid;
+    grid-template-columns: minmax(230px, 28%) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .categories {
+    display: grid;
+    gap: 4px;
+  }
+  .categories button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    text-align: left;
+    font: 650 18px/1.2 Urbanist;
+    border-radius: 12px;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  .categories button:hover {
+    background: #eee;
+  }
+  .categories button[aria-pressed="true"] {
+    color: white;
+    background: var(--brand-red-deep);
+  }
+  .categories svg {
+    width: 22px;
+    height: 22px;
+    margin: 5px;
+    stroke: var(--brand-red-deep);
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .categories [aria-pressed="true"] svg {
+    stroke: white;
+  }
+  .categories button:after {
+    content: "↗";
+    margin-left: auto;
+    opacity: 0;
+  }
+  .categories button[aria-pressed="true"]:after {
+    opacity: 1;
+  }
+  .short-label {
+    display: none;
+  }
+  #services .results {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    overflow-anchor: none;
+  }
+  #services .service-measure {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    overflow: hidden;
+  }
+  #services .service-measure article {
+    animation: none;
+  }
+  #services article {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 28px 10px;
+    background: white;
+    border: 1px solid #dedede;
+    border-radius: 18px;
+  }
+  #services article[hidden] {
+    display: none;
+  }
+  #services h3 {
+    font: 750 clamp(26px, 2.3vw, 38px)/1.12 Urbanist;
+    letter-spacing: -0.035em;
+    margin: 0 0 15px;
+  }
+  #services details {
+    flex: 1 0 auto;
+    border-top: 1px solid #ddd;
+  }
+  #services details:not([open]) summary { height: 100%; }
+  #services .overview {align-self: flex-start;}
+  #services summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    font:
+      550 16px/1.35 Inter,
+      sans-serif;
+    padding: 8px 0;
+    min-height: 44px;
+    letter-spacing: -0.015em;
+    list-style: none;
+  }
+  #services summary::-webkit-details-marker {
+    display: none;
+  }
+  #services summary:after {
+    content: "+";
+    color: var(--brand-red-deep);
+    font-size: 20px;
+  }
+  #services details[open] summary:after {
+    content: "−";
+  }
+  #services details[open] summary,
+  #services summary:hover {
+    color: var(--brand-red-deep);
+  }
+  #services details[open] {flex-grow:0;}
+  #services details p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #505050;
+    margin-bottom: 0;
+  }
+  #services a,
+  .overview {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--brand-red-deep);
+    font:
+      650 15px Inter,
+      sans-serif;
+    cursor: pointer;
+  }
+  #services :focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #services article {
+      animation: areaIn 0.25s ease-out;
+    }
+    @keyframes areaIn {
+      from {
+        opacity: 0.45;
+        translate: 0 6px;
+      }
+    }
+  }
+  @media (max-width: 840px) {
+    #services {
+      padding: 28px 5vw 18px;
+    }
+    #services h2 {
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+    #services .browser {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .categories .long-label,
+    .categories svg,
+    .categories button:after {
+      display: none;
+    }
+    .categories .short-label {
+      display: inline;
+    }
+    .categories button {
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      padding: 9px;
+      font:
+        550 13px Inter,
+        sans-serif;
+      min-height: 44px;
+    }
+    #services article {
+      padding: 16px 16px 6px;
+    }
+    #services h3 {
+      font-size: 24px;
+    }
+    #services summary {
+      font-size: 15px;
+    }
   }
 </style>

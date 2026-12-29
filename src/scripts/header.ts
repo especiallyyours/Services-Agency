@@ -35,16 +35,37 @@ panel.addEventListener("keydown", e => {
   else return;
   e.preventDefault();
 });
-const dialog = document.querySelector("dialog")!;
+const menuToggle = el("#siteHeader .menu");
+const mobileNav = el("#mobileNav");
 
-dialog.addEventListener("click", (e) => {
-  if (e.target !== dialog || !dialog.classList.contains("navSheet")) return;
-  const rect = dialog.getBoundingClientRect();
-  if (e.clientX < rect.left || e.clientX > rect.right) dialog.close();
+function setMenu(open: boolean) {
+  mobileNav.inert = !open;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menuToggle.addEventListener("click", () => {
+  setMenu(mobileNav.inert);
+  if (!mobileNav.inert) {
+    mobileNav.querySelector("a")?.focus({ preventScroll: true });
+  }
 });
-mobile.addEventListener("change", () => {
-  if (!mobile.matches && dialog.classList.contains("navSheet")) dialog.close();
+mobileNav.addEventListener("click", () => setMenu(false));
+function dismissOutside(event: Event) {
+  if (!mobileNav.inert && event.target instanceof Node &&
+      !mobileNav.contains(event.target) && !menuToggle.contains(event.target)) {
+    setMenu(false);
+  }
+}
+document.addEventListener("pointerdown", dismissOutside);
+document.addEventListener("focusin", dismissOutside);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !mobileNav.inert) {
+    setMenu(false);
+    menuToggle.focus({ preventScroll: true });
+  }
 });
+mobile.addEventListener("change", () => setMenu(false));
+
 // Retry when the browser delays focus until the panel becomes visible.
 trigger.addEventListener("keydown", (e) => {
   if (e.key !== "ArrowDown" && e.key !== "Tab") return;
@@ -53,43 +74,3 @@ trigger.addEventListener("keydown", (e) => {
       panel.querySelector("button")?.focus({ preventScroll: true });
   });
 });
-
-export function bindBrowse() {
-  const browse = el("#content .browse");
-  const tree = document.createElement("div");
-  tree.id = "mobileServices";
-  tree.className = "tree";
-  tree.hidden = true;
-  browse.after(tree);
-  browse.setAttribute("aria-controls",tree.id);
-  browse.setAttribute("aria-expanded","false");
-  browse.onclick = () => {
-    tree.hidden = !tree.hidden;
-    browse.setAttribute("aria-expanded", String(!tree.hidden));
-  };
-  const logo = new Image();
-  logo.src = "/assets/rulas-logo.png";
-  logo.alt = "Rulas Informatics";
-  el("#content h2").replaceChildren(logo);
-  const categories = el("#mega .parents").cloneNode(true) as HTMLElement;
-  const buttons = categories.querySelectorAll("button");
-  tree.append(categories,el("#mega .seeServices").cloneNode(true));
-  buttons.forEach((button,i) => {
-    const group = children[i].cloneNode(true) as HTMLElement;
-    group.hidden = true;
-    group.id = "mobileGroup" + i;
-    button.after(group);
-    button.removeAttribute("aria-pressed");
-    button.setAttribute("aria-controls",group.id);
-    button.setAttribute("aria-expanded","false");
-    button.onclick = () => {
-      const expand = group.hidden;
-      buttons.forEach(other => {
-        const open = other === button && expand;
-        other.setAttribute("aria-expanded",String(open));
-        (other.nextElementSibling as HTMLElement).hidden = !open;
-      });
-      button.scrollIntoView({block:"nearest"});
-    };
-  });
-}

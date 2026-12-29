@@ -1,12 +1,11 @@
-import { bindBrowse } from "./header";
-import { cards } from "./hero";
+import "./header";
+import { bindServiceBrowser } from "./hero";
 import { gsap } from "gsap";
 import Lenis from "lenis";
 import { services } from "../data/catalog";
 import iconMap from "../data/icons.json";
 const $ = (s) => document.querySelector(s);
 function show(t, b) {
-  $("dialog").classList.toggle("navSheet", t === "Menu");
   $("dialog").setAttribute("aria-label", t);
   toggle(false);
   $("dialog").classList.toggle("wide", t === "All services");
@@ -53,21 +52,13 @@ function quote(t = "Ecommerce services") {
 function ways() {
   jumpTo("projects");
 }
-function menu() {
-  show(
-    "Menu",
-    '<button class="browse">Services<span aria-hidden="true"></span></button><button onclick="ways()">Ways to work</button><button onclick="reviews()">Testimonials</button><a href="tel:+914029329474">+91 40 2932 9474</a>',
-  );
-  bindBrowse();
-}
-
 function reviews() {
   jumpTo("testimonials");
 }
 const mega = $("#mega"),
   svc = $("#svc"),
   bar = $("#bar"),
-  nav = $("nav");
+  nav = $("#siteHeader nav[aria-label='Main navigation']");
 function line(el) {
   bar.style.width = el.offsetWidth + "px";
   bar.style.transform = "translateX(" + el.offsetLeft + "px)";
@@ -159,11 +150,6 @@ function detail(i) {
   );
 }
 
-// Hero cards, in order: Catalog, Websites, Campaigns, Creative, Analytics, Automation.
-const categories = [5, 1, 3, 2, 4, 0];
-function exploreCard(i) {
-  detail(categories[i]);
-}
 gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
   if (matchMedia("(pointer:fine)").matches) {
     const len = (window.pageLenis = new Lenis({
@@ -203,23 +189,6 @@ if (template) sectionRoot.append(template.content);
           ICONS[n] +
           "</svg>";
       });
-    // ---- bento: dark highlight follows the pointer
-    const tiles = [...root.querySelectorAll(".tile")];
-    const act = (t) => tiles.forEach((x) => x.classList.toggle("on", x === t));
-    const home = tiles[0];
-    act(home);
-    const fine = matchMedia("(hover: hover) and (pointer: fine)");
-    tiles.forEach((t) => {
-      t.addEventListener("mouseenter", () => {
-        if (fine.matches) act(t);
-      });
-      t.addEventListener("focus", () => act(t));
-      t.addEventListener("click", () => act(t));
-    });
-    root.getElementById("bento").addEventListener("mouseleave", () => {
-      if (fine.matches) act(home);
-    });
-
     // ---- sheet
     const bg = root.getElementById("sheetBg"),
       sh = root.getElementById("sheet");
@@ -263,6 +232,7 @@ if (template) sectionRoot.append(template.content);
       if (!sh.classList.contains("open")) return;
       bg.classList.remove("open");
       sh.classList.remove("open");
+      sh.inert = true;
       document.body.style.overflow = "";
       window.pageLenis?.start();
       last?.focus({ preventScroll: true });
@@ -384,6 +354,8 @@ document.querySelectorAll('a[href^="#"]').forEach(
     }),
 );
 
+bindServiceBrowser(sectionRoot, jumpTo);
+
 const stories = $("#stories");
 function reveal(el) {
   if (!motion.matches)
@@ -436,10 +408,9 @@ window.addEventListener(
 );
 
 Object.assign(window, {
-  exploreCard,
+
   detail,
   directory,
-  menu,
   ways,
   reviews,
   quote,

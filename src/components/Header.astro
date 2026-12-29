@@ -17,12 +17,19 @@ const categories = data as [string, [string,string,number][]][];
     +91 40 2932 9474
   </a>
   <button class="gold" onclick="quote()" aria-haspopup="dialog">
-    <span class="restLabel">Contact Us</span>
-    <span class="hoverLabel" aria-hidden="true">Contact Us →</span>
+    <span class="restLabel">Talk to us</span>
+    <span class="hoverLabel" aria-hidden="true">Talk to us →</span>
   </button>
-  <button class="menu" aria-label="Open menu" aria-haspopup="dialog" onclick="menu()">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg>
+  <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+    <span aria-hidden="true"></span>
   </button>
+  <nav id="mobileNav" aria-label="Mobile navigation" inert>
+    <a href="#services">Services</a>
+    <a href="#projects">Ways to work</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+    <a class="mobile-call" href="tel:+914029329474">+91 40 2932 9474</a>
+  </nav>
   <div id="mega" data-lenis-prevent inert role="region" aria-label="Services">
     <div class="tree">
       <div class="parents">
@@ -45,7 +52,7 @@ const categories = data as [string, [string,string,number][]][];
   #siteHeader {
     padding-inline: max(4%, (100% - 1390px) / 2);
     gap: clamp(12px, 1.5vw, 24px);
-    border-bottom: 1px solid var(--ink-7);
+    border-bottom: none;
     box-shadow: 0 3px 15px color-mix(in srgb, var(--ink-96) 2%, transparent);
   }
   #siteHeader .logo { line-height: 1.08; text-decoration: none; white-space: nowrap }
@@ -130,25 +137,25 @@ const categories = data as [string, [string,string,number][]][];
 .tree .caption {padding:16px 24px 8px;font:700 12px/16px Urbanist;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-62)}
 .tree .children {padding-bottom:0}
 .tree .children[hidden]{display:none}
-#mega button,dialog.navSheet .tree button {
+#mega button {
   display:block;width:100%;margin:0;border:none;border-radius:0;background:white;
   text-align:left;color:var(--ink-96);font:680 15px/20px Urbanist;letter-spacing:0;
 }
-#mega .parents button,dialog.navSheet .parents > button {
+#mega .parents button {
   display:flex;align-items:center;justify-content:space-between;
   padding:0 20px 0 24px;min-height:44px;color:var(--ink-62);
 }
-.parents button span,.seeServices span,#content .browse span{
+.parents button span,.seeServices span{
   display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg)
 }
-#mega .parents button[aria-pressed=true],dialog.navSheet .parents button:active{background:var(--ink-11);color:var(--ink-96)}
+#mega .parents button[aria-pressed=true]{background:var(--ink-11);color:var(--ink-96)}
 #mega .children button {padding:4px 24px;white-space:normal}
 .tree small{display:block;color:var(--ink-62);font:500 13px/18px Urbanist;letter-spacing:0;white-space:normal;margin-top:2px}
-#mega .children button:hover,#mega .seeServices:hover,dialog.navSheet .tree button:hover{background:var(--ink-4)}
-#mega .seeServices,dialog.navSheet #content .seeServices{border-top:1px solid var(--ink-11);padding:0 24px;min-height:48px;font-size:14px;color:var(--ink-84)}
+#mega .children button:hover,#mega .seeServices:hover:hover{background:var(--ink-4)}
+#mega .seeServices{border-top:1px solid var(--ink-11);padding:0 24px;min-height:48px;font-size:14px;color:var(--ink-84)}
 .seeServices span{margin-left:8px}
 @media(prefers-reduced-motion:no-preference){
- .tree .children:not([hidden]),.navSheet .tree .parents{animation:enterGroup .18s ease-out}
+ .tree .children:not([hidden]){animation:enterGroup .18s ease-out}
 }
 @keyframes enterGroup{from{opacity:.4;transform:translateX(6px)}}
 @media (prefers-reduced-motion: reduce) {
@@ -175,38 +182,72 @@ const categories = data as [string, [string,string,number][]][];
 #siteHeader .gold:is(:hover,:focus-visible)::before {clip-path:circle(110% at 20% 50%)}
 @media(max-width:1000px){
  #siteHeader .gold{padding:0 14px;font-size:13px;min-height:38px}
- dialog.navSheet {
-  position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,470px);
-  max-width:none;height:100dvh;max-height:none;border:none;border-radius:0;
-  padding:0 0 max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
-  box-shadow:-16px 0 60px color-mix(in srgb, var(--ink-96) 15%, transparent);background:white;animation:none;
- }
- dialog.navSheet::backdrop {background:color-mix(in srgb, var(--ink-96) 40%, transparent)}
- dialog.navSheet .close{float:left;position:sticky;top:10px;margin:10px 0 0 7px;z-index:2;width:44px;height:44px;font:400 32px/44px Arial;background:white}
- dialog.navSheet h2{position:sticky;top:0;z-index:1;background:white;margin:0 0 14px;padding:0 0 0 56px;font:750 21px/64px Urbanist;letter-spacing:-.04em;border-bottom:1px solid var(--ink-11)}
- /* Logo centred between the close button and a matching space on the right. */
- dialog.navSheet h2{padding:0 56px;text-align:center}
- dialog.navSheet h2 img{width:120px;height:auto;vertical-align:middle}
- dialog.navSheet #content>:is(button,a){
-  display:flex;align-items:center;gap:10px;padding:0 20px;min-height:52px;margin:0;font:670 16px Urbanist;border:none;border-radius:0;cursor:pointer
- }
- #content .browse span{transform:rotate(45deg);margin-top:-4px}
- #content .browse[aria-expanded=true] span{transform:rotate(225deg);margin-top:4px}
- dialog.navSheet .tree .caption{display:none}
- dialog.navSheet .parents > button{padding:0 20px 0 28px;min-height:45px;font-size:15px;scroll-margin-top:66px}
- dialog.navSheet .parents > button[aria-expanded=true]{background:var(--ink-11);color:var(--ink-96)}
- dialog.navSheet .parents > button[aria-expanded=true] span{transform:rotate(45deg)}
- dialog.navSheet .tree .children{padding:3px 0}
- dialog.navSheet .children button{padding:10px 18px 10px 28px;font-size:15px;scroll-margin-top:66px}
- dialog.navSheet .tree small{font:500 13px/18px Urbanist}
- dialog.navSheet #content .seeServices{padding:0 28px;min-height:46px;border:none}
- dialog.navSheet #content button:active{background:var(--ink-4)}
- dialog.navSheet #content :focus-visible{outline:2px solid var(--brand-red-deep);outline-offset:-2px}
- dialog.navSheet[open] #content{animation:none}
+  #siteHeader .menu span,
+  #siteHeader .menu span::before,
+  #siteHeader .menu span::after {
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .22s, background-color .18s;
+  }
+  #siteHeader .menu span { position:relative }
+  #siteHeader .menu span::before, #siteHeader .menu span::after {
+    content:"";
+    position:absolute;
+    left:0;
+    transform:translateY(-6px);
+  }
+  #siteHeader .menu span::after { transform:translateY(6px) }
+  #siteHeader .menu[aria-expanded=true] span {background:transparent}
+  #siteHeader .menu[aria-expanded=true] span::before {transform:rotate(45deg)}
+  #siteHeader .menu[aria-expanded=true] span::after {transform:rotate(-45deg)}
+}
+#mobileNav {display:none}
+@media(max-width:1000px){
+  #siteHeader #mobileNav {
+    display:grid;
+    position:absolute;
+    inset:100% 0 auto;
+    width:100%;
+    height:auto;
+    max-height:calc(100dvh - 68px);
+    overflow:auto;
+    overscroll-behavior:contain;
+    gap:0;
+    justify-content:stretch;
+    padding:0 5% 6px;
+    background:var(--header-bg);
+    color:var(--header-fg);
+    box-shadow:0 14px 22px #0002;
+    border-radius:0 0 20px 20px;
+    visibility:visible;
+    opacity:1;
+    transform:none;
+    transform-origin:top;
+    transition:transform .22s,opacity .18s,background-color .22s;
+  }
+  #siteHeader #mobileNav[inert] {
+    visibility:hidden;
+    opacity:0;
+    transform:translateY(-6px) scaleY(.96);
+    transition:transform .18s,opacity .18s,visibility 0s .18s;
+  }
+  #siteHeader #mobileNav a {
+    transition-property: color, background-color;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:52px;
+    padding:0 5px;
+    font:700 18px Urbanist;
+    border-top:1px solid color-mix(in srgb,currentColor 20%, transparent);
+  }
+  #siteHeader #mobileNav a::after {content:'↗';font-size:20px}
+  #siteHeader #mobileNav .mobile-call {font-size:15px}
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
-@media(prefers-reduced-motion:no-preference){
- dialog.navSheet[open]{animation:slideMenu .18s cubic-bezier(.22,.8,.24,1)}
- @keyframes slideMenu{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){
+  #siteHeader #mobileNav,#siteHeader .menu span,#siteHeader .menu span::before,#siteHeader .menu span::after{transition:none}
 }
 </style>

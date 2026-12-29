@@ -1,0 +1,38 @@
+[
+  {
+    "area": 1,
+    "tag": "Software & design",
+    "title": "Digital products built for",
+    "accent": "real work.",
+    "image": "/assets/studio-software.jpg",
+    "description": "From a first prototype to a custom web application, our designers and developers build around your team’s day-to-day needs.",
+    "cta": "See what we build"
+  },
+  {
+    "area": 4,
+    "tag": "Data & AI",
+    "title": "Make sense of data.",
+    "accent": "Act on it.",
+    "image": "/assets/studio-data.jpg",
+    "description": "Connect scattered reports, track performance in one place and automate the tasks that slow your team down.",
+    "cta": "See what we build"
+  },
+  {
+    "area": 6,
+    "tag": "Ongoing support",
+    "title": "A technology team",
+    "accent": "alongside yours.",
+    "image": "/assets/studio-support.jpg",
+    "description": "Bring developers, analysts and operations specialists into a single project or keep them on for ongoing support.",
+    "cta": "See what we build"
+  },
+  {
+    "area": 0,
+    "tag": "Digital transformation",
+    "title": "Technology that moves your",
+    "accent": "business forward.",
+    "image": "/assets/studio-automation.jpg",
+    "description": "We build custom software, automate repetitive work and turn business data into dashboards your team can use.",
+    "cta": "See what we build"
+  }
+]
