@@ -204,6 +204,13 @@ test("see all services stays put across categories", async ({ page }, info) => {
   }
 });
 
+test("Studio hero advances without visible controls", async ({page}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator("#openBox .controls")).toHaveCount(0);
+  await expect(page.locator(".arch .active")).toHaveAttribute("src", slides[1].image, {timeout: 9500});
+});
+
 test("Studio slides open the matching service across breakpoints", async ({page}) => {
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
@@ -218,7 +225,7 @@ test("Studio slides open the matching service across breakpoints", async ({page}
       await expect(page.locator("#area-"+id)).toBeVisible();
       await expect(page.locator("#services article:visible")).toHaveCount(1);
       await expect(page.locator("#services h2")).toBeInViewport();
-      await page.locator("#openBox .controls button").last().click();
+      await page.locator("#openBox").press("ArrowRight");
     }
   }
 });
