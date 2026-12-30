@@ -1,0 +1,173 @@
+<div id="signature" aria-hidden="true">
+  <canvas width="1080" height="680"></canvas>
+</div>
+<style>
+  #signature {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.intro-wait) #signature,
+    #signature.leaving {
+      display: grid;
+      place-items: center;
+      position: fixed;
+      inset: 0;
+      background: white;
+      z-index: 99999;
+      pointer-events: none;
+    }
+    #signature canvas {
+      width: min(100vw, 630px, 150svh);
+      height: auto;
+    }
+    #signature.leaving {
+      animation: signatureFade 180ms ease-out forwards;
+    }
+    @keyframes signatureFade {
+      to {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+<script is:inline>
+  (() => {
+    const overlay = document.getElementById("signature");
+    const logo = document.querySelector("#siteHeader .logo img");
+    const canvas = overlay.querySelector("canvas");
+    const c = canvas.getContext("2d");
+    const cl = (x) => Math.max(0, Math.min(1, x)),
+      smooth = (x) => cl(x) ** 2 * (3 - 2 * cl(x)),
+      out = (x) => 1 - (1 - cl(x)) ** 3,
+      red = "#c51c28";
+    function dot(x, y, r, color) {
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.fillStyle = color;
+      c.fill();
+    }
+    function draw(t) {
+      c.setTransform(2, 0, 0, 2, 540, 340);
+      c.clearRect(-270, -170, 540, 340);
+      c.save();
+      c.scale(0.64, 0.64);
+      c.translate(-240, -89);
+      // Reveal the original artwork in place. Never swap in a second logo.
+      c.drawImage(logo, 0, 0, 480, 179);
+      const a = smooth(t / 0.55),
+        b = smooth((t - 0.21) / 0.6),
+        u = 1 - a;
+      const x =
+        89 * u * u * u +
+        3 * 255 * u * u * a +
+        3 * 371 * u * a * a +
+        390 * a * a * a;
+      const y =
+        55 * u * u * u -
+        3 * 12 * u * u * a -
+        3 * 3 * u * a * a +
+        24 * a * a * a;
+      c.fillStyle = "rgba(255,255,255,.91)";
+      if (a < 1) c.fillRect(x, 0, 480 - x, 57);
+      const word = 55 + 425 * out((t - 0.13) / 0.64);
+      if (word < 480) c.fillRect(word, 57, 480 - word, 79);
+      if (b < 1) {
+        c.save();
+        c.beginPath();
+        c.rect(0, 57, 55, 79);
+        c.rect(0, 136, 220, 43);
+        c.clip();
+        const theta = 0.16 + 3.98 * b;
+        c.beginPath();
+        c.moveTo(100, 110);
+        c.arc(100, 110, 245, theta, 4.17);
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+      const sub = smooth((t - 0.48) / 0.28);
+      if (sub < 1) {
+        c.save();
+        c.globalAlpha = 1 - sub;
+        c.fillRect(220, 136, 260, 43);
+        c.restore();
+      }
+      const bead = smooth((t - 0.44) / 0.12);
+      if (bead < 1) {
+        c.save();
+        c.beginPath();
+        c.rect(385, 10, 42, 42);
+        c.clip();
+        c.fillStyle = "#fff";
+        c.globalAlpha = 1 - bead;
+        dot(405, 34, 16.5, "#fff");
+        c.restore();
+        c.save();
+        c.globalAlpha = 1 - bead;
+        c.shadowColor = "#fb445771";
+        c.shadowBlur = 9;
+        const px = x + 15 * bead,
+          py = y + 10 * bead;
+        dot(px, py, 7 + 8 * bead, red);
+        dot(px - 2, py - 3, 2, "#ffbabd");
+        c.restore();
+      }
+
+      c.restore();
+      c.fillStyle = "#eae8e8";
+      c.fillRect(-76, 119, 152, 2.5);
+      c.fillStyle = red;
+      c.fillRect(-76, 119, 152 * t, 2.5);
+    }
+    let frame,
+      timeout,
+      finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      document.removeEventListener("keydown", finish);
+      overlay.classList.add("leaving");
+      document.documentElement.classList.remove("intro-wait");
+      setTimeout(() => overlay.remove(), 190);
+    }
+    if (!c || !logo || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      overlay.remove();
+      document.documentElement.classList.remove("intro-wait");
+      return;
+    }
+    document.documentElement.classList.add("intro-wait");
+    timeout = setTimeout(finish, 2500);
+    document.addEventListener("keydown", finish, { once: true });
+    // The header renders before the page content. Only the homepage has a hero.
+    const assets = new Promise((resolve) => {
+      document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+          const photo = document.querySelector("#openBox img.active");
+          const pending = [document.fonts.load("700 1em Urbanist")];
+          if (photo)
+            pending.push(
+              photo.decode(),
+              document.fonts.load("700 1em StudioInter"),
+              document.fonts.load("400 1em StudioInter"),
+            );
+          resolve(Promise.allSettled(pending));
+        },
+        { once: true },
+      );
+    });
+    logo.decode().then(() => {
+      const start = performance.now();
+      function tick(now) {
+        if (finished) return;
+        const progress = cl((now - start) / 1000);
+        draw(progress);
+        if (progress < 1) frame = requestAnimationFrame(tick);
+        else assets.then(finish);
+      }
+      frame = requestAnimationFrame(tick);
+    }, finish);
+  })();
+</script>

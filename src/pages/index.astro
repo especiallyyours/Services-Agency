@@ -22,7 +22,6 @@ import sectionsCss from "../styles/sections.css?raw"
 <meta name="description" content="From technology and consulting to operations, digital experiences and industry solutions, Rulas Informatics helps organizations innovate, transform and scale."/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
 <!-- Hold the first screen until its fonts and photo are ready, then fade it in as one. -->
-<script is:inline>document.documentElement.classList.add("intro-wait")</script>
 <style is:global>
   @media (prefers-reduced-motion: no-preference) {
     #openBox .visual, #openBox .copy { transition: opacity .6s ease; }
@@ -37,18 +36,7 @@ import sectionsCss from "../styles/sections.css?raw"
 <noscript><style>#siteHeader.wrap{position:relative}</style></noscript>
 <main id="pageStart">
 <Hero/>
-<script is:inline>
-  (() => {
-    const show = () => document.documentElement.classList.remove("intro-wait");
-    const photo = document.querySelector("#openBox img.active");
-    Promise.all([
-      photo.decode(),
-      ...["700 1em StudioInter", "400 1em StudioInter", "700 1em Urbanist"].map((font) => document.fonts.load(font)),
-    ]).then(show, show);
-    // Never keep a slow connection waiting.
-    setTimeout(show, 2500);
-  })();
-</script><div id="business">
+<div id="business">
 <div id="originalSections">
 <template shadowrootmode="open">
 <style is:inline set:html={sectionsCss}></style>

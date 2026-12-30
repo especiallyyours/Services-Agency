@@ -1,5 +1,6 @@
 ---
 import { divisions } from "../data/catalog";
+import SignatureArc from "./SignatureArc.astro";
 // Pages that open on a photo render the header transparent from the first paint.
 const { overPhoto = false, current } = Astro.props;
 ---
@@ -40,6 +41,7 @@ const { overPhoto = false, current } = Astro.props;
     ))}
   </div>
 </header>
+<SignatureArc />
 <style is:global>
   #siteHeader {
     padding-inline: max(4%, (100% - 1390px) / 2);
@@ -104,15 +106,37 @@ const { overPhoto = false, current } = Astro.props;
 #siteHeader nav[aria-label="Main navigation"] > button {font-size:clamp(13px,1.1vw,15px)}
 /* Full-width panel: frosted glass over the photo, white once the header turns white. */
 #siteHeader #mega {
-  --fg:#171717;--line:#e8e5e4;--accent:#b42025;
+  --fg:#171717;--line:rgb(23 23 23 / 14%);--accent:#a61520;
   width:100%;left:0;border:0;border-top:1px solid var(--line);border-radius:0 0 28px 28px;
-  padding:28px max(5%,(100% - 1200px) / 2);background:#fff;color:var(--fg);
-  box-shadow:0 24px 60px #14070726;overflow:auto;overscroll-behavior:contain;
+  padding:28px max(5%,(100% - 1200px) / 2);color:var(--fg);
+  overflow:auto;overscroll-behavior:contain;
   max-height:calc(100dvh / var(--z, 1) - 90px);
 }
-#siteHeader.over-photo #mega {
-  --fg:#fff;--line:#ffffff33;--accent:#ff8782;
-  background:#00000042;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);box-shadow:0 24px 50px #0000002e;
+#siteHeader #mega, #siteHeader #mobileNav {
+  background:#fff;
+  box-shadow:inset 0 1px 0 #fffe, inset 0 -1px 0 #fffb, 0 18px 44px #10172920;
+}
+#siteHeader.over-photo :is(#mega, #mobileNav) {
+  --fg:#fff;
+  --line:rgb(255 255 255 / 20%);
+  --accent:#ffaaa5;
+  color:var(--fg);
+  background:#10141a;
+  box-shadow:inset 0 -1px 0 var(--line), 0 16px 40px #0002;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media not all and (prefers-reduced-transparency:reduce) {
+    #siteHeader #mega, #siteHeader #mobileNav {
+      background:linear-gradient(125deg, #ffffffe8, #ffffffbe 55%, #ffffffdb);
+      -webkit-backdrop-filter:blur(26px) saturate(145%);
+      backdrop-filter:blur(26px) saturate(145%);
+    }
+    #siteHeader.over-photo :is(#mega, #mobileNav) {
+      background:rgb(5 9 15 / 38%);
+      -webkit-backdrop-filter:blur(20px);
+      backdrop-filter:blur(20px);
+    }
+  }
 }
 #mega .division[hidden]{display:none}
 /* Every division gets the same height: four rows, enough for the longest list. */
@@ -188,9 +212,6 @@ const { overPhoto = false, current } = Astro.props;
     gap:0;
     justify-content:stretch;
     padding:0 5% 6px;
-    background:var(--header-bg);
-    color:var(--header-fg);
-    box-shadow:0 14px 22px #0002;
     border-radius:0 0 20px 20px;
     visibility:visible;
     opacity:1;
@@ -205,12 +226,12 @@ const { overPhoto = false, current } = Astro.props;
     transition:transform .18s,opacity .18s,visibility 0s .18s;
   }
   /* A long menu needs a solid background, even when the header sits over the photo. */
-  #siteHeader #mobileNav { background:#fff; color:var(--brand-black); padding:0 20px 8px; white-space:normal; grid-template-columns:minmax(0,1fr); align-content:start }
+  #siteHeader #mobileNav { color:var(--brand-black); padding:0 20px 8px; white-space:normal; grid-template-columns:minmax(0,1fr); align-content:start }
   #siteHeader #mobileNav a {
     transition-property:color, background-color; display:flex; justify-content:space-between; align-items:center; min-height:54px; padding:0 5px;
     background:none; color:inherit; font:700 18px Urbanist; text-decoration:none; border-top:1px solid color-mix(in srgb,currentColor 16%, transparent);
   }
-  #siteHeader #mobileNav a::after { content:'↗'; font-size:20px; color:#b42025 }
+  #siteHeader #mobileNav a::after { content:'↗'; font-size:20px; color:var(--accent, #b42025) }
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){

@@ -11,11 +11,6 @@ const groups = [items.slice(0, SHOWN), items.slice(SHOWN)];
         <h2 id="faq-title">Frequently Asked Questions</h2>
         <p class="faq-note">Have a question? We're here to help you find the right solution for your business.</p>
       </header>
-      <div class="faq-card">
-        <strong>Still have a question?</strong>
-        <p>Tell us about your store and what you need.</p>
-        <a href="mailto:info@rulasinformatics.com">Email our team <span aria-hidden="true">→</span></a>
-      </div>
     </div>
     <div class="faq-list">
       {groups.map((group, g) => {
@@ -45,15 +40,10 @@ const groups = [items.slice(0, SHOWN), items.slice(SHOWN)];
 <style>
   #faq { display: block; padding: var(--section-space) 0; background: var(--brand-white); color: var(--ink-96); }
   .faq-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 72px; align-items: start; width: min(90%, 1190px); margin: auto; }
-  .faq-side { position: sticky; top: 32px; display: grid; gap: 32px; }
+  .faq-side { position: sticky; top: 32px; }
   .faq-head { display: block; height: auto; }
   #faq h2 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; text-wrap: balance; }
   .faq-note { margin: 16px 0 0; line-height: 1.6; color: var(--ink-70); }
-  .faq-card { padding: 28px; border-radius: 20px; background: var(--ink-96); color: var(--brand-white); }
-  .faq-card strong { font-size: 20px; }
-  #faq .faq-card p { margin: 8px 0 20px; line-height: 1.55; color: var(--ink-11); }
-  .faq-card a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 40px; background: var(--action); color: var(--brand-white); font-size: 15px; font-weight: 750; }
-  .faq-card a:hover { text-decoration: none; background: var(--brand-red); }
   .faq-list { border-top: 1px solid var(--ink-11); }
   .faq-item { border-bottom: 1px solid var(--ink-11); }
   .faq-item summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) 32px; align-items: center; gap: 14px; padding: 20px 4px; font-size: 18px; font-weight: 700; line-height: 1.35; list-style: none; cursor: pointer; }
@@ -78,7 +68,6 @@ const groups = [items.slice(0, SHOWN), items.slice(SHOWN)];
     .faq-item b { display: none; }
     .faq-item p { padding: 0 0 18px; font-size: 15px; }
     .faq-more > summary { margin: 20px auto 0; }
-    .faq-card { order: 3; padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .faq-item i, .faq-item i::after { transition: none; }
