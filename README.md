@@ -13,14 +13,14 @@ Open http://localhost:4321 and keep the terminal open. Saving changes in src upd
 
 ## Editing homepage slides
 
-Edit src/data/hero.json in display order. Each slide has a tag, title, accent, description, portrait (image), wide photo (landscape), button label (cta) and destination (area). Use an area ID from src/data/catalog.ts. Add images under public/assets and reference them as /assets/filename.jpg. Keep at least one slide. Check the result on mobile and desktop before merging.
+Edit src/data/hero.json in display order. Each slide has a tag, title, accent, description, portrait (image), wide photo (landscape), button label (cta) and link (href). Set flip to true to place the text on the right. Add images under public/assets and reference them as /assets/filename.jpg. Keep at least one slide. Check the result on mobile and desktop before merging.
 
 ## Project map
 
 - src/pages/index.astro assembles the homepage.
-- src/components contains the header, desktop and mobile hero, platforms, services, work options, testimonials, contact, footer and panels.
-- src/data contains service detail text, icons and testimonials. The Studio hero and compact service browser share service IDs. Keep IDs aligned with services.json and navigation.json.
-- src/scripts/hero.ts controls the service carousel. Hero.astro handles the Cinematic banner. Both advance every three seconds when visible unless paused by interaction or reduced motion. site.js retains the prototype's navigation, dialogs, Lenis and sticky card interactions.
+- src/components contains the header, desktop and mobile hero, platforms, services, work options, testimonials, contact and footer.
+- src/data/divisions.json holds the service menus, homepage division cards, division pages and enquiry form options. Keep slugs stable.
+- src/scripts/header.ts runs the menus and division.ts the division pages. Hero.astro handles the Cinematic banner. Both advance every three seconds when visible unless paused by interaction or reduced motion. site.js retains the prototype's navigation, dialogs, Lenis and sticky card interactions.
 - src/styles/site.css uses Tailwind utilities without a global reset. The original compiled Tailwind rules in sections.css are isolated in a shadow root to preserve the approved layout. Add new utility classes in the light DOM separately from that stylesheet.
 - public/assets contains the locally hosted fonts and images.
 

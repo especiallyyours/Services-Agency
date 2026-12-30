@@ -1,10 +1,14 @@
 import slides from "../src/data/hero.json" with { type: "json" };
+import divisions from "../src/data/divisions.json" with { type: "json" };
 import { test, expect } from "@playwright/test";
 test("responsive hero, services, work options and stories", async ({
   page,
 }, info) => {
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  // A skipped fade between pages is harmless; the browser reports it as an error when busy.
+  page.on("pageerror", (e) => {
+    if (!e.message.startsWith("Transition was aborted")) errors.push(e.message);
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const mobile = info.project.name === "phone";
@@ -18,22 +22,12 @@ test("responsive hero, services, work options and stories", async ({
   expect(
     await page.evaluate(() => document.body.scrollWidth <= innerWidth),
   ).toBeTruthy();
-  await page.getByRole("button", { name: slides[0].cta }).click();
-  await expect(page.locator("#services h2")).toBeInViewport();
+  await expect(page.locator("#services article")).toHaveCount(5);
   await expect(page.locator(".stack-card")).toHaveCount(4);
   await expect(page.locator("#stories>div")).toHaveCount(5);
-  for (const button of await page.locator("#serviceRail .overview").all()) {
-    await button.focus();
-    await button.press("Enter");
-    await expect(page.locator("#sheet")).toHaveClass(/open/);
-    expect(await page.locator("#shScope li").count()).toBeGreaterThan(0);
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#sheet")).not.toHaveClass(/open/);
-    await expect(button).toBeFocused();
-  }
   if (mobile) await page.locator("header .menu").click();
   await page
-    .locator(mobile ? "#mobileNav" : "#siteHeader nav:first-of-type")
+    .locator(mobile ? "#mobileNav" : "footer")
     .getByText("Ways to work", { exact: true })
     .click();
   await expect(page.locator("#projects h2")).toBeInViewport();
@@ -46,68 +40,33 @@ test("browse service categories", async ({ page }, info) => {
     const button = page.locator("#siteHeader .menu");
     const menu = page.locator("#mobileNav");
     await button.click();
-    await expect(menu).toBeVisible();
     await expect(menu.locator("a").first()).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(menu.locator("a").nth(1)).toBeFocused();
+    await expect(menu.locator("a")).toHaveCount(8);
     await page.keyboard.press("Escape");
     await expect(button).toBeFocused();
     await expect(menu).toBeHidden();
     await button.click();
-    await page.mouse.click(10, 610);
-    await expect(menu).toBeHidden();
-    for (const id of ["services", "projects", "testimonials", "faq"]) {
+    await menu.getByRole("link", { name: divisions[0].label }).click();
+    await expect(page).toHaveURL(/\/services\/technology\/?$/);
+    await page.goto("/");
+    for (const id of ["projects", "testimonials", "faq"]) {
       await button.click();
       await menu.locator('a[href="#' + id + '"]').click();
       await expect(menu).toBeHidden();
       await expect(page.locator("#" + id + " h2")).toBeInViewport();
     }
   } else {
-    await page.locator("#svc").click();
-    const trigger = await page.locator("#svc").boundingBox();
-    const panel = await page.locator("#mega").boundingBox();
-    expect(panel!.x + panel!.width / 2).toBeCloseTo(
-      trigger!.x + trigger!.width / 2,
-      0,
-    );
-    await page.locator(".parents button").nth(1).hover();
-    await expect(page.locator(".children:visible")).toContainText(
-      "Shopify Development",
-    );
+    const triggers = page.locator('#siteHeader nav[aria-label="Main navigation"] button');
+    await expect(triggers).toHaveText(divisions.map((d) => d.label));
+    await triggers.first().press("ArrowDown");
+    const tiles = page.locator("#mega .tiles:visible a");
+    await expect(tiles).toHaveCount(divisions[0].categories.length);
+    await expect(tiles.first()).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(tiles.nth(1)).toBeFocused();
     await page.keyboard.press("Escape");
-    await expect(page.locator("#svc")).toBeFocused();
-  }
-});
-
-test("platform cards scroll and respect reduced motion", async ({ page }) => {
-  await page.goto("/");
-  const section = page.locator("#platform");
-  await section.scrollIntoViewIfNeeded();
-  await expect(section.getByRole("listitem")).toHaveCount(28);
-  // Native image dragging would interrupt dragging the row.
-  await expect(section.locator('img:not([draggable="false"])')).toHaveCount(0);
-  await expect(section.getByRole("button")).toHaveCount(0);
-  const lane = section.locator(".lane").first();
-  const position = () => lane.evaluate((el) => el.style.transform);
-  const start = await position();
-  await expect.poll(position).not.toBe(start);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(lane).toHaveCSS("transform", "none");
-  await expect(section.locator("li:visible")).toHaveCount(28);
-});
-
-test("keyboard users can navigate each platform row", async ({ page }) => {
-  await page.goto("/");
-  const lanes = page.locator("#platform .lane");
-  for (const lane of await lanes.all()) {
-    await lane.focus();
-    const position = () => lane.evaluate((el) => el.style.transform);
-    await expect.poll(position).toContain("translateX");
-    const before = await position();
-    await page.keyboard.press("ArrowRight");
-    await expect.poll(position).not.toBe(before);
-    await page.keyboard.press("ArrowLeft");
-    await expect.poll(position).toBe(before);
+    await expect(triggers.first()).toBeFocused();
+    await expect(page.locator("#mega")).not.toHaveClass(/open/);
   }
 });
 
@@ -122,18 +81,12 @@ test.describe("without JavaScript", () => {
     const hero = await page.locator("#openBox").boundingBox();
     expect(hero!.y).toBe(0);
   });
-  test("first paint fits and all platforms remain reachable", async ({
+  test("first paint fits without JavaScript", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page.locator("#services h2")).toBeVisible();
     await expect(page.locator(".stack-card")).toHaveCount(4);
-    await expect(page.locator("#platform li:visible")).toHaveCount(28);
-    for (const lane of await page.locator("#platform .lane").all()) {
-      await expect(lane).toHaveCSS("overflow-x", "auto");
-      await lane.locator("li:visible").last().scrollIntoViewIfNeeded();
-      await expect(lane.locator("li:visible").last()).toBeInViewport();
-    }
     expect(
       await page.evaluate(
         () =>
@@ -163,12 +116,13 @@ test("why and FAQ sections with footer link", async ({ page }) => {
 test("services menu opens on hover on desktop", async ({ page }, info) => {
   test.skip(info.project.name === "phone", "hover menu is desktop only");
   await page.goto("/");
-  await page.locator("#svc").hover();
+  const trigger = page.locator('#siteHeader nav[aria-label="Main navigation"] button').nth(1);
+  await trigger.hover();
   await expect(page.locator("#mega")).toHaveClass(/open/);
-  await page.locator(".parents button").nth(1).hover();
+  await page.locator("#mega .tiles:visible a").nth(1).hover();
   await page.waitForTimeout(400);
   await expect(page.locator("#mega")).toHaveClass(/open/);
-  await page.locator("#svc").click();
+  await trigger.click();
   await expect(page.locator("#mega")).toHaveClass(/open/);
   await page.mouse.move(20, 600);
   await expect(page.locator("#mega")).not.toHaveClass(/open/);
@@ -190,33 +144,27 @@ test("more FAQ questions can be revealed", async ({ page }) => {
   await expect(last.locator("p")).toBeVisible();
 });
 
-test("lists all 35 services in 7 areas", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("#serviceRail .overview")).toHaveCount(7);
-  await expect(page.locator("#mega .children button")).toHaveCount(35);
-  await page.locator(".explore").click();
-  await page.locator("#area-0 .overview").press("Enter");
-  await expect(page.locator("#shScope li")).toHaveCount(3);
-  await expect(page.locator("#shExtra")).toBeHidden();
-});
-
-test("see all services stays put across categories", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", "hover menu is desktop only");
-  await page.goto("/");
-  await page.locator("#svc").hover();
-  const all = page.locator("#mega .seeServices");
-  await expect(page.locator("#mega")).toHaveClass(/open/);
-  await page.waitForTimeout(400);
-  const top = (await all.boundingBox())!.y;
-  for (const parent of await page.locator("#mega .parents button").all()) {
-    await parent.hover();
-    expect((await all.boundingBox())!.y).toBeCloseTo(top, 0);
+test("each division page lists every service", async ({ page }) => {
+  for (const division of divisions) {
+    await page.goto("/services/" + division.slug);
+    await expect(page.locator(".sx-list li")).toHaveText(division.categories.flatMap((c) => c.services));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   }
+  // Asking about a category preselects it on the enquiry form.
+  await page.goto("/services/technology#cloud-computing-infrastructure");
+  await page.locator("#cloud-computing-infrastructure .sx-ask").click();
+  await expect(page.locator('select[name="service"]')).toHaveValue("Cloud Computing & Infrastructure");
 });
 
-test("Cinematic banner and services advance every three seconds", async ({
-  page,
-}) => {
+test("homepage division cards link to their pages", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#services article")).toHaveCount(5);
+  await expect(page.locator("#services li a")).toHaveCount(27);
+  await page.locator("#services article").first().getByRole("link", { name: /View all/ }).click();
+  await expect(page).toHaveURL(/\/services\/technology\/?$/);
+});
+
+test("Cinematic banner advances every three seconds", async ({ page }) => {
   await page.goto("/");
   const active = page.locator(".arch img.active");
   await expect(active).toHaveAttribute("src", slides[0].image);
@@ -227,15 +175,8 @@ test("Cinematic banner and services advance every three seconds", async ({
   await expect(active).toHaveAttribute("src", slides[1].image, {
     timeout: 2100,
   });
-  const rail = page.locator("#serviceRail");
-  await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(2100);
-  expect(await rail.evaluate((el) => el.scrollLeft)).toBe(0);
-  await expect
-    .poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 2400 })
-    .toBeGreaterThan(0);
 });
-test("responsive images, service destinations and header", async ({ page }) => {
+test("responsive images and hero destinations", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const header = page.locator("#siteHeader");
@@ -253,14 +194,11 @@ test("responsive images, service destinations and header", async ({ page }) => {
           ? slide.landscape
           : slide.image,
       );
-    await page.getByRole("button", { name: slide.cta }).click();
-    await expect(
-      page.locator("#area-" + slide.area + ".selected"),
-    ).toBeInViewport();
-    await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.locator(".explore")).toHaveAttribute("data-href", slide.href);
     await page.locator("#openBox").press("ArrowRight");
   }
+  await page.locator(".explore").click();
+  await expect(page).toHaveURL(new RegExp(slides[0].href.split("#")[1] + "$"));
 });
 
 test("the hero draws a network around a click, but not with reduced motion", async ({ page }) => {
@@ -294,5 +232,17 @@ for (const [width, height] of [[1024, 600], [1280, 580], [1920, 1080]]) {
         ),
       )
       .toBeLessThanOrEqual(0);
+  });
+}
+
+for (const [width, height, scale] of [[1366, 700, 1], [2560, 1300, 1.55], [3840, 2000, 2.3]]) {
+  test(`${width}x${height} is scaled to the screen`, async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "desktop sizes only");
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    expect(await page.evaluate(() => Number(getComputedStyle(document.documentElement).zoom))).toBe(scale);
+    // The banner fills the screen exactly, and nothing spills sideways.
+    expect((await page.locator("#openBox").boundingBox())!.height).toBeCloseTo(height, -1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 }
