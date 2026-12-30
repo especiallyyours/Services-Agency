@@ -5,13 +5,16 @@ test("responsive hero, services, work options and stories", async ({
 }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const mobile = info.project.name === "phone";
   await expect(page.locator("#siteHeader .logo")).toHaveCSS(
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
-  await expect(page.locator("#openBox h1:visible")).toHaveText(slides[0].title + " " + slides[0].accent);
+  await expect(page.locator("#openBox h1:visible")).toHaveText(
+    slides[0].title + " " + slides[0].accent,
+  );
   expect(
     await page.evaluate(() => document.body.scrollWidth <= innerWidth),
   ).toBeTruthy();
@@ -19,10 +22,9 @@ test("responsive hero, services, work options and stories", async ({
   await expect(page.locator("#services h2")).toBeInViewport();
   await expect(page.locator(".stack-card")).toHaveCount(4);
   await expect(page.locator("#stories>div")).toHaveCount(5);
-  for (const category of await page.locator(".categories button").all()) {
-    await category.click();
-    const button = page.locator(".overview:visible");
-    await button.click();
+  for (const button of await page.locator("#serviceRail .overview").all()) {
+    await button.focus();
+    await button.press("Enter");
     await expect(page.locator("#sheet")).toHaveClass(/open/);
     expect(await page.locator("#shScope li").count()).toBeGreaterThan(0);
     await page.keyboard.press("Escape");
@@ -181,11 +183,10 @@ test("more FAQ questions can be revealed", async ({ page }) => {
 
 test("lists all 35 services in 7 areas", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#services details")).toHaveCount(35);
+  await expect(page.locator("#serviceRail .overview")).toHaveCount(7);
   await expect(page.locator("#mega .children button")).toHaveCount(35);
   await page.locator(".explore").click();
-  await page.locator(".categories [data-area='0']").click();
-  await page.locator(".overview:visible").click();
+  await page.locator("#area-0 .overview").press("Enter");
   await expect(page.locator("#shScope li")).toHaveCount(3);
   await expect(page.locator("#shExtra")).toBeHidden();
 });
@@ -204,78 +205,51 @@ test("see all services stays put across categories", async ({ page }, info) => {
   }
 });
 
-test("Studio hero advances without visible controls", async ({page}) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  await expect(page.locator("#openBox .controls")).toHaveCount(0);
-  await expect(page.locator(".arch .active")).toHaveAttribute("src", slides[1].image, {timeout: 9500});
-});
-
-test("Studio slides open the matching service across breakpoints", async ({page}) => {
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await page.goto("/");
-  await expect(page.locator(".arch .active")).toHaveCSS("animation-name","none");
-  for (const width of [840,841]) {
-    await page.setViewportSize({width,height:840});
-    for (const {area:id,cta,image} of slides) {
-      await expect(page.locator(".explore")).toHaveAccessibleName(cta);
-      await expect(page.locator(".arch .active")).toHaveAttribute("src",image);
-      await expect.poll(() => page.locator(".arch .active").evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-      await page.locator(".explore").click();
-      await expect(page.locator("#area-"+id)).toBeVisible();
-      await expect(page.locator("#services article:visible")).toHaveCount(1);
-      await expect(page.locator("#services h2")).toBeInViewport();
-      await page.locator("#openBox").press("ArrowRight");
-    }
-  }
-});
-
-test("service categories and expanded tasks keep the following section in place", async ({
+test("Cinematic banner and services advance every three seconds", async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-  await page.locator(".explore").click();
-  const top = () =>
-    page
-      .locator("#why")
-      .evaluate((el) => el.getBoundingClientRect().top + scrollY);
-  const initial = await top();
-  for (const button of await page.locator(".categories button").all()) {
-    await button.click();
-    expect(await top()).toBeCloseTo(initial, 0);
-    for (const task of await page
-      .locator("#services article:visible summary")
-      .all()) {
-      await task.click();
-      expect(await top()).toBeCloseTo(initial, 0);
-    }
-  }
+  const active = page.locator(".arch img.active");
+  await expect(active).toHaveAttribute("src", slides[0].image);
+  await page.waitForTimeout(2100);
+  await expect(active).toHaveAttribute("src", slides[0].image, {
+    timeout: 200,
+  });
+  await expect(active).toHaveAttribute("src", slides[1].image, {
+    timeout: 2100,
+  });
+  const rail = page.locator("#serviceRail");
+  await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(2100);
+  expect(await rail.evaluate((el) => el.scrollLeft)).toBe(0);
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 2400 })
+    .toBeGreaterThan(0);
 });
-
-test("sticky header stays white across the visible hero boundary", async ({
-  page,
-}) => {
+test("responsive images, service destinations and header", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
   const header = page.locator("#siteHeader");
-  const height = (await header.boundingBox())!.height;
-  const hero = (await page.locator("#openBox").boundingBox())!;
-  for (const offset of [-8, 8, -8]) {
-    await page.evaluate(
-      (y) => window.scrollTo(0, y),
-      hero.y + hero.height - height + offset,
-    );
-    await expect(header).toHaveCSS(
-      "background-color",
-      "rgb(255, 255, 255)",
-    );
-    await expect(header.locator(".logo img")).toHaveCSS(
-      "filter",
-      "none",
-    );
-    expect((await header.boundingBox())!.height).toBe(height);
+  for (const slide of slides) {
+    await expect(header).toHaveClass(/over-photo/);
+    const image = page.locator(".arch img.active");
+    await expect
+      .poll(() =>
+        image.evaluate((el: HTMLImageElement) =>
+          el.naturalWidth ? new URL(el.currentSrc).pathname : "",
+        ),
+      )
+      .toBe(
+        page.viewportSize()!.width >= page.viewportSize()!.height
+          ? slide.landscape
+          : slide.image,
+      );
+    await page.getByRole("button", { name: slide.cta }).click();
+    await expect(
+      page.locator("#area-" + slide.area + ".selected"),
+    ).toBeInViewport();
+    await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator("#openBox").press("ArrowRight");
   }
 });
