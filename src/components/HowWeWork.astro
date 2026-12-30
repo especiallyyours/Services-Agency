@@ -117,3 +117,14 @@
       </div>
     </div>
   </section>
+
+<style is:inline>
+  /* Small desktops: tighter side column, and billing details move below the two lists. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #projects > div { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+    #projects #stack { min-width: 0; }
+    #projects .stack-card > div:last-child { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    #projects .stack-card > div:last-child > div:last-child { grid-column: 1 / -1; }
+    #projects .stack-card > div:last-child > div:last-child dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

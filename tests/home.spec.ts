@@ -262,3 +262,37 @@ test("responsive images, service destinations and header", async ({ page }) => {
     await page.locator("#openBox").press("ArrowRight");
   }
 });
+
+test("the hero draws a network around a click, but not with reduced motion", async ({ page }) => {
+  // Counts the pinkish pixels of the connecting lines.
+  const lines = () =>
+    page.locator("#openBox .network").evaluate((canvas: HTMLCanvasElement) => {
+      const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data;
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) if (data[i + 3] && data[i] > 200 && data[i + 1] < 180) count++;
+      return count;
+    });
+  await page.goto("/");
+  await page.locator("#openBox").click({ position: { x: 200, y: 200 } });
+  await expect.poll(lines).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(lines).toBe(0);
+});
+
+for (const [width, height] of [[1024, 600], [1280, 580], [1920, 1080]]) {
+  test(`desktop ${width}x${height} fits without hiding content`, async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "desktop sizes only");
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    // Every stacked card can be seen down to its bottom edge before the next one covers it.
+    await expect
+      .poll(() =>
+        page.locator(".stack-card").evaluateAll((cards) =>
+          Math.max(...cards.map((c) => parseFloat((c as HTMLElement).style.top) + (c as HTMLElement).offsetHeight - innerHeight)),
+        ),
+      )
+      .toBeLessThanOrEqual(0);
+  });
+}
