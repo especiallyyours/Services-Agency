@@ -1,6 +1,5 @@
 ---
-import navigation from "../data/navigation.json";
-const services = [...(navigation as [string, unknown][]).map(([name]) => name), "Not sure yet"];
+import { divisions } from "../data/catalog";
 const email = "info@rulasinformatics.com";
 const address = "Module-A2, Quadrant-2, Fifth Floor, Cyber Towers, Hitec City, Hyderabad 500081, India";
 const steps = [
@@ -23,7 +22,7 @@ const steps = [
         <label>Full name<input name="name" autocomplete="name" required maxlength="80" /></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
         <label class="full"><span>Company <small>(optional)</small></span><input name="company" autocomplete="organization" maxlength="100" /></label>
-        <label class="full">Service<select name="service">{services.map((service) => <option selected={service === "Not sure yet"}>{service}</option>)}</select></label>
+        <label class="full">Service<select name="service"><option>Not sure yet</option>{divisions.map((d) => <optgroup label={d.title}>{d.categories.map((c) => <option data-slug={c.slug}>{c.title}</option>)}</optgroup>)}</select></label>
         <label class="full">How can we help?<textarea name="message" rows="5" required maxlength="1200"></textarea></label>
       </div>
       <div class="send">
@@ -53,6 +52,11 @@ const steps = [
 
 <script>
   const form = document.querySelector<HTMLFormElement>("#enquiryForm")!;
+  // Arriving from a service page: preselect the category asked about.
+  const asked = new URLSearchParams(location.search).get("service");
+  form.querySelectorAll<HTMLOptionElement>("option[data-slug]").forEach((option) => {
+    if (option.dataset.slug === asked) option.selected = true;
+  });
   const fallback = form.querySelector<HTMLElement>(".fallback")!;
   const copy = form.querySelector<HTMLButtonElement>("#copyEnquiry")!;
   let draft = "";

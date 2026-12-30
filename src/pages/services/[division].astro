@@ -1,0 +1,97 @@
+---
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { countServices, divisions } from "../../data/catalog";
+import "../../styles/site.css";
+
+export function getStaticPaths() {
+  return divisions.map((division) => ({ params: { division: division.slug }, props: { division } }));
+}
+const { division } = Astro.props;
+const others = divisions.filter((d) => d.slug !== division.slug);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preload" href="/assets/urbanist.ttf" as="font" type="font/ttf" crossorigin="anonymous"/>
+<title>{division.title} | Rulas Informatics</title>
+<meta name="description" content={`${division.title} services from Rulas Informatics: ${division.categories.map((c) => c.title).join(", ")}.`}/>
+<link rel="icon" type="image/png" href="/favicon.png"/>
+<!-- Arriving from another page: the header stays still instead of replaying its entrance. -->
+<style is:global>#siteHeader :is(.logo, nav > button, .gold, .menu) { animation: none; }</style>
+</head>
+<body>
+<Header current={division.slug}/>
+<main id="pageStart" class="division-page">
+  <div class="sx-intro">
+    <p class="sx-crumbs"><a href="/">Home</a> / <a href="/#services">Services</a></p>
+    <h1>{division.title}</h1>
+    <p class="sx-count">{division.categories.length} categories · {countServices(division)} services</p>
+    <a class="sx-cta" href="/contact">Talk to us →</a>
+  </div>
+  <div class="sx-body">
+    <div class="sx-side" role="navigation" aria-label="Categories on this page">
+      {division.categories.map((c) => <a href={"#" + c.slug}>{c.title}</a>)}
+    </div>
+    <div class="sx-list">
+      {division.categories.map((c) => (
+        <details id={c.slug} open>
+          <summary><h2>{c.title}</h2><span class="sx-n">{c.services.length}</span></summary>
+          <ul>{c.services.map((service) => <li>{service}</li>)}</ul>
+          <a class="sx-ask" href={"/contact?service=" + c.slug}>Ask about {c.title} →</a>
+        </details>
+      ))}
+    </div>
+  </div>
+  <div class="sx-others">
+    <h2>More services</h2>
+    <div>{others.map((d) => <a href={"/services/" + d.slug}><strong>{d.title}</strong><span>{countServices(d)} services →</span></a>)}</div>
+  </div>
+  <div id="business"><Footer/></div>
+</main>
+<script>import "../../scripts/division.ts"; import "../../scripts/site.js"</script>
+</body>
+</html>
+<style is:global>
+  .division-page { background: #fff; }
+  .division-page :is(.sx-intro, .sx-body, .sx-others) { width: min(90%, 1240px); margin: auto; }
+  .division-page .sx-intro { padding: clamp(24px, 3vw, 40px) 0 clamp(20px, 2.4vw, 32px); border-bottom: 1px solid var(--ink-11); }
+  .division-page h1 { font-size: clamp(32px, 4.4vw, 58px); max-width: 30ch; margin: 8px 0 10px; }
+  .division-page .sx-crumbs, .division-page .sx-crumbs a { font-size: 14px; color: var(--ink-62); margin: 0; }
+  .division-page .sx-count { margin: 0 0 22px; font-size: 17px; }
+  .division-page .sx-cta { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 10px; background: #b42025; color: #fff; text-decoration: none; }
+  .division-page .sx-body { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 48px; align-items: start; padding: 32px 0 56px; }
+  .division-page .sx-side { position: sticky; top: 92px; display: grid; gap: 2px; max-height: calc(100dvh / var(--z, 1) - 110px); overflow: auto; }
+  .division-page .sx-side a { padding: 10px 14px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: var(--ink-84); text-decoration: none; }
+  .division-page .sx-side a:is(:hover, [aria-current="true"]) { background: #fbeeee; color: #b42025; }
+  .division-page details { border: 1px solid var(--ink-11); border-radius: 16px; padding: 4px 26px; margin-bottom: 16px; scroll-margin-top: 88px; }
+  .division-page details[open] { padding-bottom: 22px; }
+  .division-page summary { display: flex; align-items: center; gap: 12px; min-height: 60px; list-style: none; }
+  .division-page summary::-webkit-details-marker { display: none; }
+  .division-page summary::after { content: "+"; font: 400 26px/1 Urbanist; color: #b42025; }
+  .division-page details[open] summary::after { content: "−"; }
+  .division-page summary h2 { flex: 1; margin: 0; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; }
+  .division-page .sx-n { font-size: 13px; font-weight: 700; color: #b42025; background: #fbeeee; border-radius: 20px; padding: 3px 10px; }
+  .division-page ul { columns: 3 210px; column-gap: 28px; list-style: none; padding: 16px 0 0; margin: 0 0 18px; border-top: 1px solid var(--ink-11); }
+  .division-page li { break-inside: avoid; margin: 0 0 9px; padding-left: 16px; position: relative; line-height: 1.4; }
+  .division-page li::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: #b42025; }
+  .division-page .sx-ask { color: #b42025; font-size: 15px; }
+  .division-page .sx-others { padding: 36px 0 48px; border-top: 1px solid var(--ink-11); }
+  .division-page .sx-others h2 { margin: 0 0 16px; font-size: 26px; }
+  .division-page .sx-others > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .division-page .sx-others a { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px; border: 1px solid var(--ink-11); border-radius: 14px; text-decoration: none; }
+  .division-page .sx-others a:hover { border-color: #b42025; }
+  .division-page .sx-others strong { font-size: 17px; line-height: 1.3; }
+  .division-page .sx-others span { font-size: 14px; color: #b42025; }
+  @media (max-width: 1000px) {
+    .division-page .sx-body { grid-template-columns: 1fr; padding-top: 20px; }
+    .division-page .sx-side { display: none; }
+    .division-page .sx-others > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .division-page details { padding-inline: 16px; }
+    .division-page .sx-others > div { grid-template-columns: 1fr; }
+  }
+</style>

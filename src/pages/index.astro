@@ -1,16 +1,13 @@
 ---
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
-import Platforms from '../components/Platforms.astro'
 import Services from '../components/Services.astro'
 import WhyIcp from '../components/WhyIcp.astro'
 import Faq from '../components/Faq.astro'
 import HowWeWork from '../components/HowWeWork.astro'
-import ServicePanel from '../components/ServicePanel.astro'
 import Testimonials from '../components/Testimonials.astro'
 import Contact from '../components/Contact.astro'
 import Footer from '../components/Footer.astro'
-import Dialog from '../components/Dialog.astro'
 import "../styles/site.css"
 import sectionsCss from "../styles/sections.css?raw"
 ---
@@ -21,8 +18,8 @@ import sectionsCss from "../styles/sections.css?raw"
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link rel="preload" href="/assets/urbanist.ttf" as="font" type="font/ttf" crossorigin="anonymous"/>
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-<title>Rulas Informatics | Ecommerce services</title>
-<meta name="description" content="E-commerce management, development, design, marketing, data, AI and support services from Rulas Informatics."/>
+<title>Rulas Informatics | Technology, Consulting & Business Solutions</title>
+<meta name="description" content="From technology and consulting to operations, digital experiences and industry solutions, Rulas Informatics helps organizations innovate, transform and scale."/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
 <!-- Hold the first screen until its fonts and photo are ready, then fade it in as one. -->
 <script is:inline>document.documentElement.classList.add("intro-wait")</script>
@@ -51,20 +48,18 @@ import sectionsCss from "../styles/sections.css?raw"
     // Never keep a slow connection waiting.
     setTimeout(show, 2500);
   })();
-</script><Platforms/>
-<div id="business">
+</script><div id="business">
 <div id="originalSections">
 <template shadowrootmode="open">
 <style is:inline set:html={sectionsCss}></style>
 <div class="bg-white font-sans text-slate-900 antialiased">
-<Services/><WhyIcp/><HowWeWork/><ServicePanel/>
+<Services/><WhyIcp/><HowWeWork/>
 </div>
 </template>
 </div>
 <Testimonials/><Faq/><Contact/><Footer/>
 </div>
 </main>
-<Dialog/>
 <script>import "../scripts/site.js"</script>
 </body>
 </html>

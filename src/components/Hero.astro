@@ -1,13 +1,7 @@
 ---
 import slides from "../data/hero.json";
-import { serviceAreas } from "../data/catalog";
-if (
-  !slides.length ||
-  slides.some((slide) => !serviceAreas.some((area) => area.id === slide.area))
-) {
-  throw new Error(
-    "hero.json needs at least one slide and a valid service area for every slide",
-  );
+if (!slides.length || slides.some((slide) => !slide.href)) {
+  throw new Error("hero.json needs at least one slide and a link for every slide");
 }
 ---
 
@@ -25,7 +19,8 @@ if (
         <div
           class="message"
           aria-hidden={i !== 0}
-          data-service={s.area}
+          data-href={s.href}
+          data-flip={"flip" in s ? "true" : undefined}
           data-cta={s.cta}
         >
           <small>{s.tag}</small>
@@ -49,7 +44,7 @@ if (
         </div>
       ))}
     </div>
-    <button class="explore" data-area={slides[0].area}>
+    <button class="explore" data-href={slides[0].href}>
       <strong>{slides[0].cta}</strong> <span aria-hidden="true">↗</span>
     </button>
   </div>
@@ -91,7 +86,7 @@ if (
     messages.forEach((message, i) =>
       message.setAttribute("aria-hidden", String(i !== current)),
     );
-    action.dataset.area = active.dataset.service!;
+    action.dataset.href = active.dataset.href!;
     action.querySelector("strong")!.textContent = active.dataset.cta!;
     photos.forEach((photo, i) => {
       photo.classList.toggle("active", i === current);
@@ -110,6 +105,7 @@ if (
     );
     reveal.onfinish = () => photos[previous].classList.remove("behind");
   }
+  action.addEventListener("click", () => location.assign(action.dataset.href!));
   if (messages.length > 1) autoAdvance(hero, () => show(current + 1), action);
   hero.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -163,8 +159,8 @@ if (
     isolation: isolate;
     display: flex;
     align-items: center;
-    min-height: 100svh;
-    padding: calc(var(--hh, 68px) + 55px) max(6vw, (100vw - 1400px)/2) 88px;
+    min-height: calc(100svh / var(--z, 1));
+    padding: calc(var(--hh, 68px) + 55px) max(6%, (100% - 1400px)/2) 88px;
     background: #151719;
     color: white;
     overflow: hidden;
@@ -275,18 +271,18 @@ if (
     font: 21px Arial;
   }
   @media (min-width: 741px) {
-    #openBox:has([data-service="2"][aria-hidden="false"]) {
+    #openBox:has([data-flip="true"][aria-hidden="false"]) {
       justify-content: flex-end;
     }
-    #openBox:has([data-service="2"][aria-hidden="false"]):before {
+    #openBox:has([data-flip="true"][aria-hidden="false"]):before {
       transform: scaleX(-1);
     }
   }
   @media (orientation: landscape) and (min-width: 901px) {
-    #openBox:has([data-service="2"][aria-hidden="false"]) .copy {
+    #openBox:has([data-flip="true"][aria-hidden="false"]) .copy {
       width: 44%;
     }
-    #openBox:has([data-service="2"][aria-hidden="false"]) h1 {
+    #openBox:has([data-flip="true"][aria-hidden="false"]) h1 {
       font-size: clamp(48px, min(5vw, 9svh), 92px);
     }
   }
