@@ -1,17 +1,12 @@
 ---
-import data from "../data/navigation.json";
-const categories = data as [string, [string,string,number][]][];
+import { divisions } from "../data/catalog";
 // Pages that open on a photo render the header transparent from the first paint.
-const { overPhoto = false } = Astro.props;
+const { overPhoto = false, current } = Astro.props;
 ---
 <header class:list={["wrap", { "over-photo": overPhoto }]} id="siteHeader"><a class="logo" href="#" aria-label="Rulas Informatics home"><img src="/assets/rulas-logo.png" width="480" height="179" alt=""/></a>  <nav aria-label="Main navigation">
-    <a href="#">Home</a>
-    <button id="svc" aria-controls="mega" aria-expanded="false">
-      Services
-      <span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span>
-    </button>
-    <button onclick="ways()">Ways to work</button>
-    <button onclick="reviews()">Testimonials</button>
+    {divisions.map((d) => (
+      <button aria-controls="mega" aria-expanded="false" aria-current={current === d.slug ? "page" : undefined}>{d.label}</button>
+    ))}
     <i id="bar" aria-hidden="true"></i>
   </nav>
   <a class="gold" href="/contact">
@@ -21,28 +16,28 @@ const { overPhoto = false } = Astro.props;
   <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
     <span aria-hidden="true"></span>
   </button>
-  <nav id="mobileNav" aria-label="Mobile navigation" inert>
-    <a href="#services">Services</a>
+  <nav id="mobileNav" aria-label="Mobile navigation" data-lenis-prevent inert>
+    {divisions.map((d) => <a href={"/services/" + d.slug}>{d.label}</a>)}
     <a href="#projects">Ways to work</a>
     <a href="#testimonials">Testimonials</a>
     <a href="#faq">FAQ</a>
   </nav>
   <div id="mega" data-lenis-prevent inert role="region" aria-label="Services">
-    <div class="tree">
-      <div class="parents">
-        <div class="caption">Categories</div>
-        {categories.map(([name],i)=><button aria-pressed={i===0}>{name}<span aria-hidden="true"></span></button>)}
-      </div>
-      {categories.map(([name,items],i)=><div class={items.length > 5 ? "children split" : "children"} hidden={i!==0}>
-        <div class="caption">{name}</div>
-        <div class="cols">
-          {[items.slice(0,5), items.slice(5)].filter(column => column.length).map(column => <div>
-            {column.map(([label,description,id])=><button onclick={`detail(${id})`}>{label}<small>{description}</small></button>)}
-          </div>)}
+    {divisions.map((d) => (
+      <div class="division" hidden>
+        <div class="intro">
+          <p class="name">{d.title}</p>
+          <a class="viewAll" href={"/services/" + d.slug}>View all <span aria-hidden="true">→</span></a>
         </div>
-      </div>)}
-    </div>
-    <button class="seeServices" onclick="jumpTo('services')">See all services <span aria-hidden="true"></span></button>
+        <div class="tiles">
+          {d.categories.map((c, i) => (
+            <a href={`/services/${d.slug}#${c.slug}`} style={"--i:" + i}>
+              <span>{c.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
 </header>
 <style is:global>
@@ -105,57 +100,49 @@ const { overPhoto = false } = Astro.props;
 }
 #siteHeader .gold:focus-visible .label { transform: translateX(-7px); }
 #siteHeader .gold:focus-visible .talk-go { opacity: 1; transform: none; }
+#siteHeader nav[aria-label="Main navigation"] {gap:clamp(14px,1.8vw,32px)}
+#siteHeader nav[aria-label="Main navigation"] > button {font-size:clamp(13px,1.1vw,15px)}
+/* Full-width panel: frosted glass over the photo, white once the header turns white. */
 #siteHeader #mega {
-  width:min(980px,100% - 32px);left:clamp(16px,var(--menu-x,25%),100% - 996px);
-  border:1px solid var(--ink-11);border-radius:20px;padding:0;
-  box-shadow:0 12px 36px color-mix(in srgb, var(--ink-96) 9%, transparent);overscroll-behavior:contain;
-  max-height:calc(100dvh - 100px);
+  --fg:#171717;--line:#e8e5e4;--accent:#b42025;
+  width:100%;left:0;border:0;border-top:1px solid var(--line);border-radius:0 0 28px 28px;
+  padding:28px max(5%,(100% - 1200px) / 2);background:#fff;color:var(--fg);
+  box-shadow:0 24px 60px #14070726;overflow:auto;overscroll-behavior:contain;
+  max-height:calc(100dvh / var(--z, 1) - 90px);
 }
-#mega .tree {overflow-x:clip;display:grid;grid-template-columns:296px 1fr}
-#mega .parents{border-right:1px solid var(--ink-11)}
-/* One height for every category, so "See all services" never moves. Short screens scroll the columns. */
-#mega .tree{height:min(360px,100dvh - 170px);grid-template-rows:minmax(0,1fr)}
-/* Longer lists: five down the first column, the rest beside them. */
-#mega .children.split .cols{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-#mega .tree > *{overflow-y:auto;overscroll-behavior:contain}
-.tree .caption {padding:16px 24px 8px;font:700 12px/16px Urbanist;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-62)}
-.tree .children {padding-bottom:0}
-.tree .children[hidden]{display:none}
-#mega button {
-  display:block;width:100%;margin:0;border:none;border-radius:0;background:white;
-  text-align:left;color:var(--ink-96);font:680 15px/20px Urbanist;letter-spacing:0;
+#siteHeader.over-photo #mega {
+  --fg:#fff;--line:#ffffff33;--accent:#ff8782;
+  background:#00000042;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);box-shadow:0 24px 50px #0000002e;
 }
-#mega .parents button {
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 20px 0 24px;min-height:44px;color:var(--ink-62);
-}
-.parents button span,.seeServices span{
-  display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg)
-}
-#mega .parents button[aria-pressed=true]{background:var(--ink-11);color:var(--ink-96)}
-#mega .children button {padding:4px 24px;white-space:normal}
-.tree small{display:block;color:var(--ink-62);font:500 13px/18px Urbanist;letter-spacing:0;white-space:normal;margin-top:2px}
-#mega .children button:hover,#mega .seeServices:hover:hover{background:var(--ink-4)}
-#mega .seeServices{border-top:1px solid var(--ink-11);padding:0 24px;min-height:48px;font-size:14px;color:var(--ink-84)}
-.seeServices span{margin-left:8px}
+#mega .division[hidden]{display:none}
+/* Every division gets the same height: four rows, enough for the longest list. */
+#mega .division{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;min-height:256px}
+#mega .intro{display:flex;flex-direction:column;padding-right:32px;border-right:1px solid var(--line)}
+#mega .name{margin:0;color:inherit;font:750 32px/1.2 Urbanist;letter-spacing:-.02em}
+#mega .viewAll{margin-top:24px;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 18px;border-radius:30px;background:#b42025;color:#fff;font:700 14px Urbanist;text-decoration:none}
+#mega .viewAll span{transition:transform .25s}
+#mega .viewAll:hover span{transform:translateX(4px)}
+#mega .tiles{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;grid-auto-rows:minmax(64px,auto);align-content:start}
+#mega .tiles a{display:flex;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;transition:border-color .2s,translate .2s}
+#mega .tiles a span{font:680 17px/1.3 Urbanist}
+#mega .tiles a:hover, #mega .tiles a:focus-visible{border-color:var(--accent);translate:6px 0}
+#mega .tiles a:hover span{color:var(--accent)}
+@media(max-width:1000px){ #siteHeader #mega{display:none} }
 @media(prefers-reduced-motion:no-preference){
- .tree .children:not([hidden]){animation:enterGroup .18s ease-out}
+  #mega .division:not([hidden]) .intro{animation:menuFade .35s ease-out backwards}
+  #mega .division:not([hidden]) .tiles a{animation:menuRise .42s cubic-bezier(.2,.75,.22,1) backwards;animation-delay:calc(var(--i) * 40ms)}
 }
-@keyframes enterGroup{from{opacity:.4;transform:translateX(6px)}}
+@keyframes menuFade{from{opacity:0}}
+@keyframes menuRise{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion: reduce) {
   #siteHeader,
-  #siteHeader *,
-  #headerLab * {
+  #siteHeader * {
     transition: none !important;
   }
 }
 /* Make the menu focusable during the first frame of its entrance. */
 #siteHeader #mega.open {
-  transition-property: opacity, transform;
-}
-#siteHeader #mega button {
-  text-decoration: none;
-  transition-property: background-color, border-color, color;
+  transition-property: opacity, transform, background-color;
 }
 
 #siteHeader .gold::before {
@@ -195,7 +182,7 @@ const { overPhoto = false } = Astro.props;
     inset:100% 0 auto;
     width:100%;
     height:auto;
-    max-height:calc(100dvh - 68px);
+    max-height:calc(100dvh / var(--z, 1) - 68px);
     overflow:auto;
     overscroll-behavior:contain;
     gap:0;
@@ -217,17 +204,13 @@ const { overPhoto = false } = Astro.props;
     transform:translateY(-6px) scaleY(.96);
     transition:transform .18s,opacity .18s,visibility 0s .18s;
   }
+  /* A long menu needs a solid background, even when the header sits over the photo. */
+  #siteHeader #mobileNav { background:#fff; color:var(--brand-black); padding:0 20px 8px; white-space:normal; grid-template-columns:minmax(0,1fr); align-content:start }
   #siteHeader #mobileNav a {
-    transition-property: color, background-color;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    min-height:52px;
-    padding:0 5px;
-    font:700 18px Urbanist;
-    border-top:1px solid color-mix(in srgb,currentColor 20%, transparent);
+    transition-property:color, background-color; display:flex; justify-content:space-between; align-items:center; min-height:54px; padding:0 5px;
+    background:none; color:inherit; font:700 18px Urbanist; text-decoration:none; border-top:1px solid color-mix(in srgb,currentColor 16%, transparent);
   }
-  #siteHeader #mobileNav a::after {content:'↗';font-size:20px}
+  #siteHeader #mobileNav a::after { content:'↗'; font-size:20px; color:#b42025 }
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){
