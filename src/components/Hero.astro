@@ -67,10 +67,12 @@ if (
         </picture>
       ))}
     </div>
+    <canvas class="network" aria-hidden="true"></canvas>
   </div>
 </section>
 <script>
   import { autoAdvance } from "../scripts/autoAdvance";
+  import { heroNetwork } from "../scripts/heroNetwork";
   const hero = document.querySelector<HTMLElement>("#openBox")!;
   const messages = [...hero.querySelectorAll<HTMLElement>(".message")];
   const photos = [...hero.querySelectorAll<HTMLImageElement>(".arch img")];
@@ -148,6 +150,7 @@ if (
   new ResizeObserver(syncHeader).observe(hero);
   window.addEventListener("scroll", syncHeader, { passive: true });
   show(0);
+  heroNetwork(hero, hero.querySelector<HTMLCanvasElement>(".network")!);
 </script>
 <style>
   @font-face {
@@ -170,7 +173,8 @@ if (
   }
   .visual,
   .arch,
-  img {
+  img,
+  .network {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -189,6 +193,10 @@ if (
   }
   img.behind {
     visibility: visible;
+  }
+  .network {
+    z-index: 2;
+    pointer-events: none;
   }
   #openBox:before {
     content: "";

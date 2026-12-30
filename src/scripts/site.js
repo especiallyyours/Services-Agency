@@ -263,13 +263,23 @@ if (template) sectionRoot.append(template.content);
     scards.forEach((c, i) => (c.id = "stack-" + i));
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let stTick = false;
+    // A card taller than the window sticks by its bottom edge instead, so all of it
+    // scrolls into view before the next card covers it.
+    const restTops = scards.map((c) => parseFloat(c.style.top));
+    function fitStack() {
+      scards.forEach((c, i) => {
+        const fitted = Math.min(restTops[i], innerHeight - c.offsetHeight - 8);
+        c.style.top = (innerWidth > 1000 ? fitted : restTops[i]) + "px";
+      });
+      stackPaint();
+    }
     function stackPaint() {
       stTick = false;
       let current = 0;
       scards.forEach((c, i) => {
         const r = c.getBoundingClientRect(),
           stickTop = parseFloat(c.style.top);
-        if (r.top <= stickTop + Math.min(r.height * 0.5, innerHeight * 0.35))
+        if (r.top <= restTops[i] + Math.min(r.height * 0.5, innerHeight * 0.35))
           current = i;
         const next = scards[i + 1];
         let cover = 0;
@@ -307,8 +317,8 @@ if (template) sectionRoot.append(template.content);
       },
       { passive: true },
     );
-    addEventListener("resize", stackPaint);
-    stackPaint();
+    addEventListener("resize", fitStack);
+    fitStack();
     ssteps.forEach((s, i) =>
       s.addEventListener("click", (e) => {
         e.preventDefault();
@@ -321,7 +331,7 @@ if (template) sectionRoot.append(template.content);
           stack.getBoundingClientRect().top +
           scrollY +
           off -
-          parseFloat(scards[i].style.top) +
+          restTops[i] +
           2;
         if (window.pageLenis) window.pageLenis.scrollTo(y);
         else scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
@@ -335,7 +345,7 @@ if (template) sectionRoot.append(template.content);
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeSheet();
     });
-    document.fonts.ready.then(stackPaint);
+    document.fonts.ready.then(fitStack);
   }
 })(sectionRoot);
 const jumpTo = (id) => {
