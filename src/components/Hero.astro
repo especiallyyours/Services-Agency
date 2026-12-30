@@ -1,136 +1,340 @@
 ---
 import slides from "../data/hero.json";
 import { serviceAreas } from "../data/catalog";
-if (!slides.length || slides.some(slide => !serviceAreas.some(area => area.id === slide.area))) {
-  throw new Error("hero.json needs at least one slide and a valid service area for every slide");
+if (
+  !slides.length ||
+  slides.some((slide) => !serviceAreas.some((area) => area.id === slide.area))
+) {
+  throw new Error(
+    "hero.json needs at least one slide and a valid service area for every slide",
+  );
 }
 ---
+
 <!-- Keep the existing anchor for the service browser. -->
-<section id="openBox" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" aria-label="Our services" aria-roledescription="carousel">
+<section
+  id="openBox"
+  tabindex="0"
+  aria-keyshortcuts="ArrowLeft ArrowRight"
+  aria-label="Our services"
+  aria-roledescription="carousel"
+>
   <div class="copy">
     <div class="messages" aria-live="off">
-      {slides.map((s,i) => (
-        <div class="message" aria-hidden={i!==0} data-service={s.area} data-cta={s.cta}>
+      {slides.map((s, i) => (
+        <div
+          class="message"
+          aria-hidden={i !== 0}
+          data-service={s.area}
+          data-cta={s.cta}
+        >
           <small>{s.tag}</small>
-          <h1>{s.title.split(" ").map((word,j)=><><span style={'--order:'+j}>{word}</span>{" "}</>)}<em>{s.accent.split(" ").map((word,j)=><><span style={'--order:'+(j+s.title.split(" ").length)}>{word}</span>{" "}</>)}</em></h1>
+          <h1>
+            {s.title.split(" ").map((word, j) => (
+              <>
+                <span style={"--order:" + j}>{word}</span>{" "}
+              </>
+            ))}
+            <em>
+              {s.accent.split(" ").map((word, j) => (
+                <>
+                  <span style={"--order:" + (j + s.title.split(" ").length)}>
+                    {word}
+                  </span>{" "}
+                </>
+              ))}
+            </em>
+          </h1>
           <p>{s.description}</p>
         </div>
       ))}
     </div>
-    <button class="explore" data-area={slides[0].area}><strong>{slides[0].cta}</strong> <span aria-hidden="true">↗</span></button>
+    <button class="explore" data-area={slides[0].area}>
+      <strong>{slides[0].cta}</strong> <span aria-hidden="true">↗</span>
+    </button>
   </div>
   <div class="visual">
     <div class="arch">
-      {slides.map((s,i) => <img src={s.image} alt="" fetchpriority={i===0?'high':'low'} class:list={[{active:i===0}]} />)}
+      {slides.map((s, i) => (
+        <picture>
+          <source media="(orientation: landscape)" srcset={s.landscape} />
+          <img
+            class:list={[{ active: i === 0 }]}
+            src={s.image}
+            alt=""
+            fetchpriority={i === 0 ? "high" : "low"}
+          />
+        </picture>
+      ))}
     </div>
   </div>
 </section>
 <script>
+  import { autoAdvance } from "../scripts/autoAdvance";
   const hero = document.querySelector<HTMLElement>("#openBox")!;
   const messages = [...hero.querySelectorAll<HTMLElement>(".message")];
-  const photos = [...hero.querySelectorAll("img")];
+  const photos = [...hero.querySelectorAll<HTMLImageElement>(".arch img")];
   const action = hero.querySelector<HTMLButtonElement>(".explore")!;
-  const arch = hero.querySelector<HTMLElement>(".arch")!;
+
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const ease = "cubic-bezier(.2,.75,.22,1)";
   let current = 0;
   let reveal: Animation | undefined;
   function show(index: number) {
-    schedule();
     reveal?.cancel();
     const previous = current;
     current = (index + messages.length) % messages.length;
+
     const active = messages[current];
-    messages.forEach((message,i) => message.setAttribute("aria-hidden", String(i !== current)));
+    messages.forEach((message, i) =>
+      message.setAttribute("aria-hidden", String(i !== current)),
+    );
     action.dataset.area = active.dataset.service!;
     action.querySelector("strong")!.textContent = active.dataset.cta!;
-    photos.forEach((photo,i) => {
-      photo.classList.toggle("active", i===current);
-      photo.classList.toggle("behind", i===previous && previous!==current && !reduced.matches);
+    photos.forEach((photo, i) => {
+      photo.classList.toggle("active", i === current);
+      photo.classList.toggle(
+        "behind",
+        i === previous && previous !== current && !reduced.matches,
+      );
     });
     if (reduced.matches) return;
-    reveal = photos[current].animate([
-      {clipPath:"circle(0% at 50% 100%)",scale:"1.14"},
-      {clipPath:"circle(120% at 50% 100%)",scale:"1"}
-    ],{duration:1080,easing:ease});
+    reveal = photos[current].animate(
+      [
+        { opacity: 0, scale: "1.035" },
+        { opacity: 1, scale: "1" },
+      ],
+      { duration: 1080, easing: ease },
+    );
     reveal.onfinish = () => photos[previous].classList.remove("behind");
   }
-  let timer: number | undefined;
-  let visible = false;
-  function schedule() {
-    clearTimeout(timer);
-    if (messages.length < 2 || !visible || document.hidden || reduced.matches ||
-        hero.matches(":focus-within") || action.matches(":hover")) return;
-    timer = window.setTimeout(() => {
-      show(current + 1);
-    }, 6000);
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    schedule();
-  }).observe(hero);
-  document.addEventListener("visibilitychange", schedule);
-  reduced.addEventListener("change", schedule);
-  hero.addEventListener("focusin", () => clearTimeout(timer));
-  hero.addEventListener("focusout", () => queueMicrotask(schedule));
-  action.addEventListener("mouseenter", schedule);
-  action.addEventListener("mouseleave", schedule);
-  hero.addEventListener("keydown", event => {
+  if (messages.length > 1) autoAdvance(hero, () => show(current + 1), action);
+  hero.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
     show(current + (event.key === "ArrowRight" ? 1 : -1));
   });
   let start: Touch | undefined;
-  arch.addEventListener("touchstart", e => { start = e.touches.length===1 ? e.touches[0] : undefined; },{passive:true});
-  arch.addEventListener("touchend", e => {
-    if (!start) return;
-    const dx = e.changedTouches[0].clientX - start.clientX;
-    const dy = e.changedTouches[0].clientY - start.clientY;
+  hero.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6)
+        show(current + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+  hero.addEventListener("touchcancel", () => {
     start = undefined;
-    if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.6) show(current + (dx<0?1:-1));
-  },{passive:true});
-  arch.addEventListener("touchcancel",()=>{start=undefined});
+  });
+  const header = document.querySelector<HTMLElement>("#siteHeader")!;
+  function syncHeader() {
+    header.style.setProperty("--overlay-height", header.offsetHeight + "px");
+    hero.style.setProperty("--hh", header.offsetHeight + "px");
+    header.classList.toggle("over-photo", window.scrollY < 200);
+  }
+  syncHeader();
+  new ResizeObserver(syncHeader).observe(header);
+  new ResizeObserver(syncHeader).observe(hero);
+  window.addEventListener("scroll", syncHeader, { passive: true });
   show(0);
 </script>
 <style>
-  @font-face {font-family:StudioInter;src:url('/assets/inter.woff2');font-weight:100 900}
-  #openBox {background:white;color:#1b1919;padding:clamp(22px,5svh,62px) 4vw clamp(22px,5svh,62px) max(6vw,(100vw - 1320px)/2);display:grid;grid-template-columns:49% 47%;gap:4%;align-items:center;font-family:StudioInter,sans-serif}
-  .messages {display:grid}
-  .message {grid-area:1/1;align-self:end}
-  .message[aria-hidden=true] {visibility:hidden}
-  small {display:flex;align-items:center;gap:10px;font:650 14px StudioInter;color:#ce1b25;letter-spacing:.04em;margin-bottom:20px}
-  small:before {content:"";background:currentColor;width:8px;height:8px;border-radius:50%}
-  h1 {font:700 clamp(40px,min(5.1vw,9.5svh),86px)/1.02 StudioInter;letter-spacing:-.07em;text-wrap:balance}
-  h1 span {display:inline-block;color:inherit}
-  em {color:#d82026;font-style:normal}
-  p {color:#383636;font:400 clamp(17px,min(1.4vw,2.6svh),22px)/1.55 StudioInter;max-width:49ch;margin:24px 0 32px}
-  button {font:650 15px StudioInter;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
-  button:hover {text-decoration:none;background:#1b1919;color:white}
-  .explore {background:#ce1b25;color:white;padding:16px 25px;gap:22px}
-  .explore strong {font:inherit}
-  .explore span {font:21px Arial}
-  .visual {position:relative;height:clamp(360px,min(72svh, max(460px,44vw)),720px);max-width:640px;width:100%;justify-self:center}
-  .arch {position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 0 0;touch-action:pan-y pinch-zoom;background:#eee}
-  img {position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 46%;visibility:hidden}
-  img[src$="hero-development.jpg"] {object-position:right 28%}
-  img[src$="hero-design.jpg"] {object-position:left 56%}
-  img[src$="hero-marketing.jpg"] {object-position:center 40%}
-  img.active {visibility:visible;z-index:1}
-  img.behind {visibility:visible}
-  @media(max-width:740px){
-    #openBox {display:block;padding:28px 6vw 24px}
-    .visual {height:min(92vw,560px);margin-top:28px}
-    h1 {font-size:clamp(35px,10vw,62px)}
-    small {font-size:12px;margin-bottom:16px}
-    p {font-size:16px;margin:18px 0 24px}
+  @font-face {
+    font-family: StudioInter;
+    src: url("/assets/inter.woff2");
+    font-weight: 100 900;
   }
-  @media(prefers-reduced-motion:no-preference){
-    .active {animation:drift 18s ease-in-out infinite alternate}
-    .message[aria-hidden=false] small,.message[aria-hidden=false] p,.message[aria-hidden=false] h1 span {animation:lift .65s cubic-bezier(.2,.75,.22,1) backwards}
-    .message[aria-hidden=false] h1 span {animation-delay:calc(.07s + var(--order)*.052s)}
-    .message[aria-hidden=false] p {animation-delay:.28s}
-    .explore {animation:lift .55s .4s backwards}
+  #openBox {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: calc(var(--hh, 68px) + 55px) max(6vw, (100vw - 1400px)/2) 88px;
+    background: #151719;
+    color: white;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    font-family: StudioInter, sans-serif;
   }
-  @keyframes lift {from{opacity:0;transform:translateY(15px)}}
-  @keyframes drift {to{transform:scale(1.035)}}
+  .visual,
+  .arch,
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .visual {
+    z-index: -2;
+  }
+  img {
+    object-fit: cover;
+    visibility: hidden;
+  }
+  img.active {
+    visibility: visible;
+    z-index: 1;
+  }
+  img.behind {
+    visibility: visible;
+  }
+  #openBox:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        #080d15f5,
+        #0b101bc9 32%,
+        #10101836 73%,
+        #10101815
+      ),
+      linear-gradient(0deg, #1115, transparent 35%);
+  }
+  .copy {
+    width: min(54%, 790px);
+  }
+  .message[aria-hidden="true"] {
+    display: none;
+  }
+  small {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 750 14px Urbanist;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  small:before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5757;
+  }
+  h1 {
+    font: 700 clamp(50px, min(5.9vw, 10.8svh), 105px)/1.025 StudioInter;
+    letter-spacing: -0.067em;
+    text-wrap: balance;
+  }
+  h1 span {
+    display: inline-block;
+    color: inherit;
+  }
+  em {
+    color: #ff8782;
+    font-style: normal;
+  }
+  p {
+    color: white;
+    font: 400 clamp(17px, 1.4vw, 21px)/1.55 StudioInter;
+    max-width: 46ch;
+    margin: 24px 0 30px;
+  }
+  .explore {
+    font: 650 15px StudioInter;
+    display: inline-flex;
+    align-items: center;
+    background: #ce1b25;
+    color: white;
+    padding: 16px 25px;
+    gap: 22px;
+    border-radius: 7px;
+  }
+  .explore:hover {
+    background: #b42025;
+    text-decoration: none;
+  }
+  .explore strong {
+    font: inherit;
+  }
+  .explore span {
+    font: 21px Arial;
+  }
+  @media (min-width: 741px) {
+    #openBox:has([data-service="2"][aria-hidden="false"]) {
+      justify-content: flex-end;
+    }
+    #openBox:has([data-service="2"][aria-hidden="false"]):before {
+      transform: scaleX(-1);
+    }
+  }
+  @media (orientation: landscape) and (min-width: 901px) {
+    #openBox:has([data-service="2"][aria-hidden="false"]) .copy {
+      width: 44%;
+    }
+    #openBox:has([data-service="2"][aria-hidden="false"]) h1 {
+      font-size: clamp(48px, min(5vw, 9svh), 92px);
+    }
+  }
+  @media (max-width: 900px) {
+    .copy {
+      width: 70%;
+    }
+  }
+  @media (max-width: 740px) {
+    #openBox {
+      padding: 128px 6vw 86px;
+      align-items: flex-end;
+    }
+    #openBox:before {
+      background: linear-gradient(
+        0deg,
+        #090b11fa 4%,
+        #070910df 35%,
+        #08091196 60%,
+        #05060a11 94%
+      );
+    }
+    .copy {
+      width: 100%;
+    }
+    h1 {
+      font-size: clamp(34px, min(10.7vw, 6.9svh), 58px);
+      line-height: 1.04;
+    }
+    p {
+      font-size: clamp(15px, 2svh, 18px);
+      margin: 16px 0 20px;
+      line-height: 1.45;
+    }
+    small {
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .message[aria-hidden="false"] small,
+    .message[aria-hidden="false"] p,
+    .message[aria-hidden="false"] h1 span {
+      animation: lift 0.65s cubic-bezier(0.2, 0.75, 0.22, 1) backwards;
+    }
+    .message[aria-hidden="false"] h1 span {
+      animation-delay: calc(0.07s + var(--order) * 0.052s);
+    }
+    .message[aria-hidden="false"] p {
+      animation-delay: 0.28s;
+    }
+  }
+  @keyframes lift {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+  }
 </style>
