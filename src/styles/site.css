@@ -1793,3 +1793,20 @@ summary {
   #siteHeader.wrap { gap: 5px; }
   #siteHeader.wrap .logo img { width: 90px; }
 }
+
+
+#siteHeader.wrap {height:68px;padding-inline:max(8%, (100% - 1240px)/2)}
+#siteHeader.wrap .logo img {width:116px}
+@media(max-width:1000px){
+  #siteHeader.wrap {height:60px;padding-inline:5%}
+  #siteHeader.wrap .logo img {width:clamp(80px,24vw,100px)}
+}
+
+body:has(#openBox) #siteHeader.wrap{margin-bottom:calc(-1 * var(--overlay-height,68px));isolation:isolate}
+#siteHeader.wrap.over-photo{--header-bg:transparent;--header-fg:white;box-shadow:none}
+#siteHeader.wrap .logo img{background:transparent;box-shadow:none;filter:none}
+#siteHeader.over-photo #bar{background:white}
+#siteHeader.over-photo .menu{color:white}
+#siteHeader.wrap:before{content:"";position:absolute;inset:0 0 -44px;pointer-events:none;z-index:-1;background:linear-gradient(#000a,#0006 55%,transparent);opacity:0}
+#siteHeader.wrap.over-photo:before{opacity:1}
+@media(prefers-reduced-motion:no-preference){#siteHeader.wrap,#siteHeader.wrap:before{transition:background-color .23s,opacity .23s,filter .23s,color .23s}}

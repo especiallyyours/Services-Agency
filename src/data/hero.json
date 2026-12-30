@@ -6,7 +6,8 @@
     "accent": "real work.",
     "image": "/assets/hero-development.jpg",
     "description": "From a first prototype to a custom web application, our designers and developers build around your team’s day-to-day needs.",
-    "cta": "See what we build"
+    "cta": "See what we build",
+    "landscape": "/assets/hero-development-wide.jpg"
   },
   {
     "area": 4,
@@ -15,7 +16,8 @@
     "accent": "Act on it.",
     "image": "/assets/hero-analytics.jpg",
     "description": "Connect scattered reports, track performance in one place and automate the tasks that slow your team down.",
-    "cta": "See what we build"
+    "cta": "See what we build",
+    "landscape": "/assets/hero-analytics-wide.jpg"
   },
   {
     "area": 2,
@@ -24,7 +26,8 @@
     "accent": "distinct look.",
     "image": "/assets/hero-design.jpg",
     "description": "From your logo to your website and product visuals, our designers help customers recognise your brand.",
-    "cta": "See what we build"
+    "cta": "See what we build",
+    "landscape": "/assets/hero-design-wide.jpg"
   },
   {
     "area": 3,
@@ -33,6 +36,7 @@
     "accent": "who matter.",
     "image": "/assets/hero-marketing.jpg",
     "description": "We plan social content, manage search and social ads, and track which campaigns bring in enquiries.",
-    "cta": "See what we build"
+    "cta": "See what we build",
+    "landscape": "/assets/hero-marketing-wide.jpg"
   }
 ]

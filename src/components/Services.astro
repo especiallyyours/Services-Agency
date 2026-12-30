@@ -1,281 +1,266 @@
 ---
 import { serviceAreas, services } from "../data/catalog";
+const areas = [1, 2, 3, 4, 0, 5, 6].map((id) =>
+  serviceAreas.find((a) => a.id === id)!,
+);
 ---
 
 <section id="services" aria-labelledby="serviceHeading">
   <div class="compact">
-    <h2 id="serviceHeading">
-      Explore our <em>services.</em>
-    </h2>
-    <div class="browser">
-      <div class="categories" role="group" aria-label="Service categories">
-        {serviceAreas.map(({ id, label, short, icon }) => (
-          <button
-            data-area={id}
-            aria-controls={"area-" + id}
-            aria-label={label}
-          >
+    <div class="rail-heading">
+      <h2 id="serviceHeading">
+        Explore our <em>services.</em>
+      </h2>
+      <div class="arrows">
+        {["Previous services", "Next services"].map((name, i) => (
+          <button aria-label={name} aria-controls="serviceRail">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={icon} />
+              <path d={i ? "M4 12h16m-7-7 7 7-7 7" : "M20 12H4m7-7-7 7 7 7"} />
             </svg>
-            <span class="long-label">{label}</span>
-            <span class="short-label">{short}</span>
           </button>
         ))}
       </div>
-      <div class="results">
-        {serviceAreas.map(({ id, label }) => (
-          <article
-            id={"area-" + id}
-            data-panel={id}
-            aria-labelledby={"heading-" + id}
-          >
-            <h3 id={"heading-" + id}>{label}</h3>
-            {services[id].scope.map(([name, description]) => (
-              <details name={"tasks-" + id}>
-                <summary>{name}</summary>
-                <p>{description}</p>
-                <a
-                  href={
-                    "mailto:enquiry@rulasinformatics.com?subject=" +
-                    encodeURIComponent("Enquiry about " + name)
-                  }
-                >
-                  Ask about this service ↗
-                </a>
-              </details>
-            ))}
+    </div>
+    <div
+      id="serviceRail"
+      tabindex="0"
+      role="region"
+      aria-label="Browse service categories"
+      data-lenis-prevent-horizontal
+    >
+      {areas.map(({ id, icon }) => {
+        const s = services[id];
+        return (
+          <article id={"area-" + id} data-area={id}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            <h3>{id === 1 ? "Web development" : s.title}</h3>
+            <ul>
+              {s.scope.slice(0, 3).map(([name]) => (
+                <li>{name}</li>
+              ))}
+            </ul>
             <button
               class="overview"
-              data-sheet={String(id + 1).padStart(2, "0")}
               aria-haspopup="dialog"
+              data-sheet={String(id + 1).padStart(2, "0")}
+              aria-label={"View " + s.title + " services"}
             >
-              View category overview ↗
+              View {s.scope.length} services <span aria-hidden="true">↗</span>
             </button>
           </article>
-        ))}
-      </div>
+        );
+      })}
+    </div>
+    <div class="track" aria-hidden="true">
+      <div></div>
     </div>
   </div>
 </section>
 <style is:inline>
   #services {
     background: #fafafa;
-    color: #111;
-    padding: clamp(32px, 3vw, 48px) 5vw 24px;
+    color: #171717;
+    padding: clamp(34px, 4vw, 60px) 6% 32px;
     font:
-      450 16px/1.45 Inter,
+      450 15px/1.5 Inter,
       sans-serif;
+  }
+  #services * {
+    box-sizing: border-box;
   }
   #services .compact {
     max-width: 1200px;
     margin: auto;
   }
-  #services h2 {
-    font: 780 clamp(34px, 3.3vw, 52px)/1.06 Urbanist;
-    letter-spacing: -0.045em;
-    margin: 0 0 26px;
-  }
-  #services h2 em {
-    font: italic 1.02em Georgia;
-    letter-spacing: -0.055em;
-    color: var(--brand-red-deep);
-  }
-  #services .browser {
-    display: grid;
-    grid-template-columns: minmax(230px, 28%) minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-  }
-  .categories {
-    display: grid;
-    gap: 4px;
-  }
-  .categories button {
+  #services .rail-heading,
+  #services .arrows {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    text-align: left;
-    font: 650 18px/1.2 Urbanist;
-    border-radius: 12px;
-    min-height: 48px;
-    cursor: pointer;
+    gap: 10px;
+    justify-content: space-between;
   }
-  .categories button:hover {
-    background: #eee;
+  #services h2 {
+    font: 780 clamp(33px, 3.3vw, 52px)/1.06 Urbanist;
+    letter-spacing: -0.045em;
+    margin: 0;
   }
-  .categories button[aria-pressed="true"] {
-    color: white;
-    background: var(--brand-red-deep);
+  #services em {
+    font: italic 400 1em Georgia;
+    color: #b42025;
   }
-  .categories svg {
-    width: 22px;
-    height: 22px;
-    margin: 5px;
-    stroke: var(--brand-red-deep);
-    stroke-width: 1.8;
+  #services svg {
+    width: 29px;
+    height: 29px;
     fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
-    flex-shrink: 0;
+    color: #b42025;
   }
-  .categories [aria-pressed="true"] svg {
-    stroke: white;
+  #services button {
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    font: 650 14px Inter;
+    color: #b42025;
+    border: 0;
   }
-  .categories button:after {
-    content: "↗";
-    margin-left: auto;
-    opacity: 0;
-  }
-  .categories button[aria-pressed="true"]:after {
-    opacity: 1;
-  }
-  .short-label {
-    display: none;
-  }
-  #services .results {
-    position: relative;
+  #services .arrows button {
+    border: 1px solid #ccc;
+    color: #222;
     display: grid;
-    min-width: 0;
-    overflow-anchor: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: white;
   }
-  #services .service-measure {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
-    overflow: hidden;
+  #services .arrows svg {
+    width: 21px;
+    height: 21px;
+    color: inherit;
   }
-  #services .service-measure article {
-    animation: none;
+  #services .arrows button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  #services .arrows button:hover:enabled {
+    background: #b42025;
+    color: white;
+    border-color: #b42025;
+  }
+  #serviceRail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 40px) / 3);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 6px 0;
+    margin: 21px 0 15px;
+  }
+  #serviceRail::-webkit-scrollbar {
+    display: none;
   }
   #services article {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 20px 28px 10px;
+    scroll-snap-align: start;
+    min-width: 0;
     background: white;
-    border: 1px solid #dedede;
-    border-radius: 18px;
+    border: 1px solid #e1e0df;
+    border-radius: 16px;
+    padding: 26px 26px 16px;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
   }
-  #services article[hidden] {
-    display: none;
+  #services article:is(:hover, :focus-within, .selected) {
+    border-color: #b42025;
+    background: #fffafa;
   }
   #services h3 {
-    font: 750 clamp(26px, 2.3vw, 38px)/1.12 Urbanist;
-    letter-spacing: -0.035em;
-    margin: 0 0 15px;
+    font: 750 clamp(20px, 1.75vw, 25px)/1.15 Urbanist;
+    letter-spacing: -0.03em;
+    margin: 18px 0 14px;
   }
-  #services details {
-    flex: 1 0 auto;
-    border-top: 1px solid #ddd;
-  }
-  #services details:not([open]) summary { height: 100%; }
-  #services .overview {align-self: flex-start;}
-  #services summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    font:
-      550 16px/1.35 Inter,
-      sans-serif;
-    padding: 8px 0;
-    min-height: 44px;
-    letter-spacing: -0.015em;
+  #services ul {
     list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    color: #4d4948;
+    font-size: 14px;
   }
-  #services summary::-webkit-details-marker {
-    display: none;
+  #services li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-block: 6px;
   }
-  #services summary:after {
-    content: "+";
-    color: var(--brand-red-deep);
-    font-size: 20px;
+  #services li:before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex: none;
+    align-self: flex-start;
+    margin-top: 8px;
+    background: #b42025;
+    border-radius: 50%;
   }
-  #services details[open] summary:after {
-    content: "−";
-  }
-  #services details[open] summary,
-  #services summary:hover {
-    color: var(--brand-red-deep);
-  }
-  #services details[open] {flex-grow:0;}
-  #services details p {
-    font-size: 15px;
-    line-height: 1.55;
-    color: #505050;
-    margin-bottom: 0;
-  }
-  #services a,
-  .overview {
-    display: inline-flex;
+  #services .overview {
+    margin-top: auto;
+    border-top: 1px solid #e8e5e4;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    min-height: 44px;
-    color: var(--brand-red-deep);
-    font:
-      650 15px Inter,
-      sans-serif;
-    cursor: pointer;
+    padding-top: 10px;
+    min-height: 48px;
+  }
+  #services .overview span {
+    font: 21px Arial;
+  }
+  #services .overview:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
   }
   #services :focus-visible {
-    outline: 3px solid #111;
-    outline-offset: 3px;
+    outline: 2px solid #b42025;
+    outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    #services article {
-      animation: areaIn 0.25s ease-out;
-    }
-    @keyframes areaIn {
-      from {
-        opacity: 0.45;
-        translate: 0 6px;
-      }
+  #services .track {
+    height: 3px;
+    background: #e5e3e2;
+    border-radius: 4px;
+  }
+  #services .track div {
+    background: #b42025;
+    height: 100%;
+    border-radius: inherit;
+  }
+  @media (max-width: 1050px) {
+    #serviceRail {
+      grid-auto-columns: calc((100% - 16px) / 2);
+      gap: 16px;
     }
   }
-  @media (max-width: 840px) {
+  @media (max-width: 700px) {
     #services {
-      padding: 28px 5vw 18px;
+      padding: 30px 5% 24px;
     }
     #services h2 {
-      font-size: 32px;
-      margin-bottom: 18px;
+      font-size: clamp(24px, 6.7vw, 32px);
     }
-    #services .browser {
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-    }
-    .categories .long-label,
-    .categories svg,
-    .categories button:after {
-      display: none;
-    }
-    .categories .short-label {
-      display: inline;
-    }
-    .categories button {
-      border-radius: 30px;
-      border: 1px solid #ddd;
-      padding: 9px;
-      font:
-        550 13px Inter,
-        sans-serif;
-      min-height: 44px;
+    #services .arrows {
+      gap: 4px;
     }
     #services article {
-      padding: 16px 16px 6px;
+      padding: 21px 18px 10px;
+    }
+    #serviceRail {
+      grid-auto-columns: 89%;
+      gap: 12px;
+      margin: 14px 0 10px;
     }
     #services h3 {
-      font-size: 24px;
+      font-size: 21px;
+      margin: 14px 0 8px;
     }
-    #services summary {
-      font-size: 15px;
+    #services ul {
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #services article {
+      transition: none;
     }
   }
 </style>

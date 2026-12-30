@@ -13,14 +13,14 @@ Open http://localhost:4321 and keep the terminal open. Saving changes in src upd
 
 ## Editing homepage slides
 
-Edit src/data/hero.json in display order. Each slide has a tag, title, red accent, description, image, button label (cta) and destination (area). Use an area ID from src/data/catalog.ts. Add images under public/assets and reference them as /assets/filename.jpg. Keep at least one slide. Check the result on mobile and desktop before merging.
+Edit src/data/hero.json in display order. Each slide has a tag, title, accent, description, portrait (image), wide photo (landscape), button label (cta) and destination (area). Use an area ID from src/data/catalog.ts. Add images under public/assets and reference them as /assets/filename.jpg. Keep at least one slide. Check the result on mobile and desktop before merging.
 
 ## Project map
 
 - src/pages/index.astro assembles the homepage.
 - src/components contains the header, desktop and mobile hero, platforms, services, work options, testimonials, contact, footer and panels.
 - src/data contains service detail text, icons and testimonials. The Studio hero and compact service browser share service IDs. Keep IDs aligned with services.json and navigation.json.
-- src/scripts/hero.ts binds category selection and stable service-panel sizing. Hero.astro handles the Arch Reveal animation. site.js retains the prototype's navigation, dialogs, Lenis and sticky card interactions.
+- src/scripts/hero.ts controls the service carousel. Hero.astro handles the Cinematic banner. Both advance every three seconds when visible unless paused by interaction or reduced motion. site.js retains the prototype's navigation, dialogs, Lenis and sticky card interactions.
 - src/styles/site.css uses Tailwind utilities without a global reset. The original compiled Tailwind rules in sections.css are isolated in a shadow root to preserve the approved layout. Add new utility classes in the light DOM separately from that stylesheet.
 - public/assets contains the locally hosted fonts and images.
 
