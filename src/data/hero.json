@@ -1,6 +1,6 @@
 [
   {
-    "area": 1,
+    "href": "/services/technology#it-services-software-development",
     "tag": "Web development",
     "title": "Digital products built for",
     "accent": "real work.",
@@ -10,7 +10,7 @@
     "landscape": "/assets/hero-development-wide.jpg"
   },
   {
-    "area": 4,
+    "href": "/services/technology#business-intelligence-analytics",
     "tag": "Data & analytics",
     "title": "Make sense of data.",
     "accent": "Act on it.",
@@ -20,7 +20,8 @@
     "landscape": "/assets/hero-analytics-wide.jpg"
   },
   {
-    "area": 2,
+    "href": "/services/marketing-commerce#design-branding-creative-services",
+    "flip": true,
     "tag": "Design & creative",
     "title": "Give your brand a",
     "accent": "distinct look.",
@@ -30,7 +31,7 @@
     "landscape": "/assets/hero-design-wide.jpg"
   },
   {
-    "area": 3,
+    "href": "/services/marketing-commerce#sales-marketing-advertising",
     "tag": "Digital marketing",
     "title": "Reach the people",
     "accent": "who matter.",
