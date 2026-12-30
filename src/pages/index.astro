@@ -24,11 +24,34 @@ import sectionsCss from "../styles/sections.css?raw"
 <title>Rulas Informatics | Ecommerce services</title>
 <meta name="description" content="E-commerce management, development, design, marketing, data, AI and support services from Rulas Informatics."/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
+<!-- Hold the first screen until its fonts and photo are ready, then fade it in as one. -->
+<script is:inline>document.documentElement.classList.add("intro-wait")</script>
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    #openBox .visual, #openBox .copy { transition: opacity .6s ease; }
+    html.intro-wait :is(#openBox .visual, #openBox .copy, #siteHeader) { opacity: 0; }
+    html.intro-wait :is(#openBox, #siteHeader) * { animation-play-state: paused !important; }
+  }
+</style>
 </head>
 <body>
-<Header/>
+<Header overPhoto/>
+<!-- Without scripts the header cannot turn white on scroll, so let it scroll away. -->
+<noscript><style>#siteHeader.wrap{position:relative}</style></noscript>
 <main id="pageStart">
-<Hero/><Platforms/>
+<Hero/>
+<script is:inline>
+  (() => {
+    const show = () => document.documentElement.classList.remove("intro-wait");
+    const photo = document.querySelector("#openBox img.active");
+    Promise.all([
+      photo.decode(),
+      ...["700 1em StudioInter", "400 1em StudioInter", "700 1em Urbanist"].map((font) => document.fonts.load(font)),
+    ]).then(show, show);
+    // Never keep a slow connection waiting.
+    setTimeout(show, 2500);
+  })();
+</script><Platforms/>
 <div id="business">
 <div id="originalSections">
 <template shadowrootmode="open">

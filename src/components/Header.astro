@@ -1,8 +1,10 @@
 ---
 import data from "../data/navigation.json";
 const categories = data as [string, [string,string,number][]][];
+// Pages that open on a photo render the header transparent from the first paint.
+const { overPhoto = false } = Astro.props;
 ---
-<header class="wrap" id="siteHeader"><a class="logo" href="#" aria-label="Rulas Informatics home"><img src="/assets/rulas-logo.png" width="480" height="179" alt=""/></a>  <nav aria-label="Main navigation">
+<header class:list={["wrap", { "over-photo": overPhoto }]} id="siteHeader"><a class="logo" href="#" aria-label="Rulas Informatics home"><img src="/assets/rulas-logo.png" width="480" height="179" alt=""/></a>  <nav aria-label="Main navigation">
     <a href="#">Home</a>
     <button id="svc" aria-controls="mega" aria-expanded="false">
       Services
@@ -12,14 +14,10 @@ const categories = data as [string, [string,string,number][]][];
     <button onclick="reviews()">Testimonials</button>
     <i id="bar" aria-hidden="true"></i>
   </nav>
-  <a class="phone" href="tel:+914029329474">
-    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.2 2.1a15 15 0 0 0 6.1 6.1L16 14l5 2v3q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>
-    +91 40 2932 9474
+  <a class="gold" href="/contact">
+    <span class="label">Talk to us</span>
+    <span class="talk-go" aria-hidden="true">→</span>
   </a>
-  <button class="gold" onclick="quote()" aria-haspopup="dialog">
-    <span class="restLabel">Talk to us</span>
-    <span class="hoverLabel" aria-hidden="true">Talk to us →</span>
-  </button>
   <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
     <span aria-hidden="true"></span>
   </button>
@@ -28,7 +26,6 @@ const categories = data as [string, [string,string,number][]][];
     <a href="#projects">Ways to work</a>
     <a href="#testimonials">Testimonials</a>
     <a href="#faq">FAQ</a>
-    <a class="mobile-call" href="tel:+914029329474">+91 40 2932 9474</a>
   </nav>
   <div id="mega" data-lenis-prevent inert role="region" aria-label="Services">
     <div class="tree">
@@ -65,7 +62,7 @@ const categories = data as [string, [string,string,number][]][];
   #siteHeader nav > :is(a,button) { font-weight: 650; letter-spacing: -.015em }
   #siteHeader #bar { left: 0; pointer-events: none }
   #siteHeader :focus-visible { outline: 3px solid var(--brand-red-deep); outline-offset: -3px; border-radius: 8px }
-  #siteHeader .gold, #siteHeader .phone {
+  #siteHeader .gold {
     align-items: center; justify-content: center; gap: 8px; white-space: nowrap; min-height: 46px;
   }
   #siteHeader .gold {
@@ -75,7 +72,6 @@ const categories = data as [string, [string,string,number][]][];
   #siteHeader .gold:hover { color: var(--brand-white); background: var(--ink-4); box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-96) 8%, transparent) }
   #siteHeader .gold svg { transition: transform .22s }
   #siteHeader .gold:hover svg { transform: translateX(3px) }
-  @media(min-width:1231px){ #siteHeader .phone { display: inline-flex } }
   @media(max-width:1000px){
     #siteHeader {gap: 8px}
     #siteHeader .gold { margin-left:auto; min-height:44px; font-size:14px; padding:0 14px; gap:6px }
@@ -98,29 +94,17 @@ const categories = data as [string, [string,string,number][]][];
   border-color: var(--ink-18);
   padding: 0 30px;
 }
-#siteHeader .restLabel,
-#siteHeader .hoverLabel {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  justify-content: center;
-  transition: 0.3s;
+#siteHeader .label, #siteHeader .talk-go {
+  position: relative;
+  transition: transform .3s ease, opacity .3s ease;
 }
-#siteHeader .hoverLabel {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: translateX(32px);
-  color: var(--brand-white);
+#siteHeader .talk-go { position: absolute; right: 14px; opacity: 0; transform: translateX(-6px); }
+@media (hover: hover) {
+  #siteHeader .gold:hover .label { transform: translateX(-7px); }
+  #siteHeader .gold:hover .talk-go { opacity: 1; transform: none; }
 }
-#siteHeader .gold:is(:hover, :focus-visible) .restLabel {
-  transform: translateX(38px);
-  color: transparent;
-}
-#siteHeader .gold:is(:hover, :focus-visible) .hoverLabel {
-  opacity: 1;
-  transform: none;
-}
+#siteHeader .gold:focus-visible .label { transform: translateX(-7px); }
+#siteHeader .gold:focus-visible .talk-go { opacity: 1; transform: none; }
 #siteHeader #mega {
   width:min(980px,100% - 32px);left:clamp(16px,var(--menu-x,25%),100% - 996px);
   border:1px solid var(--ink-11);border-radius:20px;padding:0;
@@ -178,8 +162,8 @@ const categories = data as [string, [string,string,number][]][];
  content:"";position:absolute;inset:0;background:var(--brand-black);
  clip-path:circle(0 at 20% 50%);transition:clip-path .38s;
 }
-#siteHeader .restLabel {position:relative}
-#siteHeader .gold:is(:hover,:focus-visible)::before {clip-path:circle(110% at 20% 50%)}
+@media (hover: hover) { #siteHeader .gold:hover::before {clip-path:circle(110% at 20% 50%)} }
+#siteHeader .gold:focus-visible::before {clip-path:circle(110% at 20% 50%)}
 @media(max-width:1000px){
  #siteHeader .gold{padding:0 14px;font-size:13px;min-height:38px}
   #siteHeader .menu span,
@@ -244,7 +228,6 @@ const categories = data as [string, [string,string,number][]][];
     border-top:1px solid color-mix(in srgb,currentColor 20%, transparent);
   }
   #siteHeader #mobileNav a::after {content:'↗';font-size:20px}
-  #siteHeader #mobileNav .mobile-call {font-size:15px}
 }
 @media(max-width:360px){#siteHeader .gold{padding-inline:10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){

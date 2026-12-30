@@ -44,9 +44,9 @@ function directory() {
 function quote(t = "Ecommerce services") {
   show(
     "Contact Rulas Informatics",
-    '<p>Tell us about your store, what you need and your timeline.</p><a class=gold href="mailto:enquiry@rulasinformatics.com?subject=' +
+    '<p>Tell us about your store, what you need and your timeline.</p><a class=gold href="mailto:info@rulasinformatics.com?subject=' +
       encodeURIComponent("Quote request — " + t) +
-      '">Email Rulas Informatics →</a><a href="tel:+914029329474">Call +91 40 2932 9474</a>',
+      '">Email Rulas Informatics →</a>',
   );
 }
 function ways() {
@@ -64,6 +64,11 @@ function line(el) {
   bar.style.transform = "translateX(" + el.offsetLeft + "px)";
 }
 function reset() {
+  if (!sectionRoot) {
+    if (!mega.inert) return line(svc);
+    bar.style.width = "0px";
+    return;
+  }
   line(
     !mega.inert
       ? svc
@@ -166,11 +171,12 @@ gsap.matchMedia().add("(prefers-reduced-motion:no-preference)", () => {
 });
 // Use the pre-rendered sections, with a fallback for older browsers.
 const host = document.getElementById("originalSections");
-const sectionRoot = host.shadowRoot || host.attachShadow({ mode: "open" });
-const template = host.querySelector("template");
+const sectionRoot =
+  host && (host.shadowRoot || host.attachShadow({ mode: "open" }));
+const template = host?.querySelector("template");
 if (template) sectionRoot.append(template.content);
 ((root) => {
-  {
+  if (root) {
     const DATA = Object.fromEntries(
         services.map((service, i) => [String(i + 1).padStart(2, "0"), service]),
       ),
@@ -217,7 +223,7 @@ if (template) sectionRoot.append(template.content);
         ul.appendChild(li);
       });
       root.getElementById("shCta").href =
-        "mailto:enquiry@rulasinformatics.com?subject=" +
+        "mailto:info@rulasinformatics.com?subject=" +
         encodeURIComponent("Enquiry: " + d.title);
       icons();
       toggle(false);
@@ -335,7 +341,9 @@ if (template) sectionRoot.append(template.content);
 const jumpTo = (id) => {
   if ($("dialog").open) $("dialog").close();
   toggle(false);
-  const el = sectionRoot.getElementById(id) || document.getElementById(id);
+  const el = sectionRoot?.getElementById(id) || document.getElementById(id);
+  // Sections that only exist on the homepage.
+  if (!el) return location.assign("/#" + id);
   el.tabIndex = -1;
   el.focus({ preventScroll: true });
   const y = el.getBoundingClientRect().top + scrollY - $("header").offsetHeight;
@@ -350,11 +358,17 @@ document.querySelectorAll('a[href^="#"]').forEach(
   (a) =>
     (a.onclick = (e) => {
       e.preventDefault();
+      if (!a.hash && !sectionRoot) return location.assign("/");
       jumpTo(a.hash.slice(1) || "pageStart");
     }),
 );
 
-bindServiceBrowser(sectionRoot, jumpTo);
+if (sectionRoot) {
+  bindServiceBrowser(sectionRoot, jumpTo);
+  // Arriving from another page: these sections live in the shadow root.
+  const id = location.hash.slice(1);
+  if (id) addEventListener("load", () => document.fonts.ready.then(() => jumpTo(id)));
+}
 
 const stories = $("#stories");
 function reveal(el) {
@@ -374,9 +388,11 @@ function checkStories() {
   $("#next").disabled =
     stories.scrollLeft + stories.clientWidth >= stories.scrollWidth - 2;
 }
-stories.onscroll = checkStories;
-new ResizeObserver(checkStories).observe(stories);
-["prev", "next"].forEach(
+if (stories) {
+  stories.onscroll = checkStories;
+  new ResizeObserver(checkStories).observe(stories);
+}
+(stories ? ["prev", "next"] : []).forEach(
   (id, i) =>
     ($("#" + id).onclick = () =>
       stories.scrollBy({
