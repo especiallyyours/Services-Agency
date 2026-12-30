@@ -1521,18 +1521,23 @@ html:has(dialog[open]) {
   margin-bottom: 3px;
 }
 #business #contact {
-  padding: clamp(34px, 5vw, 70px);
-  border-radius: 30px;
+  --fade: linear-gradient(to right, #000 0%, transparent 100%);
+  margin-block: var(--section-space);
   color: white;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--ink-96) 98%, transparent) 15%, color-mix(in srgb, var(--ink-96) 81%, transparent) 50%, color-mix(in srgb, var(--ink-96) 8%, transparent) 85%),
-    url(/assets/contact.jpg) center/cover;
+  background: var(--fade), url(/assets/cta-desktop.png) center / cover;
+}
+#business #contact .inside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(410px, 37.5vw, 650px);
+  padding-block: clamp(40px, 5vw, 72px);
 }
 #contact h2 {
-  max-width: 560px;
+  max-width: min(560px, 48%);
 }
 #business #contact p {
-  max-width: 430px;
+  max-width: min(430px, 47%);
   color: var(--ink-7);
 }
 .contactlinks {
@@ -1653,10 +1658,19 @@ html:has(dialog[open]) {
     font-size: 17px;
   }
   #business #contact {
-    padding: 30px 20px;
-    background-position: 65% center;
-    background-blend-mode: multiply;
-    background-color: var(--ink-62);
+    background:
+      var(--fade),
+      linear-gradient(transparent 39%, #000b 67%, #000 100%) top / 100% 112vw no-repeat,
+      url(/assets/cta-mobile.png) center -13vw / 100% auto no-repeat #000;
+  }
+  #business #contact .inside {
+    min-height: clamp(510px, 125vw, 650px);
+    justify-content: flex-end;
+    padding-block: 32px;
+  }
+  #contact h2,
+  #business #contact p {
+    max-width: 430px;
   }
   .contactlinks a {
     width: 100%;
