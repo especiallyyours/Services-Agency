@@ -1,0 +1,637 @@
+[
+ {
+  "slug": "technology",
+  "label": "Technology",
+  "title": "Technology & Digital Transformation",
+  "categories": [
+   {
+    "slug": "it-services-software-development",
+    "title": "IT Services & Software Development",
+    "services": [
+     "Custom Software Development",
+     "Enterprise Software Development",
+     "Web Application Development",
+     "Mobile App Development",
+     "SaaS Product Development",
+     "API Development & Integration",
+     "Software Modernization",
+     "Legacy System Modernization",
+     "Software Testing & QA",
+     "DevOps Services",
+     "IT Infrastructure Management",
+     "Managed IT Services",
+     "IT Consulting",
+     "Technical Support",
+     "IT Outsourcing",
+     "Offshore Development",
+     "Dedicated Development Teams",
+     "Cloud Application Development",
+     "Microservices Architecture",
+     "System Integration"
+    ]
+   },
+   {
+    "slug": "artificial-intelligence-automation-data",
+    "title": "Artificial Intelligence, Automation & Data",
+    "services": [
+     "Artificial Intelligence Solutions",
+     "Generative AI Solutions",
+     "AI Agent Development",
+     "Machine Learning",
+     "Deep Learning",
+     "Natural Language Processing",
+     "Computer Vision",
+     "Business Process Automation",
+     "Robotic Process Automation (RPA)",
+     "Intelligent Document Processing",
+     "AI Chatbots & Virtual Assistants",
+     "Predictive Analytics",
+     "Business Intelligence (BI)",
+     "Data Analytics",
+     "Big Data Solutions",
+     "Data Engineering",
+     "Data Warehousing",
+     "Data Visualization",
+     "Data Science Consulting",
+     "AI Integration",
+     "AI-Powered Customer Support"
+    ]
+   },
+   {
+    "slug": "cloud-computing-infrastructure",
+    "title": "Cloud Computing & Infrastructure",
+    "services": [
+     "Cloud Consulting",
+     "Cloud Migration",
+     "AWS Solutions",
+     "Microsoft Azure Solutions",
+     "Google Cloud Solutions",
+     "Cloud Infrastructure Management",
+     "Hybrid Cloud Solutions",
+     "Multi-Cloud Management",
+     "Cloud Security",
+     "Cloud Backup & Recovery",
+     "Server Management",
+     "Database Management",
+     "Hosting Solutions",
+     "Virtualization",
+     "Infrastructure as a Service (IaaS)",
+     "Platform as a Service (PaaS)",
+     "Software as a Service (SaaS)",
+     "Disaster Recovery",
+     "Network Infrastructure"
+    ]
+   },
+   {
+    "slug": "enterprise-resource-planning",
+    "title": "Enterprise Resource Planning (ERP)",
+    "services": [
+     "ERP Consulting",
+     "ERP Implementation",
+     "SAP Solutions",
+     "Oracle ERP",
+     "Microsoft Dynamics",
+     "Odoo ERP",
+     "NetSuite Solutions",
+     "Cloud ERP",
+     "Manufacturing ERP",
+     "Retail ERP",
+     "Distribution ERP",
+     "Construction ERP",
+     "Healthcare ERP",
+     "Financial ERP",
+     "Human Resource ERP",
+     "Supply Chain ERP",
+     "ERP Customization",
+     "ERP Integration",
+     "ERP Migration",
+     "ERP Support & Maintenance"
+    ]
+   },
+   {
+    "slug": "customer-relationship-management",
+    "title": "Customer Relationship Management (CRM)",
+    "services": [
+     "CRM Consulting",
+     "CRM Implementation",
+     "Salesforce Solutions",
+     "HubSpot CRM",
+     "Zoho CRM",
+     "Microsoft Dynamics CRM",
+     "Custom CRM Development",
+     "Sales CRM",
+     "Marketing CRM",
+     "Customer Service CRM",
+     "Real Estate CRM",
+     "Healthcare CRM",
+     "Education CRM",
+     "Lead Management",
+     "Customer Data Management",
+     "Customer Journey Automation",
+     "CRM Integration",
+     "CRM Migration",
+     "CRM Analytics",
+     "Customer Retention Solutions"
+    ]
+   },
+   {
+    "slug": "business-process-automation-digital-transformation",
+    "title": "Business Process Automation & Digital Transformation",
+    "services": [
+     "Digital Transformation Consulting",
+     "Workflow Automation",
+     "Business Process Automation",
+     "Enterprise Integration",
+     "Low-Code / No-Code Development",
+     "Document Workflow Automation",
+     "Approval Management Systems",
+     "Process Mining",
+     "Robotic Process Automation",
+     "Digital Workplace Solutions",
+     "Paperless Office Solutions",
+     "Enterprise Application Integration"
+    ]
+   },
+   {
+    "slug": "business-intelligence-analytics",
+    "title": "Business Intelligence & Analytics",
+    "services": [
+     "Business Intelligence Consulting",
+     "Executive Dashboards",
+     "Financial Analytics",
+     "Sales Analytics",
+     "Marketing Analytics",
+     "Customer Analytics",
+     "HR Analytics",
+     "Operational Analytics",
+     "Supply Chain Analytics",
+     "Predictive Analytics",
+     "Data Reporting Automation",
+     "KPI & Performance Tracking",
+     "Enterprise Data Strategy"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "business-consulting",
+  "label": "Business & Consulting",
+  "title": "Business & Consulting",
+  "categories": [
+   {
+    "slug": "business-consulting-strategy",
+    "title": "Business Consulting & Strategy",
+    "services": [
+     "Business Strategy Consulting",
+     "Business Transformation",
+     "Management Consulting",
+     "Business Process Reengineering",
+     "Operational Consulting",
+     "Startup Consulting",
+     "Business Planning",
+     "Market Research",
+     "Feasibility Studies",
+     "Business Model Development",
+     "Digital Transformation",
+     "Organizational Development",
+     "Corporate Restructuring",
+     "Cost Optimization",
+     "Business Expansion Strategy",
+     "Franchise Consulting",
+     "Mergers & Acquisitions Advisory",
+     "Strategic Partnerships",
+     "Business Performance Improvement"
+    ]
+   },
+   {
+    "slug": "finance-banking-fintech",
+    "title": "Finance, Banking & Fintech",
+    "services": [
+     "Business Finance & Financial Consulting",
+     "Fintech Solutions",
+     "Digital Banking Solutions",
+     "Payment Gateway & Payment Processing",
+     "Digital Wallets & UPI Solutions",
+     "Lending & Loan Management",
+     "Credit Management & Scoring",
+     "Wealth Management Technology",
+     "Investment Management",
+     "Accounting & Bookkeeping",
+     "Tax Management & Compliance",
+     "Financial Planning & Analysis",
+     "Treasury Management",
+     "Insurance Technology (InsurTech)",
+     "Risk & Fraud Management",
+     "Financial Automation",
+     "Billing & Invoicing",
+     "Expense Management",
+     "Accounts Payable & Receivable"
+    ]
+   },
+   {
+    "slug": "legal-regulatory-compliance-solutions",
+    "title": "Legal, Regulatory & Compliance Solutions",
+    "services": [
+     "Corporate Legal Consulting",
+     "Business Registration",
+     "Company Incorporation",
+     "Contract Management",
+     "Intellectual Property",
+     "Trademark & Patent Services",
+     "Corporate Governance",
+     "Regulatory Compliance",
+     "Legal Process Outsourcing",
+     "Employment Law Consulting",
+     "Data Privacy & Protection",
+     "Tax Compliance",
+     "International Business Compliance",
+     "Licensing & Permits",
+     "Corporate Secretarial Services"
+    ]
+   },
+   {
+    "slug": "insurance-risk-management",
+    "title": "Insurance & Risk Management",
+    "services": [
+     "Insurance Management Software",
+     "Insurance CRM",
+     "Insurance Claims Management",
+     "Policy Administration Systems",
+     "Underwriting Automation",
+     "InsurTech Solutions",
+     "Enterprise Risk Management",
+     "Operational Risk Management",
+     "Credit Risk Management",
+     "Fraud Prevention",
+     "Compliance Risk Management"
+    ]
+   },
+   {
+    "slug": "professional-administrative-services",
+    "title": "Professional & Administrative Services",
+    "services": [
+     "Virtual CFO Services",
+     "Virtual CTO Services",
+     "Virtual CMO Services",
+     "Virtual COO Services",
+     "Business Administration",
+     "Accounting Outsourcing",
+     "Payroll Outsourcing",
+     "Administrative Outsourcing",
+     "Documentation Services",
+     "Corporate Secretarial Services",
+     "Business Registration Support",
+     "Compliance Administration",
+     "Executive Assistance"
+    ]
+   },
+   {
+    "slug": "startup-entrepreneurship-solutions",
+    "title": "Startup & Entrepreneurship Solutions",
+    "services": [
+     "Startup Consulting",
+     "Business Formation",
+     "Startup Technology Development",
+     "MVP Development",
+     "Product Strategy",
+     "Fundraising Advisory",
+     "Investor Relations",
+     "Pitch Deck Development",
+     "Startup Financial Planning",
+     "Go-to-Market Strategy",
+     "Startup Marketing",
+     "Business Scaling",
+     "Incubation & Acceleration Support"
+    ]
+   },
+   {
+    "slug": "sustainability-esg-green-business",
+    "title": "Sustainability, ESG & Green Business",
+    "services": [
+     "ESG Consulting",
+     "Sustainability Strategy",
+     "Carbon Accounting",
+     "Carbon Footprint Management",
+     "Environmental Compliance",
+     "Energy Management",
+     "Renewable Energy Solutions",
+     "Green Supply Chain",
+     "Waste Management Solutions",
+     "Corporate Social Responsibility",
+     "ESG Reporting",
+     "Sustainable Business Transformation"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "marketing-commerce",
+  "label": "Marketing & Commerce",
+  "title": "Marketing, Commerce & Creative",
+  "categories": [
+   {
+    "slug": "sales-marketing-advertising",
+    "title": "Sales, Marketing & Advertising",
+    "services": [
+     "Digital Marketing",
+     "Search Engine Optimization (SEO)",
+     "Search Engine Marketing (SEM)",
+     "Social Media Marketing",
+     "Performance Marketing",
+     "Paid Advertising (PPC)",
+     "Content Marketing",
+     "Email Marketing",
+     "Influencer Marketing",
+     "Affiliate Marketing",
+     "Brand Strategy & Development",
+     "Marketing Automation",
+     "Lead Generation",
+     "Demand Generation",
+     "Conversion Rate Optimization (CRO)",
+     "Public Relations & Communications",
+     "Video Marketing",
+     "Marketing Analytics",
+     "Growth Marketing",
+     "B2B Marketing",
+     "B2C Marketing",
+     "Sales Strategy & Consulting",
+     "Sales Enablement",
+     "Inside Sales & Outbound Sales",
+     "Customer Acquisition"
+    ]
+   },
+   {
+    "slug": "ecommerce-retail-solutions",
+    "title": "Ecommerce & Retail Solutions",
+    "services": [
+     "Ecommerce Website Development",
+     "Ecommerce Marketplace Development",
+     "B2B Ecommerce Solutions",
+     "B2C Ecommerce Solutions",
+     "D2C Business Solutions",
+     "Online Store Development",
+     "Ecommerce Mobile Applications",
+     "Marketplace Integration",
+     "Shopify Solutions",
+     "WooCommerce Solutions",
+     "Magento / Adobe Commerce",
+     "Inventory Management",
+     "Order Management Systems (OMS)",
+     "Warehouse Management Systems (WMS)",
+     "Point of Sale (POS)",
+     "Retail Management Software",
+     "Omnichannel Commerce",
+     "Subscription Commerce",
+     "Dropshipping Solutions",
+     "Ecommerce Automation",
+     "Product Information Management (PIM)",
+     "Returns & Refund Management"
+    ]
+   },
+   {
+    "slug": "design-branding-creative-services",
+    "title": "Design, Branding & Creative Services",
+    "services": [
+     "Corporate Branding",
+     "Brand Identity Design",
+     "UI/UX Design",
+     "Website Design",
+     "Product Design",
+     "Graphic Design",
+     "Creative Strategy",
+     "Presentation Design",
+     "Video Production",
+     "Motion Graphics",
+     "Corporate Communications",
+     "Packaging Design",
+     "Advertising Creative",
+     "Digital Experience Design"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "managed-services",
+  "label": "Managed Services",
+  "title": "Operations & Managed Services",
+  "categories": [
+   {
+    "slug": "human-resources-recruitment-staffing",
+    "title": "Human Resources, Recruitment & Staffing",
+    "services": [
+     "Recruitment & Talent Acquisition",
+     "Executive Search",
+     "Permanent Staffing",
+     "Temporary Staffing",
+     "Contract Staffing",
+     "IT Staffing",
+     "Non-IT Staffing",
+     "Offshore Staffing",
+     "Remote Staffing",
+     "Recruitment Process Outsourcing (RPO)",
+     "Human Resource Management Systems (HRMS)",
+     "Human Capital Management (HCM)",
+     "Payroll Management",
+     "Employee Onboarding",
+     "Employee Engagement",
+     "Performance Management",
+     "Workforce Management",
+     "Learning & Development",
+     "Background Verification",
+     "HR Compliance",
+     "Employee Benefits Administration",
+     "Employer Branding"
+    ]
+   },
+   {
+    "slug": "customer-experience-business-support",
+    "title": "Customer Experience & Business Support",
+    "services": [
+     "Customer Experience Consulting",
+     "Customer Support Outsourcing",
+     "Contact Center Solutions",
+     "Call Center Services",
+     "Helpdesk Management",
+     "Technical Customer Support",
+     "Omnichannel Customer Support",
+     "Customer Success Management",
+     "Customer Feedback Management",
+     "Customer Loyalty Programs",
+     "Customer Experience Automation",
+     "Business Process Outsourcing (BPO)",
+     "Knowledge Management",
+     "Virtual Assistant Services",
+     "Back-Office Operations",
+     "Data Entry & Processing"
+    ]
+   },
+   {
+    "slug": "supply-chain-logistics-procurement",
+    "title": "Supply Chain, Logistics & Procurement",
+    "services": [
+     "Supply Chain Management",
+     "Logistics Management",
+     "Transportation Management Systems (TMS)",
+     "Warehouse Management",
+     "Inventory Optimization",
+     "Procurement Management",
+     "Vendor Management",
+     "Supplier Relationship Management",
+     "Fleet Management",
+     "Freight Management",
+     "Last-Mile Delivery",
+     "Distribution Management",
+     "Demand Forecasting",
+     "Order Fulfillment",
+     "Import & Export Management",
+     "Global Trade Solutions",
+     "Reverse Logistics",
+     "Supply Chain Analytics"
+    ]
+   },
+   {
+    "slug": "project-management-collaboration",
+    "title": "Project Management & Collaboration",
+    "services": [
+     "Project Management Consulting",
+     "Enterprise Project Management",
+     "Portfolio Management",
+     "Resource Management",
+     "Agile Transformation",
+     "Scrum & DevOps Consulting",
+     "Workflow Management",
+     "Task Management Software",
+     "Team Collaboration Platforms",
+     "Document Management",
+     "Time Tracking Solutions",
+     "Project Portfolio Management (PPM)",
+     "Business Productivity Solutions"
+    ]
+   },
+   {
+    "slug": "telecommunications-communication-solutions",
+    "title": "Telecommunications & Communication Solutions",
+    "services": [
+     "Unified Communications",
+     "VoIP Solutions",
+     "Business Phone Systems",
+     "Cloud Telephony",
+     "Contact Center Technology",
+     "SMS & Messaging Solutions",
+     "WhatsApp Business API",
+     "Email Communication Platforms",
+     "Video Conferencing Solutions",
+     "Communication Infrastructure",
+     "CPaaS Solutions",
+     "Customer Communication Automation"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "industries",
+  "label": "Industries",
+  "title": "Industry Solutions",
+  "categories": [
+   {
+    "slug": "manufacturing-industrial-solutions",
+    "title": "Manufacturing & Industrial Solutions",
+    "services": [
+     "Manufacturing Consulting",
+     "Industrial Automation",
+     "Smart Manufacturing",
+     "Industry 4.0 Solutions",
+     "Production Planning",
+     "Manufacturing Execution Systems (MES)",
+     "Quality Management Systems (QMS)",
+     "Product Lifecycle Management (PLM)",
+     "Computer-Aided Design (CAD)",
+     "Computer-Aided Manufacturing (CAM)",
+     "Industrial IoT (IIoT)",
+     "Predictive Maintenance",
+     "Factory Management",
+     "Equipment Management",
+     "Process Optimization",
+     "Industrial Robotics",
+     "Plant Maintenance"
+    ]
+   },
+   {
+    "slug": "healthcare-healthtech-solutions",
+    "title": "Healthcare & HealthTech Solutions",
+    "services": [
+     "Healthcare Management Software",
+     "Hospital Management Systems",
+     "Clinic Management Systems",
+     "Electronic Health Records (EHR)",
+     "Electronic Medical Records (EMR)",
+     "Healthcare CRM",
+     "Medical Billing Solutions",
+     "Telemedicine Platforms",
+     "Healthcare Data Analytics",
+     "Healthcare AI Solutions",
+     "Pharmacy Management",
+     "Medical Appointment Scheduling",
+     "Healthcare Revenue Cycle Management",
+     "Medical Practice Consulting",
+     "Healthcare Staffing"
+    ]
+   },
+   {
+    "slug": "education-edtech-solutions",
+    "title": "Education & EdTech Solutions",
+    "services": [
+     "Learning Management Systems (LMS)",
+     "School Management Software",
+     "University Management Systems",
+     "Student Information Systems",
+     "Online Learning Platforms",
+     "Corporate Training Solutions",
+     "E-learning Development",
+     "Education CRM",
+     "Admission Management",
+     "Examination Management",
+     "Education ERP",
+     "Training & Development",
+     "Educational Technology Consulting"
+    ]
+   },
+   {
+    "slug": "real-estate-construction-solutions",
+    "title": "Real Estate & Construction Solutions",
+    "services": [
+     "Real Estate Management Software",
+     "Property Management Systems",
+     "Real Estate CRM",
+     "Real Estate Marketing",
+     "Property Listing Platforms",
+     "Construction Management Software",
+     "Project Management Systems",
+     "Building Information Modeling (BIM)",
+     "Facility Management",
+     "Lease Management",
+     "Real Estate Analytics",
+     "Construction ERP",
+     "Smart Building Solutions"
+    ]
+   },
+   {
+    "slug": "travel-hospitality-tourism-solutions",
+    "title": "Travel, Hospitality & Tourism Solutions",
+    "services": [
+     "Hotel Management Software",
+     "Property Booking Systems",
+     "Restaurant Management Software",
+     "Food & Beverage Management",
+     "Travel Booking Platforms",
+     "Travel CRM",
+     "Hospitality ERP",
+     "Reservation Management",
+     "Revenue Management Systems",
+     "Tourism Management Solutions",
+     "Hotel Distribution Management"
+    ]
+   }
+  ]
+ }
+]
