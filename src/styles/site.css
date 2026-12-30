@@ -1757,7 +1757,6 @@ summary {
   background: transparent;
   color: var(--header-fg);
 }
-#siteHeader #mega { color: var(--brand-black); }
 #siteHeader #bar { background: var(--header-accent); }
 #siteHeader.wrap .logo img { width:144px; }
 #siteHeader.wrap .gold {
@@ -1808,3 +1807,12 @@ body:has(#openBox) #siteHeader.wrap{margin-bottom:calc(-1 * var(--overlay-height
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
+
+/* Large screens: enlarge the whole site evenly, so it never looks tiny. --z also corrects viewport units. */
+:root { --z: 1; }
+@media (min-width: 1800px) and (min-height: 800px) { :root { --z: 1.2; } }
+@media (min-width: 2200px) and (min-height: 950px) { :root { --z: 1.35; } }
+@media (min-width: 2450px) and (min-height: 1100px) { :root { --z: 1.55; } }
+@media (min-width: 3000px) and (min-height: 1300px) { :root { --z: 1.8; } }
+@media (min-width: 3600px) and (min-height: 1700px) { :root { --z: 2.3; } }
+html { zoom: var(--z); }

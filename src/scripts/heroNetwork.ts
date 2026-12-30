@@ -70,7 +70,9 @@ export function heroNetwork(region: HTMLElement, canvas: HTMLCanvasElement) {
   function follow(event: PointerEvent) {
     clearTimeout(release);
     const box = canvas.getBoundingClientRect();
-    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+    // Convert screen pixels to canvas pixels; they differ when the page is scaled up.
+    const scale = box.width / canvas.clientWidth || 1;
+    pointer = { x: (event.clientX - box.left) / scale, y: (event.clientY - box.top) / scale };
   }
   region.addEventListener("pointermove", follow);
   region.addEventListener("pointerdown", follow);
