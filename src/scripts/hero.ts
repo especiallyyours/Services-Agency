@@ -1,72 +1,65 @@
+import { autoAdvance } from "./autoAdvance";
 export function bindServiceBrowser(
   root: ShadowRoot,
   jump: (id: string) => void,
 ) {
-  const hero = document.querySelector<HTMLElement>("#openBox")!;
-  const buttons = [
-    ...hero.querySelectorAll<HTMLButtonElement>("[data-area]"),
-    ...root.querySelectorAll<HTMLButtonElement>("#services [data-area]"),
-  ];
-  const panels = root.querySelectorAll<HTMLElement>("#services [data-panel]");
-  function select(id: string) {
-    for (const button of buttons)
-      button.setAttribute("aria-pressed", String(button.dataset.area === id));
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== id;
+  const rail = root.querySelector<HTMLElement>("#serviceRail")!;
+  const cards = [...rail.querySelectorAll<HTMLElement>("article")];
+  const [prev, next] = root.querySelectorAll<HTMLButtonElement>(
+    "#services .arrows button",
+  );
+  const bar = root.querySelector<HTMLElement>("#services .track div")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const max = () => rail.scrollWidth - rail.clientWidth;
+  function update() {
+    prev.disabled = rail.scrollLeft <= 1;
+    next.disabled = rail.scrollLeft >= max() - 1;
+    bar.style.width = (100 * rail.clientWidth) / rail.scrollWidth + "%";
+    bar.style.transform =
+      "translateX(" + (100 * rail.scrollLeft) / rail.clientWidth + "%)";
+  }
+  function move(x: number) {
+    rail.scrollTo({
+      left: x,
+      behavior: reduced.matches ? "instant" : "smooth",
     });
   }
-  select("5");
-  reserveServiceSpace(root, panels);
-  for (const button of buttons)
-    button.addEventListener("click", () => {
-      select(button.dataset.area!);
-      if (hero.contains(button)) jump("services");
-    });
-}
-
-/** Measure at the real column width, including one open task per category.
- * Keep the next section stationary without creating a nested scroll area. */
-function reserveServiceSpace(
-  root: ShadowRoot,
-  panels: NodeListOf<HTMLElement>,
-) {
-  const results = root.querySelector<HTMLElement>("#services .results")!;
-  function measure() {
-    const sample = document.createElement("div");
-    sample.className = "service-measure";
-    sample.inert = true;
-    for (const panel of panels) {
-      const copy = panel.cloneNode(true) as HTMLElement;
-      copy.hidden = false;
-      copy.removeAttribute("id");
-      copy.querySelector("h3")?.removeAttribute("id");
-      copy.querySelectorAll("details").forEach((task) => {
-        task.removeAttribute("name");
-        task.open = true;
-      });
-      sample.append(copy);
-    }
-    results.append(sample);
-    const heights = Array.from(sample.children, (panel) => {
-      let sum = 0,
-        tallest = 0;
-      for (const task of panel.querySelectorAll("details")) {
-        const extra =
-          task.getBoundingClientRect().bottom -
-          task.querySelector("summary")!.getBoundingClientRect().bottom;
-        sum += extra;
-        tallest = Math.max(tallest, extra);
-      }
-      return panel.getBoundingClientRect().height - sum + tallest;
-    });
-    sample.remove();
-    results.style.minHeight = Math.ceil(Math.max(...heights)) + "px";
+  function step(n: number) {
+    cards.forEach((c) => c.classList.remove("selected"));
+    const gap = cards[1].offsetLeft - cards[0].offsetLeft;
+    const x = rail.scrollLeft / gap;
+    move((n > 0 ? Math.floor(x + 0.02) + 1 : Math.ceil(x - 0.02) - 1) * gap);
   }
-  let width = 0;
-  new ResizeObserver(([entry]) => {
-    if (width === entry.contentRect.width) return;
-    width = entry.contentRect.width;
-    measure();
-  }).observe(results);
-  document.fonts.ready.then(measure);
+  const region = root.querySelector<HTMLElement>("#services")!;
+  const restart = autoAdvance(
+    region,
+    () => {
+      if (max() <= 1 || root.querySelector("#sheet.open")) return;
+      if (rail.scrollLeft >= max() - 1) {
+        cards.forEach((c) => c.classList.remove("selected"));
+        move(0);
+      } else step(1);
+    },
+    rail,
+  );
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  rail.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(rail);
+  rail.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === "Home" || e.key === "End") move(e.key === "Home" ? 0 : max());
+    else step(e.key === "ArrowRight" ? 1 : -1);
+    rail.focus({ preventScroll: true });
+  });
+  const cta = document.querySelector<HTMLButtonElement>("#openBox .explore")!;
+  cta.addEventListener("click", () => {
+    restart();
+    const target = cards.find((c) => c.dataset.area === cta.dataset.area);
+    cards.forEach((c) => c.classList.toggle("selected", c === target));
+    if (target) move(target.offsetLeft - cards[0].offsetLeft);
+    jump("services");
+  });
+  update();
 }
