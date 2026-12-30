@@ -422,10 +422,6 @@ nav > *:hover {
 #svc[aria-expanded="true"] span {
   transform: rotate(180deg);
 }
-.phone {
-  margin-left: auto;
-  font-size: 15px;
-}
 #mega {
   position: absolute;
   top: 100%;
@@ -530,9 +526,6 @@ dialog.wide {
   grid-column: 1/-1;
 }
 @media (max-width: 1230px) {
-  .phone {
-    display: none;
-  }
 }
 @media (max-width: 1000px) {
   header.wrap {
@@ -1702,7 +1695,7 @@ html:has(dialog[open]) {
   @keyframes headerIn {
     from { opacity: .4; translate: 0 -5px }
   }
-  #siteHeader :is(.logo, nav > button, nav > a, .phone, .gold, .menu) {
+  #siteHeader :is(.logo, nav > button, nav > a, .gold, .menu) {
     animation: headerIn .29s ease-out backwards;
   }
   #siteHeader nav > :nth-child(1) { animation-delay: 35ms }
@@ -1710,7 +1703,6 @@ html:has(dialog[open]) {
   #siteHeader nav > :nth-child(3) { animation-delay: 105ms }
   #siteHeader nav > :nth-child(4) { animation-delay: 140ms }
   #siteHeader nav > :nth-child(5) { animation-delay: 175ms }
-  #siteHeader .phone { animation-delay: 210ms }
   #siteHeader .gold { animation-delay: 245ms }
   #siteHeader .menu { animation-delay: 280ms }
 }
@@ -1761,7 +1753,7 @@ summary {
   --contact-fg: var(--brand-white);
   box-shadow: 0 1px var(--ink-11);
 }
-#siteHeader :is(.logo, nav > a, nav > button, .phone, .menu) {
+#siteHeader :is(.logo, nav > a, nav > button, .menu) {
   background: transparent;
   color: var(--header-fg);
 }
@@ -1774,7 +1766,6 @@ summary {
   border: 0;
   border-radius: 12px;
 }
-#siteHeader .hoverLabel { color: white; }
 #siteHeader > :focus-visible, #siteHeader nav :focus-visible {
   outline: 2px solid var(--header-fg);
   outline-offset: -3px;
@@ -1803,6 +1794,8 @@ summary {
 }
 
 body:has(#openBox) #siteHeader.wrap{margin-bottom:calc(-1 * var(--overlay-height,68px));isolation:isolate}
+/* Match the mobile header height before the script measures it. */
+@media(max-width:1000px){body:has(#openBox) #siteHeader.wrap{margin-bottom:calc(-1 * var(--overlay-height,60px))}}
 #siteHeader.wrap.over-photo{--header-bg:transparent;--header-fg:white;box-shadow:none}
 #siteHeader.wrap .logo img{background:transparent;box-shadow:none;filter:none}
 #siteHeader.over-photo #bar{background:white}
@@ -1810,3 +1803,8 @@ body:has(#openBox) #siteHeader.wrap{margin-bottom:calc(-1 * var(--overlay-height
 #siteHeader.wrap:before{content:"";position:absolute;inset:0 0 -44px;pointer-events:none;z-index:-1;background:linear-gradient(#000a,#0006 55%,transparent);opacity:0}
 #siteHeader.wrap.over-photo:before{opacity:1}
 @media(prefers-reduced-motion:no-preference){#siteHeader.wrap,#siteHeader.wrap:before{transition:background-color .23s,opacity .23s,filter .23s,color .23s}}
+
+/* Cross-fade between pages instead of a white flash, where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}

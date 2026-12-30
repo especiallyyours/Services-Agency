@@ -113,6 +113,15 @@ test("keyboard users can navigate each platform row", async ({ page }) => {
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+  test("header is transparent over the hero before any script runs", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const header = page.locator("#siteHeader");
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const hero = await page.locator("#openBox").boundingBox();
+    expect(hero!.y).toBe(0);
+  });
   test("first paint fits and all platforms remain reachable", async ({
     page,
   }) => {

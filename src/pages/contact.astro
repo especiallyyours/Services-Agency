@@ -1,0 +1,32 @@
+---
+import Header from '../components/Header.astro'
+import ContactForm from '../components/ContactForm.astro'
+import Faq from '../components/Faq.astro'
+import Footer from '../components/Footer.astro'
+import Dialog from '../components/Dialog.astro'
+import "../styles/site.css"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preload" href="/assets/urbanist.ttf" as="font" type="font/ttf" crossorigin="anonymous"/>
+<title>Contact us | Rulas Informatics</title>
+<meta name="description" content="Contact Rulas Informatics by email or enquiry form."/>
+<link rel="icon" type="image/png" href="/favicon.png"/>
+<!-- Arriving from another page: the header stays still instead of replaying its entrance. -->
+<style is:global>#siteHeader :is(.logo, nav > button, nav > a, .gold, .menu) { animation: none; }</style>
+</head>
+<body>
+<Header/>
+<main id="pageStart">
+<ContactForm/>
+<div id="business">
+<Faq/><Footer/>
+</div>
+</main>
+<Dialog/>
+<script>import "../scripts/site.js"</script>
+</body>
+</html>
